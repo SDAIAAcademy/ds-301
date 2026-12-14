@@ -1,9 +1,9 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 4 brings two problems real data always have: rows that are not independent, and more candidate predictors than anyone can reason about one by one. It ends with the skill the capstone is judged on: a model report a planner can read. By the end of lab 4.4 every participant has chosen a capstone brief.</p></aside>
+  <aside class="notes"><p>Day 4 brings three problems real data often have: rows that are not independent, units still without the event when the data end, and more candidate predictors than anyone can reason about one by one. It ends with the skill the capstone is judged on: a model report a planner can read. By the end of lab 4.4 every participant has chosen a capstone brief.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Sessions 1 and 2 give the evidence of LO4: the three-way table of naive, clustered and mixed estimates with an explanation. Session 3 gives LO5: the minimisation step, the tuned penalties and the stability count. Session 4 is practice for LO6, the capstone.</p></aside>
+  <aside class="notes"><p>Session 1 gives the evidence of LO4: the table of naive and clustered estimates term by term with an explanation. Session 2 completes LO2 with time to an event: censoring, the Kaplan-Meier curve and a first hazard model. Session 3 gives LO5: the minimisation step, the tuned penalties and the stability count. Session 4 is practice for LO6, the capstone.</p></aside>
 </section>
 
 <section class="slide" id="review-day3" data-lo="LO3" data-label="Review">
@@ -59,9 +59,9 @@
       <li>Every household in it carries the same deviation.</li>
       <li>9,423 bills from D17 repeat one district's deviation 9,423 times.</li>
     </ul>
-    <div class="card c-coral"><h4>Design effect</h4><p class="small mb0">With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ = 0.06, about 80.</p></div>
+    <div class="card c-coral"><h4>Design effect</h4><p class="small mb0">With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.</p></div>
   </div>
-  <aside class="notes"><p>The square root of 80 is about 9: an interval nine times as wide, before allowing for unequal district sizes, which make it worse. ρ comes from lab 4.2. The formula is Kish's design effect for cluster samples.</p></aside>
+  <aside class="notes"><p>The square root of 90 is about 9.5: an interval more than nine times as wide, before allowing for unequal district sizes, which make it worse. ρ, the intraclass correlation, is the share of the residual variance that lies between districts; a one-way analysis of variance of the naive model's residuals by district gives about 0.07 here. The formula is Kish's design effect for cluster samples.</p></aside>
 </section>
 
 <section class="slide" id="clustered-se" data-lo="LO4" data-label="Clustered errors">
@@ -152,246 +152,225 @@
 
 <!-- Session 2 -->
 
-<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-label="Session 2 · Time to an event"></section>
 
-<section class="slide" id="three-choices" data-lo="LO4" data-label="Three ways to treat districts">
-  <div class="kicker">The idea</div>
-  <h2>Ignore districts, give each its own mean, or let them share: partial pooling</h2>
-  <div class="cols cols-3">
-    <div class="card c-coral"><h4>Complete pooling</h4><p class="small mb0">One mean for all. Districts differ, so it is wrong for most of them.</p></div>
-    <div class="card c-purple"><h4>No pooling</h4><p class="small mb0">Each district its own mean. D13's rests on 40 bills: noisy.</p></div>
-    <div class="card c-teal"><h4>Partial pooling</h4><p class="small mb0">Each district its own level, drawn from a distribution of district levels whose spread is estimated.</p></div>
-  </div>
-  <aside class="notes"><p>This is the framing of Gelman and Hill, chapter 12, and of Regression and Other Stories. The planner asked for each district's level: no pooling is noisy for small districts, complete pooling ignores her question.</p></aside>
-</section>
-
-<section class="slide" id="random-intercept" data-lo="LO4" data-label="The random-intercept model">
-  <div class="kicker">Lab 4.2, step 1</div>
-  <h2>A random intercept gives each district its own level, drawn from a normal distribution</h2>
-  <pre class="code"><code class="language-python">mix = smf.mixedlm(FORMULA, data=b, groups=b["district"]).fit()
-# R:  lmer(log_m3 ~ tariff_band * household_size + bs(temperature_c, 5)
-#                  + pressure_managed + (1 | district), data = b)</code></pre>
-  <ul class="bullets">
-    <li>Two variances: between districts (τ²) and between bills within one (σ²).</li>
-    <li>The programme's standard error now counts districts, as clustering did.</li>
-  </ul>
-  <aside class="notes"><p>MixedLM fits by REML by default, like lmer. With 40,000 rows and 30 groups it takes a few seconds. It may print a note about the boundary of the parameter space; it does not apply here because τ is clearly above zero.</p></aside>
-</section>
-
-<section class="slide" id="variances" data-lo="LO4" data-label="Two variances">
-  <div class="kicker">Lab 4.2, step 2</div>
-  <h2>Only 6% of the variance is between districts, and it still changes everything for the programme</h2>
-  <div class="cols cols-3">
-    <div class="stat"><div class="big">0.079</div><div class="lbl">SD between districts, log scale (about ±8%)</div></div>
-    <div class="stat"><div class="big">0.301</div><div class="lbl">SD between bills within a district</div></div>
-    <div class="stat"><div class="big">6.4%</div><div class="lbl">share of variance between districts</div></div>
-  </div>
-  <aside class="notes"><p>The share τ²/(τ² + σ²) is the intraclass correlation. Small, and multiplied by over 1,000 bills per district in the design effect. The generator used 0.10 and 0.30.</p></aside>
-</section>
-
-<section class="slide" id="shrinkage" data-lo="LO4" data-label="Shrinkage">
-  <div class="kicker">Lab 4.2, step 3</div>
-  <h2>Small districts move towards the average; large ones stay where their data put them</h2>
-  <div class="figure">
-<!--FIG:shrinkage-->
-<svg viewBox="0 0 720 400" role="img" aria-label="Raw district means and random-intercept estimates against the number of bills in each district on a log scale: the two smallest districts, D13 with 40 bills and D30 with 60, move about a quarter and a fifth of the way towards zero; districts with thousands of bills hardly move">
-<rect x="70" y="20" width="630" height="330" fill="none" stroke="var(--line)"/>
-<line x1="70" x2="700" y1="350.0" y2="350.0" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="355.0" text-anchor="end" font-size="14" fill="var(--muted)">-0.2</text>
-<line x1="70" x2="700" y1="267.5" y2="267.5" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="272.5" text-anchor="end" font-size="14" fill="var(--muted)">-0.1</text>
-<line x1="70" x2="700" y1="185.0" y2="185.0" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="190.0" text-anchor="end" font-size="14" fill="var(--muted)">0</text>
-<line x1="70" x2="700" y1="102.5" y2="102.5" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="107.5" text-anchor="end" font-size="14" fill="var(--muted)">0.1</text>
-<line x1="70" x2="700" y1="20.0" y2="20.0" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="25.0" text-anchor="end" font-size="14" fill="var(--muted)">0.2</text>
-<line x1="70.0" x2="70.0" y1="350" y2="355" stroke="var(--muted)"/>
-<text x="70.0" y="372" text-anchor="middle" font-size="14" fill="var(--muted)">30</text>
-<line x1="196.6" x2="196.6" y1="350" y2="355" stroke="var(--muted)"/>
-<text x="196.6" y="372" text-anchor="middle" font-size="14" fill="var(--muted)">100</text>
-<line x1="312.1" x2="312.1" y1="350" y2="355" stroke="var(--muted)"/>
-<text x="312.1" y="372" text-anchor="middle" font-size="14" fill="var(--muted)">300</text>
-<line x1="438.7" x2="438.7" y1="350" y2="355" stroke="var(--muted)"/>
-<text x="438.7" y="372" text-anchor="middle" font-size="14" fill="var(--muted)">1,000</text>
-<line x1="554.2" x2="554.2" y1="350" y2="355" stroke="var(--muted)"/>
-<text x="554.2" y="372" text-anchor="middle" font-size="14" fill="var(--muted)">3,000</text>
-<line x1="680.8" x2="680.8" y1="350" y2="355" stroke="var(--muted)"/>
-<text x="680.8" y="372" text-anchor="middle" font-size="14" fill="var(--muted)">10,000</text>
-<text x="385" y="394" text-anchor="middle" font-size="14" fill="var(--muted)">bills in the district (log scale)</text>
-<text x="16" y="185" text-anchor="middle" font-size="14" fill="var(--muted)" transform="rotate(-90 16 185)">district effect, log scale</text>
-<line x1="70" x2="700" y1="185.0" y2="185.0" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
-<polyline points="100.2,275.6 100.2,251.3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="142.9,276.2 142.9,258.3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="217.5,160.6 217.5,163.2" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="242.7,208.6 242.7,206.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="249.9,103.0 249.9,109.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="267.4,230.9 267.4,227.7" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="331.9,204.9 331.9,204.1" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="359.5,48.1 359.5,52.2" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="363.5,167.3 363.5,167.8" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="376.4,164.3 376.4,164.8" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="388.8,263.3 388.8,261.5" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="392.6,118.7 392.6,120.2" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="407.2,122.4 407.2,123.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="411.0,146.4 411.0,147.1" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="436.4,218.8 436.4,218.3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="437.1,254.4 437.1,253.4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="438.0,177.5 438.0,177.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="438.0,255.6 438.0,254.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="450.0,196.9 450.0,196.7" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="451.9,82.8 451.9,84.1" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="454.2,214.0 454.2,213.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="482.8,193.2 482.8,193.2" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="489.6,95.8 489.6,96.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="494.6,267.5 494.6,266.8" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="502.8,240.0 502.8,239.6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="522.7,141.7 522.7,141.9" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="534.2,266.2 534.2,265.7" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="549.4,244.8 549.4,244.5" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="572.8,153.1 572.8,153.3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="674.6,92.1 674.6,92.2" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<circle cx="100.2" cy="275.6" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="142.9" cy="276.2" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="217.5" cy="160.6" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="242.7" cy="208.6" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="249.9" cy="103.0" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="267.4" cy="230.9" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="331.9" cy="204.9" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="359.5" cy="48.1" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="363.5" cy="167.3" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="376.4" cy="164.3" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="388.8" cy="263.3" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="392.6" cy="118.7" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="407.2" cy="122.4" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="411.0" cy="146.4" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="436.4" cy="218.8" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="437.1" cy="254.4" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="438.0" cy="177.5" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="438.0" cy="255.6" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="450.0" cy="196.9" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="451.9" cy="82.8" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="454.2" cy="214.0" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="482.8" cy="193.2" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="489.6" cy="95.8" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="494.6" cy="267.5" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="502.8" cy="240.0" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="522.7" cy="141.7" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="534.2" cy="266.2" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="549.4" cy="244.8" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="572.8" cy="153.1" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="674.6" cy="92.1" r="6" fill="var(--coral)" fill-opacity="1.0"/>
-<circle cx="100.2" cy="251.3" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="142.9" cy="258.3" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="217.5" cy="163.2" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="242.7" cy="206.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="249.9" cy="109.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="267.4" cy="227.7" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="331.9" cy="204.1" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="359.5" cy="52.2" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="363.5" cy="167.8" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="376.4" cy="164.8" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="388.8" cy="261.5" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="392.6" cy="120.2" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="407.2" cy="123.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="411.0" cy="147.1" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="436.4" cy="218.3" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="437.1" cy="253.4" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="438.0" cy="177.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="438.0" cy="254.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="450.0" cy="196.7" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="451.9" cy="84.1" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="454.2" cy="213.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="482.8" cy="193.2" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="489.6" cy="96.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="494.6" cy="266.8" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="502.8" cy="239.6" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="522.7" cy="141.9" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="534.2" cy="265.7" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="549.4" cy="244.5" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="572.8" cy="153.3" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<circle cx="674.6" cy="92.2" r="6" fill="var(--teal)" fill-opacity="1.0"/>
-<text x="112.4" y="285.5" text-anchor="start" font-size="14" fill="var(--coral)">D13</text>
-<text x="155.0" y="286.1" text-anchor="start" font-size="14" fill="var(--coral)">D30</text>
-<text x="535.1" y="308.8" text-anchor="start" font-size="15" fill="var(--coral)">raw district mean</text>
-<text x="535.1" y="333.5" text-anchor="start" font-size="15" fill="var(--teal)">random intercept</text>
-</svg>
-<!--/FIG:shrinkage-->
-    <div class="caption">Raw district means and random-intercept estimates against bills per district. Lab 4.2.</div>
-  </div>
-  <aside class="notes"><p>The multiplier is τ²/(τ² + σ²/n): 0.73 for D13 with 40 bills, 0.80 for D30 with 60, above 0.99 for D17. The lab checks that every district's shrinkage matches it. Against the generator's true district effects, the shrunken estimates are slightly closer than the raw means.</p></aside>
-</section>
-
-<section class="slide" id="three-way" data-lo="LO4" data-label="The three-way table">
-  <div class="kicker">Lab 4.2, step 4</div>
-  <h2>Naive, clustered, mixed: both honest intervals are many times wider than the naive one</h2>
-  <div class="figure">
-<!--FIG:three_way-->
-<svg viewBox="0 0 720 262" role="img" aria-label="Programme districts against others, percentage difference in consumption with 95% intervals: naive -8.3% to -7.2%, clustered -15.3% to 0.5%, random intercept -15.4% to -5.0%">
-<line x1="200.0" x2="200.0" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="200.0" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">-18</text>
-<line x1="245.9" x2="245.9" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="245.9" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">-15</text>
-<line x1="291.9" x2="291.9" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="291.9" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">-12</text>
-<line x1="337.8" x2="337.8" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="337.8" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">-9</text>
-<line x1="383.8" x2="383.8" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="383.8" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">-6</text>
-<line x1="429.7" x2="429.7" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="429.7" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">-3</text>
-<line x1="475.6" x2="475.6" y1="20" y2="212" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="475.6" y="234" text-anchor="middle" font-size="14" fill="var(--muted)">0</text>
-<text x="188" y="57.0" text-anchor="end" font-size="15" fill="var(--ink, currentColor)">naive</text>
-<text x="188" y="121.0" text-anchor="end" font-size="15" fill="var(--ink, currentColor)">clustered by district</text>
-<text x="188" y="185.0" text-anchor="end" font-size="15" fill="var(--ink, currentColor)">random intercept</text>
-<text x="445" y="256" text-anchor="middle" font-size="14" fill="var(--muted)">difference in monthly consumption, %</text>
-<line x1="348.2" x2="365.7" y1="52.0" y2="52.0" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>
-<circle cx="356.9" cy="52.0" r="8" fill="var(--coral)"/>
-<text x="375.7" y="57.0" font-size="14" fill="var(--muted)">-7.8% (-8.3 to -7.2)</text>
-<line x1="241.5" x2="482.7" y1="116.0" y2="116.0" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/>
-<circle cx="356.9" cy="116.0" r="8" fill="var(--teal)"/>
-<text x="492.7" y="121.0" font-size="14" fill="var(--muted)">-7.8% (-15.3 to 0.5)</text>
-<line x1="240.3" x2="399.1" y1="180.0" y2="180.0" stroke="var(--purple)" stroke-width="5" stroke-linecap="round"/>
-<circle cx="317.4" cy="180.0" r="8" fill="var(--purple)"/>
-<text x="409.1" y="185.0" font-size="14" fill="var(--muted)">-10.3% (-15.4 to -5.0)</text>
-</svg>
-<!--/FIG:three_way-->
-    <div class="caption">Programme districts against others, % difference with 95% intervals. Labs 4.1 and 4.2.</div>
-  </div>
-  <aside class="notes"><p>The mixed estimate also moves, from −7.8% to −10.3%: least squares weighs bills, so D17, a programme district with a quarter of all bills and a high level, pulls the programme estimate up; the mixed model weighs districts more evenly. The truth, −5.8%, is inside both honest intervals.</p></aside>
-</section>
-
-<section class="slide" id="which-to-use" data-lo="LO4" data-label="Clustered or mixed">
-  <div class="kicker">Choosing</div>
-  <h2>Clustered errors fix the uncertainty; a mixed model also estimates the districts</h2>
-  <table class="t small">
-    <tr><th></th><th>Clustered errors</th><th>Random intercept</th></tr>
-    <tr><td>Assumes</td><td>districts independent; nothing within</td><td>district levels normal, residuals independent within</td></tr>
-    <tr><td>Gives</td><td>honest standard errors for the same estimates</td><td>estimates, standard errors and each district's level</td></tr>
-    <tr><td>Needs</td><td>enough clusters (30 is about the minimum)</td><td>enough clusters to estimate τ</td></tr>
-  </table>
-  <aside class="notes"><p>The planner asked for district levels for supply targets: the mixed model answers that. For a single comparison, clustered errors are simpler to explain. Either is defensible; the naive interval is not.</p></aside>
-</section>
-
-<section class="slide" id="check-pooling" data-lo="LO4">
-  <div class="kicker">Checkpoint</div>
-  <h2>Which district moves most?</h2>
-  <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">In a random-intercept model, district A has 50 bills and a raw mean 0.12 above average; district B has 5,000 bills and the same raw mean. What do their estimated levels look like?</p>
-    <div class="opts">
-      <div class="opt" data-why="Thinks shrinkage depends on the size of the deviation, not on how much data supports it">Both shrink by the same share, as their raw means are equal</div>
-      <div class="opt" data-why="Has the direction of shrinkage backwards">B shrinks more, because it has more bills to average</div>
-      <div class="opt" data-why="Confuses partial pooling with no pooling">Neither moves: each district keeps its own mean</div>
-      <div class="opt" data-ok>A moves noticeably towards the average; B stays almost at 0.12</div>
+<section class="slide" id="meter-question" data-lo="LO2" data-label="The asset manager's question">
+  <div class="kicker">The asset manager's question</div>
+  <h2>How long does a smart meter last before its first fault, and does make B fail sooner?</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A pilot installed 1,200 meters of makes A and B, in indoor and kerbside boxes.</li>
+      <li>They went in over 78 weeks; every meter was read once, at the end of week 104.</li>
+      <li>The next order is 20,000 meters of one make.</li>
+    </ul>
+    <div class="cols cols-3">
+      <div class="stat"><div class="big">510</div><div class="lbl">had a first fault</div></div>
+      <div class="stat"><div class="big">626</div><div class="lbl">still working at the reading</div></div>
+      <div class="stat"><div class="big">64</div><div class="lbl">removed while working, for other reasons</div></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The shrinkage factor τ²/(τ² + σ²/n) is close to 1 for large n; a mean from 50 bills is less reliable, so it borrows more from the other districts.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Link to the plot: D13 and D30 against D17.</p></aside>
+  <aside class="notes"><p>The asset manager owns the meter fleet. Ask the room for the median lifetime before showing anything else, and write their methods on the board: most will drop the 690 meters without a fault, or treat the reading as the end of each meter's life. The 64 removals are accounts closed and buildings demolished, unrelated to how the meter works; that matters on the "What to report" slide.</p></aside>
+</section>
+
+<section class="slide" id="censored-meters" data-lo="LO2" data-label="Censoring">
+  <div class="kicker">Lab 4.2, step 1</div>
+  <h2>A meter still working at the cutoff is censored: neither a fault nor missing</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Meter</th><th class="num">Weeks followed</th><th>Status at the end</th></tr>
+      <tr><td>M1</td><td class="num">6</td><td>fault</td></tr>
+      <tr><td>M2</td><td class="num">9</td><td>still working</td></tr>
+      <tr><td>M3</td><td class="num">12</td><td>fault</td></tr>
+      <tr><td>M4</td><td class="num">15</td><td>still working</td></tr>
+      <tr><td>M5</td><td class="num">20</td><td>fault</td></tr>
+      <tr><td>M6</td><td class="num">26</td><td>still working</td></tr>
+      <tr><td>M7</td><td class="num">30</td><td>fault</td></tr>
+      <tr><td>M8</td><td class="num">40</td><td>still working</td></tr>
+    </table>
+    <div>
+      <p class="small">Median weeks to the first fault:</p>
+      <div class="stat"><div class="big">16</div><div class="lbl">drop the working meters</div></div>
+      <div class="stat"><div class="big">17.5</div><div class="lbl">count the cutoff as a fault</div></div>
+      <div class="stat"><div class="big">30</div><div class="lbl">Kaplan-Meier, censoring kept</div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Eight meters small enough for the board, installed at different weeks and all read at the same cutoff; the numbers are reproduced by labs/_tools/parallel_examples.py. Both quick answers are too short. Dropping M2, M4, M6 and M8 throws away four meters that went 9 to 40 weeks without a fault; calling the cutoff a fault invents four faults. "Half faulted" is no answer either: the meters were followed for different lengths of time. A censored time is a lower bound: the fault, if it comes, comes later.</p></aside>
+</section>
+
+<section class="slide" id="finished-only-bias" data-lo="LO2" data-label="Finished lifetimes">
+  <div class="kicker">Lab 4.2, step 2</div>
+  <h2>Averaging only the finished lifetimes is biased: a late install can only finish early</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Installed in</th><th class="num">Longest possible follow-up</th><th class="num">Median week of the faults seen</th></tr>
+      <tr><td>weeks 1 to 26</td><td class="num">103</td><td class="num">46</td></tr>
+      <tr><td>weeks 27 to 52</td><td class="num">77</td><td class="num">34</td></tr>
+      <tr class="hl"><td>weeks 53 to 78</td><td class="num">51</td><td class="num">23</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>A fault is only recorded if it comes before the reading.</li>
+      <li>So every finished lifetime is shorter than its meter's follow-up.</li>
+      <li>Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The three cohorts are the same meters, built the same way; only the length of follow-up differs, and the median of the faults seen falls with it. That is the bias, and it does not shrink with more meters: a larger pilot read at the same cutoff gives the same wrong answer more precisely. The same trap appears in any "average time to" question with an open end: time to churn, time to repay, time to a repeat fault.</p></aside>
+</section>
+
+<section class="slide" id="kaplan-meier" data-lo="LO2" data-label="Kaplan-Meier">
+  <div class="kicker">Lab 4.2, step 3</div>
+  <h2>At each fault, keep the share of meters still at risk that did not fail</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th class="num">Week</th><th class="num">At risk</th><th class="num">Faults</th><th class="num">Still working</th></tr>
+      <tr><td class="num">6</td><td class="num">8</td><td class="num">1</td><td class="num">7/8 = 0.875</td></tr>
+      <tr><td class="num">12</td><td class="num">6</td><td class="num">1</td><td class="num">× 5/6 = 0.729</td></tr>
+      <tr><td class="num">20</td><td class="num">4</td><td class="num">1</td><td class="num">× 3/4 = 0.547</td></tr>
+      <tr class="hl"><td class="num">30</td><td class="num">2</td><td class="num">1</td><td class="num">× 1/2 = 0.273</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>A censored meter counts as at risk until it leaves, then drops out without a step.</li>
+      <li>The median is the first week the curve reaches 0.5: week 30.</li>
+      <li>A curve that never reaches 0.5 has no median yet: say so.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Work the second row aloud: M2 left at week 9 still working, so at week 12 six meters are at risk, not seven. The lab's km_table does exactly this for 1,200 meters and checks the result against statsmodels (SurvfuncRight); in R the same table comes from survival::survfit.</p></aside>
+</section>
+
+<section class="slide" id="km-curves" data-lo="LO2" data-label="Two curves">
+  <div class="kicker">Lab 4.2, step 3</div>
+  <h2>Half of the make B meters had a fault by week 56; half of make A by week 81</h2>
+  <div class="figure">
+<!--FIG:km_meters-->
+<svg viewBox="0 0 720 360" role="img" aria-label="Kaplan-Meier curves of 1,200 pilot meters: make B falls below half still working at week 56, make A at week 81; the horizontal line marks half">
+<rect x="70" y="20" width="630" height="290" fill="none" stroke="var(--line)"/>
+<line x1="70" x2="700" y1="310.0" y2="310.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="62" y="315.0" text-anchor="end" font-size="14" fill="var(--muted)">0</text>
+<line x1="70" x2="700" y1="237.5" y2="237.5" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="62" y="242.5" text-anchor="end" font-size="14" fill="var(--muted)">0.25</text>
+<line x1="70" x2="700" y1="165.0" y2="165.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="62" y="170.0" text-anchor="end" font-size="14" fill="var(--muted)">0.5</text>
+<line x1="70" x2="700" y1="92.5" y2="92.5" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="62" y="97.5" text-anchor="end" font-size="14" fill="var(--muted)">0.75</text>
+<line x1="70" x2="700" y1="20.0" y2="20.0" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="62" y="25.0" text-anchor="end" font-size="14" fill="var(--muted)">1</text>
+<line x1="70.0" x2="70.0" y1="310" y2="315" stroke="var(--muted)"/>
+<text x="70.0" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">0</text>
+<line x1="227.5" x2="227.5" y1="310" y2="315" stroke="var(--muted)"/>
+<text x="227.5" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">26</text>
+<line x1="385.0" x2="385.0" y1="310" y2="315" stroke="var(--muted)"/>
+<text x="385.0" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">52</text>
+<line x1="542.5" x2="542.5" y1="310" y2="315" stroke="var(--muted)"/>
+<text x="542.5" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">78</text>
+<line x1="700.0" x2="700.0" y1="310" y2="315" stroke="var(--muted)"/>
+<text x="700.0" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">104</text>
+<text x="385" y="354" text-anchor="middle" font-size="14" fill="var(--muted)">weeks since installation</text>
+<text x="16" y="165" text-anchor="middle" font-size="14" fill="var(--muted)" transform="rotate(-90 16 165)">share still without a fault</text>
+<line x1="70" x2="700" y1="165.0" y2="165.0" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="560.7" x2="560.7" y1="165.0" y2="310" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="566.7" y="302" font-size="14" fill="var(--teal)">81</text>
+<line x1="409.2" x2="409.2" y1="165.0" y2="310" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="415.2" y="302" font-size="14" fill="var(--coral)">56</text>
+<polyline points="70.0,20.0 76.1,20.0 76.1,20.4 82.1,20.4 82.1,21.9 94.2,21.9 94.2,22.3 100.3,22.3 100.3,23.1 106.3,23.1 106.3,23.5 112.4,23.5 112.4,23.9 118.5,23.9 118.5,25.1 124.5,25.1 124.5,26.2 130.6,26.2 130.6,27.0 136.6,27.0 136.6,28.6 142.7,28.6 142.7,29.4 148.8,29.4 148.8,32.1 154.8,32.1 154.8,34.5 160.9,34.5 160.9,36.1 166.9,36.1 166.9,37.3 173.0,37.3 173.0,38.4 179.0,38.4 179.0,41.6 185.1,41.6 185.1,42.4 191.2,42.4 191.2,44.0 197.2,44.0 197.2,45.6 209.3,45.6 209.3,47.2 215.4,47.2 215.4,48.4 221.4,48.4 221.4,49.2 227.5,49.2 227.5,50.4 233.6,50.4 233.6,51.6 239.6,51.6 239.6,53.3 245.7,53.3 245.7,54.9 251.7,54.9 251.7,57.5 257.8,57.5 257.8,60.1 263.8,60.1 263.8,62.7 269.9,62.7 269.9,65.8 276.0,65.8 276.0,69.4 282.0,69.4 282.0,73.5 288.1,73.5 288.1,75.8 294.1,75.8 294.1,79.1 300.2,79.1 300.2,82.4 306.2,82.4 306.2,82.9 312.3,82.9 312.3,84.4 318.4,84.4 318.4,86.9 324.4,86.9 324.4,88.4 330.5,88.4 330.5,91.5 336.5,91.5 336.5,94.6 342.6,94.6 342.6,97.2 348.7,97.2 348.7,99.9 354.7,99.9 354.7,102.1 366.8,102.1 366.8,105.0 372.9,105.0 372.9,106.7 378.9,106.7 378.9,107.9 385.0,107.9 385.0,110.3 391.1,110.3 391.1,112.2 397.1,112.2 397.1,114.1 403.2,114.1 403.2,115.3 415.3,115.3 415.3,119.3 421.3,119.3 421.3,123.4 427.4,123.4 427.4,124.8 433.5,124.8 433.5,126.9 439.5,126.9 439.5,128.3 445.6,128.3 445.6,130.5 451.6,130.5 451.6,131.3 457.7,131.3 457.7,133.6 463.8,133.6 463.8,135.2 469.8,135.2 469.8,136.9 481.9,136.9 481.9,138.6 488.0,138.6 488.0,140.4 494.0,140.4 494.0,143.1 500.1,143.1 500.1,145.9 512.2,145.9 512.2,146.9 518.3,146.9 518.3,149.1 524.3,149.1 524.3,151.5 530.4,151.5 530.4,155.2 536.4,155.2 536.4,157.9 548.6,157.9 548.6,163.5 554.6,163.5 554.6,164.9 560.7,164.9 560.7,170.8 591.0,170.8 591.0,172.6 597.0,172.6 597.0,174.5 609.1,174.5 609.1,178.8 639.4,178.8 639.4,182.0 669.7,182.0 669.7,195.5 675.8,195.5 675.8,203.1 687.9,203.1 687.9,222.6 693.9,222.6" fill="none" stroke="var(--teal)" stroke-width="3"/>
+<text x="469.8" y="126.9" text-anchor="middle" font-size="15" fill="var(--teal)">make A</text>
+<polyline points="70.0,20.0 76.1,20.0 76.1,20.6 82.1,20.6 82.1,21.9 88.2,21.9 88.2,23.2 94.2,23.2 94.2,25.9 100.3,25.9 100.3,28.5 106.3,28.5 106.3,30.4 112.4,30.4 112.4,31.7 118.5,31.7 118.5,33.0 124.5,33.0 124.5,33.7 130.6,33.7 130.6,38.3 136.6,38.3 136.6,43.5 142.7,43.5 142.7,48.8 148.8,48.8 148.8,52.1 154.8,52.1 154.8,54.8 160.9,54.8 160.9,55.4 166.9,55.4 166.9,56.1 173.0,56.1 173.0,58.1 179.0,58.1 179.0,60.7 185.1,60.7 185.1,64.1 191.2,64.1 191.2,68.0 197.2,68.0 197.2,70.0 203.3,70.0 203.3,73.4 209.3,73.4 209.3,76.7 215.4,76.7 215.4,78.7 221.4,78.7 221.4,82.1 227.5,82.1 227.5,83.4 233.6,83.4 233.6,86.9 239.6,86.9 239.6,89.0 245.7,89.0 245.7,92.5 251.7,92.5 251.7,96.1 257.8,96.1 257.8,100.5 263.8,100.5 263.8,103.5 269.9,103.5 269.9,105.8 276.0,105.8 276.0,108.2 282.0,108.2 282.0,110.6 288.1,110.6 288.1,115.4 294.1,115.4 294.1,118.7 300.2,118.7 300.2,119.5 306.2,119.5 306.2,120.4 312.3,120.4 312.3,123.7 318.4,123.7 318.4,127.9 324.4,127.9 324.4,129.6 330.5,129.6 330.5,133.1 336.5,133.1 336.5,133.9 342.6,133.9 342.6,137.5 348.7,137.5 348.7,142.0 354.7,142.0 354.7,146.6 360.8,146.6 360.8,150.4 372.9,150.4 372.9,152.3 378.9,152.3 378.9,155.3 385.0,155.3 385.0,157.3 391.1,157.3 391.1,159.4 397.1,159.4 397.1,162.7 403.2,162.7 403.2,163.8 409.2,163.8 409.2,166.1 415.3,166.1 415.3,169.5 421.3,169.5 421.3,170.7 427.4,170.7 427.4,174.2 433.5,174.2 433.5,176.6 439.5,176.6 439.5,180.3 445.6,180.3 445.6,181.6 451.6,181.6 451.6,184.1 457.7,184.1 457.7,185.4 463.8,185.4 463.8,188.0 469.8,188.0 469.8,190.7 475.9,190.7 475.9,192.1 481.9,192.1 481.9,193.5 488.0,193.5 488.0,196.3 494.0,196.3 494.0,197.7 506.2,197.7 506.2,199.2 512.2,199.2 512.2,202.3 518.3,202.3 518.3,205.6 530.4,205.6 530.4,209.1 536.4,209.1 536.4,212.6 554.6,212.6 554.6,214.7 560.7,214.7 560.7,216.8 645.5,216.8 645.5,222.7 669.7,222.7 669.7,231.4 693.9,231.4" fill="none" stroke="var(--coral)" stroke-width="3"/>
+<text x="469.8" y="214.7" text-anchor="middle" font-size="15" fill="var(--coral)">make B</text>
+</svg>
+<!--/FIG:km_meters-->
+    <div class="caption">Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.</div>
+  </div>
+  <aside class="notes"><p>Read the gap at a fixed time as well as at the median: at one year, 69% of make A and 53% of make B were still without a fault. The quick medians of step 2 were 31 to 47 weeks, far short of these. The generator's true medians are 82 and 56 weeks.</p></aside>
+</section>
+
+<section class="slide" id="reading-km" data-lo="LO2" data-label="Reading the curve">
+  <div class="kicker">Lab 4.2, step 3</div>
+  <h2>Read three things from a curve: the median, the share still working at a time, and how many are left</h2>
+  <table class="t">
+    <tr><th>Make</th><th class="num">Median, weeks</th><th class="num">Still working at 52</th><th class="num">at 78</th><th class="num">Still at risk at 78</th></tr>
+    <tr><td>A</td><td class="num">81</td><td class="num">69%</td><td class="num">53%</td><td class="num">113</td></tr>
+    <tr><td>B</td><td class="num">56</td><td class="num">53%</td><td class="num">34%</td><td class="num">52</td></tr>
+  </table>
+  <div class="callout warn mt"><b>The right end is thin.</b> By week 100 only 15 meters of make A and 9 of make B are still at risk, so the last steps are large: report the curve up to where enough meters remain.</div>
+  <aside class="notes"><p>Ask which number the asset manager needs. For a warranty of one year, the share still working at week 52; for a replacement budget, the median or the share at the end of the planning period. The at-risk counts belong under any published curve.</p></aside>
+</section>
+
+<section class="slide" id="hazard-idea" data-lo="LO2" data-label="The hazard">
+  <div class="kicker">From Day 2</div>
+  <h2>The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Make</th><th class="num">Faults</th><th class="num">Meter-weeks at risk</th><th class="num">Per 1,000 meter-weeks</th></tr>
+      <tr><td>A</td><td class="num">278</td><td class="num">37,721</td><td class="num">7.4</td></tr>
+      <tr><td>B</td><td class="num">232</td><td class="num">19,417</td><td class="num">11.9</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Each meter adds the weeks it was followed, fault or not.</li>
+      <li>11.9 ÷ 7.4 = 1.6: make B's crude rate ratio.</li>
+      <li>As a Poisson model: the fault flag with log weeks at risk as the offset.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is the offset of Day 2, session 3: leaks per kilometre-year there, faults per meter-week here. Dividing by meter-weeks keeps every censored meter in the denominator, which the quick medians threw away. The Poisson version assumes the rate is the same at every age; the next slide drops that assumption.</p></aside>
+</section>
+
+<section class="slide" id="hazard-model" data-lo="LO2" data-label="A hazard model">
+  <div class="kicker">Lab 4.2, step 4</div>
+  <h2>At equal site, make B faults 1.7 times as often per week at risk as make A</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">cox = PHReg.from_formula(
+    "weeks ~ C(make) + C(site)", m,
+    status=m["event"].to_numpy(),
+    ties="efron").fit()
+# R: coxph(Surv(weeks, event) ~ make + site)</code></pre>
+    <table class="t small">
+      <tr><th>Make B against A</th><th class="num">Ratio (95% interval)</th></tr>
+      <tr class="hl"><td>Cox hazard ratio</td><td class="num">1.71 (1.44 to 2.04)</td></tr>
+      <tr><td>Poisson, offset log weeks at risk</td><td class="num">1.65 (1.38 to 1.96)</td></tr>
+      <tr><td>Logistic on "faulted by the reading"</td><td class="num">1.86, ignores time</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The Cox model compares the weekly fault rates of the two makes and leaves the shape of the rate over age free; the constant-rate Poisson model agrees closely here. The logistic odds ratio answers another question and mixes in how long each meter happened to be followed. A kerbside box has a hazard ratio of 1.53 (1.28 to 1.83) against an indoor one. The generator used 1.7 and 1.5. A hazard ratio is not a ratio of lifetimes: make B's median is about 30% shorter, not 1.7 times shorter.</p></aside>
+</section>
+
+<section class="slide" id="proportional-hazards" data-lo="LO2" data-label="Same ratio over time?">
+  <div class="kicker">Lab 4.2, stretch</div>
+  <h2>A hazard ratio assumes the same ratio at every age: fit it by period and compare</h2>
+  <table class="t">
+    <tr><th>Make B against A, at equal site</th><th class="num">Hazard ratio</th><th class="num">95% interval</th></tr>
+    <tr><td>weeks 1 to 52, all 1,200 meters</td><td class="num">1.82</td><td class="num">1.49 to 2.23</td></tr>
+    <tr><td>after week 52, 469 meters still at risk</td><td class="num">1.38</td><td class="num">0.96 to 1.99</td></tr>
+  </table>
+  <p class="lead mt">The intervals overlap: no clear sign that the ratio changes. If it did, report a ratio for each period.</p>
+  <aside class="notes"><p>The second fit uses delayed entry: a meter joins the risk set at week 52, so it never counts as at risk before it was in the second period. The later interval is wide because few meters remain. statsmodels and R also offer tests on scaled Schoenfeld residuals (cox.zph in R); the split by period is easier to explain to an asset manager.</p></aside>
+</section>
+
+<section class="slide" id="report-lifetimes" data-lo="LO2 LO6" data-label="What to report">
+  <div class="kicker">Writing it up</div>
+  <h2>Report the curve with its follow-up, the hazard ratio, and what censoring assumes</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>The curve</h4><p class="small mb0">Medians and the share still working at a stated week, with the number still at risk.</p></div>
+    <div class="card c-purple"><h4>The ratio</h4><p class="small mb0">Hazard ratio with its interval, at equal site; never as "lasts 1.7 times shorter".</p></div>
+    <div class="card c-coral"><h4>The assumption</h4><p class="small mb0">Censoring must be unrelated to faults. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.</p></div>
+  </div>
+  <aside class="notes"><p>Kaplan-Meier and Cox both assume non-informative censoring: a meter that leaves is no more or less likely to fail than one that stays. A meter pulled because it looked faulty is not censored, it is a fault, and treating it as censored makes the curve too optimistic. The 76 and 52 come from recoding the 64 removals as faults: an upper bound on the damage. Ask the asset manager why each meter left before trusting the curve.</p></aside>
+</section>
+
+<section class="slide" id="check-censoring" data-lo="LO2" data-label="Checkpoint · censoring">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does this coding do to the curve?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A study of 500 pumps codes a pump replaced "for suspected wear" as censored, like the pumps still running at the cutoff. What happens to the Kaplan-Meier curve?</p>
+    <div class="opts">
+      <div class="opt" data-why="Has the direction backwards: removing likely failures from the risk set hides faults">It falls too fast, because pumps leave the study early</div>
+      <div class="opt" data-why="Thinks the method protects against any censoring, whatever its reason">Nothing: Kaplan-Meier is built to handle censored units</div>
+      <div class="opt" data-why="Forgets that censoring changes who stays at risk, and so every later step">Only its right end changes, where few pumps remain</div>
+      <div class="opt" data-ok>It stays too high: pumps close to failure leave without a step</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Censoring is fair only when leaving is unrelated to failing. Worn pumps removed as censored take their coming failures out of the data.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Link back to the 64 removed meters: in the pilot they left for unrelated reasons, which is why they may be censored.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>AI-off for the random-intercept fit and its reading; the hint-only tutor may help with the plot and the stretch item, without writing model code. The naive and clustered rows of the table come from the stored result of lab 4.1, the same on every computer, so a participant who skipped 4.1 can still complete the table. The stretch random slope finds a slope SD near zero: the generator gives each band its own slope but not each district.</p></aside>
+  <aside class="notes"><p>AI-off for the Kaplan-Meier table and the reading of the hazard ratio; the hint-only tutor may help with the plot and the stretch item, without writing model code. Step 3's table is checked against statsmodels' estimate, step 5's two sentences for the two medians, the hazard ratio with its interval and the words "censored" and "hazard". The lab runs in seconds. Typical slip: a status column read as an event without recoding "removed" as censored.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -578,7 +557,7 @@
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Limits</b>what it does not mean</div>
   </div>
-  <aside class="notes"><p>Map to the rubric: specification 20, diagnostics 30, uncertainty 20, interpretation 20, reproducibility 10. Lab 4.4 builds the page from the stored results of labs 1.3, 1.4, 3.4 and 4.2.</p></aside>
+  <aside class="notes"><p>Map to the rubric: specification 20, diagnostics 30, uncertainty 20, interpretation 20, reproducibility 10. Lab 4.4 builds the page from the stored results of labs 1.3, 1.4, 3.4 and 4.1.</p></aside>
 </section>
 
 <section class="slide" id="readers-units" data-lo="LO6" data-label="The reader's units">
@@ -588,9 +567,9 @@
     <tr><th>Not for the planner</th><th>For the planner</th></tr>
     <tr><td>household_size:villa 0.020 (SE 0.004)</td><td>Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff</td></tr>
     <tr><td>five spline coefficients for temperature</td><td>A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C</td></tr>
-    <tr><td>pressure_managed −0.109</td><td>Programme districts used 10.3% less (5.0% to 15.4% less)</td></tr>
+    <tr><td>pressure_managed −0.081, clustered SE 0.044</td><td>Programme districts used 7.8% less (from 15.3% less to 0.5% more)</td></tr>
   </table>
-  <aside class="notes"><p>The numbers come from labs 1.3, 1.4 and 4.2. The left column is what a model summary prints (the interaction is about 0.02 on the log scale); the point is that no planner can act on them.</p></aside>
+  <aside class="notes"><p>The numbers come from labs 1.3, 1.4 and 4.1. The left column is what a model summary prints (the interaction is about 0.02 on the log scale); the point is that no planner can act on them.</p></aside>
 </section>
 
 <section class="slide" id="three-uses-again" data-lo="LO6" data-label="Words that claim">
@@ -649,9 +628,10 @@
 
 <section class="slide" id="wrap-up">
   <div class="kicker">Day 4 · wrap-up</div>
-  <h2>Three things to keep</h2>
-  <div class="cols cols-3">
+  <h2>Four things to keep</h2>
+  <div class="cols cols-4">
     <div class="card c-teal"><h4>Count the evidence</h4><p class="small mb0">A district-level predictor has 30 districts behind it, not 40,000 bills.</p></div>
+    <div class="card c-cyan"><h4>Censored is not missing</h4><p class="small mb0">A meter still working went at least that long: keep it at risk.</p></div>
     <div class="card c-purple"><h4>Purpose before penalty</h4><p class="small mb0">Minimise first; then trust only the selections that survive resampling.</p></div>
     <div class="card c-coral"><h4>Five parts</h4><p class="small mb0">Question, use and estimand, model and checks, effects, limits.</p></div>
   </div>

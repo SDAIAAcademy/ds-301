@@ -9,7 +9,7 @@
 #
 # **AI policy.** AI-off for the report text and the capstone choice: the wording is the skill. The hint-only tutor may comment on a draft you wrote, and help with the stretch item.
 #
-# **Reference state.** The stored results of labs 1.3, 1.4, 3.4 and 4.2 in `data/reference/`, the same on every computer; nothing has to be refitted. The capstone briefs are in `capstone/briefs.json`.
+# **Reference state.** The stored results of labs 1.3, 1.4, 3.4 and 4.1 in `data/reference/`, the same on every computer; nothing has to be refitted. The capstone briefs are in `capstone/briefs.json`.
 #
 # **Tasks**
 # - [ ] 1 · The question, the use and the estimand (5')
@@ -43,11 +43,11 @@ print("mode:", U.MODE)
 
 ame = U.stored("d1_4", "ame_table", "full")        # m³ a month per extra household member, by band
 temp = U.stored("d1_3", "band_at", "full")         # mean m³ a month at 20, 30 and 40 °C
-three = U.stored("d4_2", "three_way", "full")      # the programme: naive, clustered, mixed
+ratios = U.stored("d4_1", "ratios", "full")        # the programme: estimate, naive and clustered standard errors
 funnel = U.stored("d3_4", "funnel", "full")        # residual spread, top decile over bottom
 print(ame.round(2).to_string(), "\n")
 print(temp.to_string(), "\n")
-print(three.round(4).to_string())
+print(ratios.round(4).to_string())
 
 # %% [markdown]
 # ## 1 · The question, the use and the estimand (5')
@@ -80,7 +80,7 @@ U.check(HEAD["use"] == "descriptive", "the use is descriptive: districts chose t
 def write_model():
     # BEGIN SOLUTION
     return ("Linear model of log monthly consumption with band, household size and their interaction, a spline in temperature; "
-             "the programme flag added with a random intercept per district. Checked by residual plots against each predictor (the straight temperature term failed, the spline passed), "
+             "the programme flag with standard errors clustered by district. Checked by residual plots against each predictor (the straight temperature term failed, the spline passed), "
              "a funnel on the m³ scale that the log removes, and fake data with known effects that the model recovered.")
     # END SOLUTION
 
@@ -96,13 +96,16 @@ U.text_check(MODEL, {}, ["log", "spline", "district", "residual"], max_words=70)
 # %% [markdown]
 # ## 3 · Effects with intervals in the reader's units (6')
 #
-# ✏️ **Exercise** · Complete `write_effects()` to return at most 100 words: the m³ per extra household member for each band, the consumption at 30 and 40 °C, and the programme difference as a percentage with the mixed model's interval. Every estimate gets its interval, with one decimal as printed below.
+# ✏️ **Exercise** · Complete `write_effects()` to return at most 100 words: the m³ per extra household member for each band, the consumption at 30 and 40 °C, and the programme difference as a percentage with its interval clustered by district. Every estimate gets its interval, with one decimal as printed below.
 
 # %%
-mix = three.loc["mixed"]
+pm = ratios.loc["pressure_managed"]
+PROG = {"estimate": 100 * (np.exp(pm.estimate) - 1),
+        "low_pct": 100 * (np.exp(pm.estimate - 1.959964 * pm.cluster_se) - 1),
+        "high_pct": 100 * (np.exp(pm.estimate + 1.959964 * pm.cluster_se) - 1)}
 print({band: f"{r.estimate:.1f} m³ ({r.low:.1f} to {r.high:.1f})" for band, r in ame.iterrows()})
 print({t: f"{r.estimate:.1f} m³ ({r.low:.1f} to {r.high:.1f})" for t, r in temp.iterrows()})
-print(f"programme: {100 * (np.exp(mix.estimate) - 1):.1f}% ({mix.low_pct:.1f}% to {mix.high_pct:.1f}%)")
+print(f"programme: {PROG['estimate']:.1f}% ({PROG['low_pct']:.1f}% to {PROG['high_pct']:.1f}%), clustered by district")
 
 # %%
 def write_effects():
@@ -112,8 +115,8 @@ def write_effects():
                f"({ame.loc['standard', 'low']:.1f} to {ame.loc['standard', 'high']:.1f}) and {ame.loc['villa', 'estimate']:.1f} for villas "
                f"({ame.loc['villa', 'low']:.1f} to {ame.loc['villa', 'high']:.1f}). A typical household uses {temp.loc[30, 'estimate']:.1f} m³ "
                f"in a 30 °C month and {temp.loc[40, 'estimate']:.1f} m³ ({temp.loc[40, 'low']:.1f} to {temp.loc[40, 'high']:.1f}) in a 40 °C month. "
-               f"Households in programme districts used {abs(100 * (np.exp(mix.estimate) - 1)):.1f}% less "
-               f"({abs(mix.high_pct):.1f}% to {abs(mix.low_pct):.1f}% less).")
+               f"Households in programme districts used {abs(PROG['estimate']):.1f}% less "
+               f"(between {abs(PROG['low_pct']):.1f}% less and {PROG['high_pct']:.1f}% more, counting districts, not bills).")
     # END SOLUTION
 
 # %%
@@ -126,7 +129,8 @@ print(EFFECTS)
 U.text_check(EFFECTS, {"villa effect": f"{ame.loc['villa', 'estimate']:.1f}",
                        "villa interval": f"{ame.loc['villa', 'low']:.1f} to {ame.loc['villa', 'high']:.1f}",
                        "40 °C": f"{temp.loc[40, 'estimate']:.1f}",
-                       "programme upper": f"{abs(mix.low_pct):.1f}%"},
+                       "programme lower": f"{abs(PROG['low_pct']):.1f}%",
+                       "programme upper": f"{PROG['high_pct']:.1f}%"},
              ["m³"], max_words=100)
 
 # %% [markdown]
@@ -222,7 +226,7 @@ U.note("Checked: every number in the report comes from a stored, verified result
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why does the report give the programme as a percentage and not as a coefficient of −0.109?
+# 1. Why does the report give the programme as a percentage and not as a coefficient of −0.081?
 #    <details><summary>Answer</summary>The committee reads percentages of consumption; a coefficient on the log scale needs a translation the reader should not have to make.</details>
 # 2. Which brief allows a causal use, and why?
 #    <details><summary>Answer</summary>C2: the channel was chosen at random, so a difference between channels estimates the effect of the channel.</details>

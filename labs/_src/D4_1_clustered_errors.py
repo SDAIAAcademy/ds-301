@@ -217,4 +217,4 @@ U.note(f"Checked against the truth: the generator gives the programme {tr['press
 #
 # ## Carry forward
 #
-# The naive and clustered rows of the programme feed the three-way table of lab 4.2.
+# The programme's estimate and its clustered standard error go into the model report of lab 4.4.

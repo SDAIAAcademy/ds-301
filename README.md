@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-301 · Level 300
 
 Fit linear, logistic and count models that answer a stated question, check them by simulating from the fit, and report effects with intervals people can read
 
-Participants build regression models that answer a stated question and defend what each term means. On synthetic data from Sahil Water, a fictional utility with 30 districts, they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors and random intercepts, and penalise many predictors. Results are reported as marginal effects with intervals.
+Participants build regression models that answer a stated question and defend what each term means. On synthetic data from Sahil Water, a fictional utility with 30 districts, they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -19,9 +19,9 @@ Participants build regression models that answer a stated question and defend wh
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Implement linear models with interactions and splines and report average marginal effects with intervals, given household consumption with tariff band, household size and temperature | Applied | effect plots and an interval table matching the reference |
-| LO2 | Apply logistic and count models, choosing between Poisson and negative binomial from a dispersion check, given late-payment flags and weekly leak reports with pipe length as exposure | Applied | a notebook stating effects on the probability and count scales |
+| LO2 | Apply logistic, count and first time-to-event models, choosing between Poisson and negative binomial from a dispersion check and keeping censored units in a survival curve, given late-payment flags, weekly leak reports with pipe length as exposure and meter lifetimes | Applied | a notebook stating effects on the probability, count and hazard scales, with a Kaplan-Meier curve |
 | LO3 | Diagnose misfit with residuals, influence measures and simulation from the fitted model, then correct the model, given a model with five seeded problems such as overdispersion and separation | Performance | a diagnosis log naming at least four problems, and the corrected model |
-| LO4 | Analyse grouped data with clustered standard errors and a random-intercept model and explain how the intervals change, given readings nested in 30 districts of very different sizes | Applied | a table of naive, clustered and mixed-effects estimates with a short explanation |
+| LO4 | Analyse grouped data with clustered standard errors and explain why the intervals of district-level and household-level terms change differently, given readings nested in 30 districts of very different sizes | Applied | a table of naive and clustered estimates term by term with a short explanation |
 | LO5 | Apply ridge and lasso with cross-validated tuning and measure the stability of the selected predictors, given 120 correlated candidate predictors | Applied | a coefficient path, the chosen penalty and a bootstrap selection-frequency table |
 | LO6 | Build and defend a regression model for a planner's question, justifying terms, family, uncertainty and whether the use is descriptive, predictive or causal, given a supplied dataset and a written brief | Performance | a report and notebook defended live |
 
@@ -33,7 +33,7 @@ Participants build regression models that answer a stated question and defend wh
 | Day 1 | Linear models that answer a question | A regression answers a question; Fake data first; Transformations and splines; Interactions and marginal effects | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Generalised linear models | Links and families; Reading a logistic model; Counts and exposure; Overdispersion | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Check and repair | Residuals that tell you something; Influential observations; Simulation-based checks; Separation and error structure | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Grouped data and many predictors | Clustered data; Partial pooling; Penalised regression; Reporting a model | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Clusters, lifetimes and many predictors | Clustered data; Time to an event: censoring and survival curves; Penalised regression; Reporting a model | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -63,7 +63,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.3 | Day 3 · Session 3 | The share of zeros | [`D3_3_share_of_zeros.ipynb`](labs/D3_3_share_of_zeros.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb) |
 | 3.4 | Day 3 · Session 4 | Separation and robust errors | [`D3_4_separation_hc.ipynb`](labs/D3_4_separation_hc.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb) |
 | 4.1 | Day 4 · Session 1 | Clustered standard errors | [`D4_1_clustered_errors.ipynb`](labs/D4_1_clustered_errors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb) |
-| 4.2 | Day 4 · Session 2 | Partial pooling | [`D4_2_partial_pooling.ipynb`](labs/D4_2_partial_pooling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb) |
+| 4.2 | Day 4 · Session 2 | Meters to their first fault | [`D4_2_time_to_event.ipynb`](labs/D4_2_time_to_event.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb) |
 | 4.3 | Day 4 · Session 3 | Ridge and lasso | [`D4_3_ridge_lasso.ipynb`](labs/D4_3_ridge_lasso.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb) |
 | 4.4 | Day 4 · Session 4 | A one-page model report | [`D4_4_model_report.ipynb`](labs/D4_4_model_report.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb) |
 <!-- /academy:labs -->
@@ -100,7 +100,7 @@ Four teaching days of four sessions, each about 25 minutes of ideas and a 25-min
 Each line is a capability; the examples are interchangeable.
 
 - **Analysis language and notebooks:** Python with Jupyter or marimo, R with Quarto
-- **Regression, mixed-effects and penalised models:** statsmodels, scikit-learn, R with lme4 and glmnet
+- **Regression, survival and penalised models:** statsmodels, scikit-learn, R with survival and glmnet
 - **Marginal effects:** marginaleffects for R and Python, course-provided functions
 <!-- /academy:tools -->
 
@@ -123,7 +123,6 @@ Each line is a capability; the examples are interchangeable.
 - [statsmodels: generalized linear models](https://www.statsmodels.org/stable/glm.html)
 - [statsmodels: survival and duration analysis](https://www.statsmodels.org/stable/duration.html)
 - [statsmodels: NegativeBinomial](https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html)
-- [statsmodels: linear mixed effects models](https://www.statsmodels.org/stable/mixed_linear.html)
 - [statsmodels: robust and cluster-robust covariance (get_robustcov_results)](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html)
 - [statsmodels: OLSInfluence (leverage, Cook's distance, DFBETA)](https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.OLSInfluence.html)
 - [patsy: spline regression](https://patsy.readthedocs.io/en/latest/spline-regression.html)
@@ -132,8 +131,8 @@ Each line is a capability; the examples are interchangeable.
 - [scikit-learn: lasso_path](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.lasso_path.html)
 - [marginaleffects (R and Python)](https://marginaleffects.com/)
 - [marginaleffects on PyPI](https://pypi.org/project/marginaleffects/)
-- [lme4 on CRAN](https://cran.r-project.org/package=lme4)
 - [glmnet on CRAN](https://cran.r-project.org/package=glmnet)
+- [survival on CRAN](https://cran.r-project.org/package=survival)
 
 ### Tools
 

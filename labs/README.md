@@ -42,7 +42,7 @@ Run `00_setup_check.ipynb` once before Day 1. It imports the libraries, reads ev
 | 3 | The share of zeros | [`D3_3_share_of_zeros.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb) |
 | 3 | Separation and robust errors | [`D3_4_separation_hc.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb) |
 | 4 | Clustered standard errors | [`D4_1_clustered_errors.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb) |
-| 4 | Partial pooling | [`D4_2_partial_pooling.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb) |
+| 4 | Meters to their first fault | [`D4_2_time_to_event.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb) |
 | 4 | Ridge and lasso | [`D4_3_ridge_lasso.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb) |
 | 4 | A one-page model report | [`D4_4_model_report.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb) |
 
@@ -61,6 +61,7 @@ Synthetic and deterministic (seed 301), written by `prepare_data.py`. No real ut
 | Pipe segments | `data/segments.csv` | 1,200 segments: district, length in km, material, age, pressure, weeks in service |
 | Weekly leak reports | `data/leaks.csv` | one row per segment and week in service, with the week's count of leaks |
 | The previous analyst's summary | `data/handover/district_leaks.csv` | leaks per 100 km by district, as he sent it (Day 3) |
+| Smart meter pilot | `data/meters.csv` | 1,200 meters of makes A and B: coded meter id, make, indoor or kerbside box, week installed, weeks followed and status at the reading (fault, still working, or removed for an unrelated reason) (lab 4.2) |
 | Candidate predictors | `data/candidates.csv`, `data/candidates_key.json` | 2,000 households with 126 candidate columns and next August's log consumption (lab 4.3) |
 | Claims | `data/claims.json`, `data/claims_key.json` | the five claims of lab 1.1 and their key, written for this course |
 | Reference results | `data/reference/` | what each exercise returns in the solution run, for the safety nets (full and quick mode) |
