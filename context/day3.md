@@ -133,7 +133,7 @@ Lab 3.1 · 25 min
 
 Draw binned residual plots for the previous analyst's late-payment model, find the bill term that should be on the log scale, refit, and write the first line of the diagnosis log.
 
-[D3_1_binned_residuals.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_1_binned_residuals.ipynb)
+[D3_1_binned_residuals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_1_binned_residuals.ipynb)
 
 - [ ] Fit the previous analyst's model as he wrote it (3 min)
 - [ ] Raw residuals, and why they do not help (3 min)
@@ -216,7 +216,7 @@ Lab 3.2 · 25 min
 
 Fit the previous analyst's district model of leaks per 100 km, find the three most influential districts, refit without them, then trace two to a unit error in the pipe lengths and keep the third.
 
-[D3_2_influential_districts.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_2_influential_districts.ipynb)
+[D3_2_influential_districts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_2_influential_districts.ipynb)
 
 - [ ] Fit the district model (3 min)
 - [ ] Leverage and Cook's distance (6 min)
@@ -297,7 +297,7 @@ Lab 3.3 · 25 min
 
 Simulate replicate leak counts from the Poisson and negative binomial fits, compare the share of segments with no leak and the largest count with the observed values, and log the result.
 
-[D3_3_share_of_zeros.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_3_share_of_zeros.ipynb)
+[D3_3_share_of_zeros.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb)
 
 - [ ] Observed share of zeros and largest count (3 min)
 - [ ] Simulate from the Poisson fit (7 min)
@@ -394,7 +394,7 @@ Lab 3.4 · 25 min
 
 Repair the previous analyst's logistic fit, which a notice flag separates, then find the funnel in his consumption model, set classical and heteroskedasticity-consistent errors side by side, and close the diagnosis log with the corrected models.
 
-[D3_4_separation_hc.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_4_separation_hc.ipynb)
+[D3_4_separation_hc.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb)
 
 - [ ] The separated fit and its symptoms (5 min)
 - [ ] The cross-table that explains it, and the repair (5 min)

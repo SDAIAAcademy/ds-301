@@ -137,7 +137,7 @@ Lab 1.1 · 25 min
 
 Label five published regression claims descriptive, predictive or causal, decide whether the evidence named supports each, and write the estimand of two of them.
 
-[D1_1_three_uses.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D1_1_three_uses.ipynb)
+[D1_1_three_uses.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_1_three_uses.ipynb)
 
 - [ ] Read the five claims and the evidence each names (4 min)
 - [ ] Label the use each claim states (6 min)
@@ -243,7 +243,7 @@ Lab 1.2 · 25 min
 
 Simulate monthly consumption for 40,000 households from a known model, recover its coefficients, count the coverage of the intervals over repeated simulations and see the bias of a model that leaves out the tariff band.
 
-[D1_2_fake_data.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D1_2_fake_data.ipynb)
+[D1_2_fake_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_2_fake_data.ipynb)
 
 - [ ] Write the simulator with known coefficients (7 min)
 - [ ] Fit and compare estimates with the truth (4 min)
@@ -363,7 +363,7 @@ Lab 1.3 · 25 min
 
 Fit log consumption with a straight temperature term and with a spline, compare them, and plot the spline's curve in cubic metres with its 95% band, using the mean and not the median on the original scale.
 
-[D1_3_temperature_spline.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D1_3_temperature_spline.ipynb)
+[D1_3_temperature_spline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_3_temperature_spline.ipynb)
 
 - [ ] Log consumption against temperature (4 min)
 - [ ] The straight-line model and its residual pattern (5 min)
@@ -464,7 +464,7 @@ Lab 1.4 · 25 min
 
 Add a tariff-by-household-size interaction to the spline model, compute the average effect of one more person in cubic metres a month in each band with an interval, and plot the effects.
 
-[D1_4_interaction_effects.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D1_4_interaction_effects.ipynb)
+[D1_4_interaction_effects.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_4_interaction_effects.ipynb)
 
 - [ ] Fit the interaction model (4 min)
 - [ ] Read the slope of each band on the log scale (5 min)
@@ -601,7 +601,7 @@ Lab 2.1 · 25 min
 
 Fit late payment with a linear model and a logistic model, count the predictions below zero and above one, and compare predicted with observed rates by decile.
 
-[D2_1_linear_vs_logistic.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_1_linear_vs_logistic.ipynb)
+[D2_1_linear_vs_logistic.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_1_linear_vs_logistic.ipynb)
 
 - [ ] Late-payment rates by band and autopay (4 min)
 - [ ] The linear probability model (5 min)
@@ -694,7 +694,7 @@ Lab 2.2 · 25 min
 
 Fit the late-payment model, turn the autopay coefficient into probability differences for three household profiles with intervals, and compare them with the single odds ratio.
 
-[D2_2_three_profiles.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_2_three_profiles.ipynb)
+[D2_2_three_profiles.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_2_three_profiles.ipynb)
 
 - [ ] Fit the model and read the odds ratios (5 min)
 - [ ] Describe the three profiles (3 min)
@@ -834,7 +834,7 @@ Lab 2.3 · 25 min
 
 Turn weekly leak reports into a year's count per pipe segment, fit a Poisson model with log kilometre-years as an offset, and read material, age and pressure as rate ratios.
 
-[D2_3_poisson_offset.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_3_poisson_offset.ipynb)
+[D2_3_poisson_offset.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_3_poisson_offset.ipynb)
 
 - [ ] Weekly reports into one count per segment (5 min)
 - [ ] Exposure: kilometres times years in service (4 min)
@@ -920,7 +920,7 @@ Lab 2.4 · 25 min
 
 Test the leak model's dispersion, refit it as a negative binomial model, and set rate ratios and expected counts with their intervals side by side for the two models.
 
-[D2_4_negative_binomial.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_4_negative_binomial.ipynb)
+[D2_4_negative_binomial.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_4_negative_binomial.ipynb)
 
 - [ ] Variance against mean in groups (5 min)
 - [ ] The Pearson dispersion statistic (4 min)
@@ -1065,7 +1065,7 @@ Lab 3.1 · 25 min
 
 Draw binned residual plots for the previous analyst's late-payment model, find the bill term that should be on the log scale, refit, and write the first line of the diagnosis log.
 
-[D3_1_binned_residuals.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_1_binned_residuals.ipynb)
+[D3_1_binned_residuals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_1_binned_residuals.ipynb)
 
 - [ ] Fit the previous analyst's model as he wrote it (3 min)
 - [ ] Raw residuals, and why they do not help (3 min)
@@ -1148,7 +1148,7 @@ Lab 3.2 · 25 min
 
 Fit the previous analyst's district model of leaks per 100 km, find the three most influential districts, refit without them, then trace two to a unit error in the pipe lengths and keep the third.
 
-[D3_2_influential_districts.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_2_influential_districts.ipynb)
+[D3_2_influential_districts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_2_influential_districts.ipynb)
 
 - [ ] Fit the district model (3 min)
 - [ ] Leverage and Cook's distance (6 min)
@@ -1229,7 +1229,7 @@ Lab 3.3 · 25 min
 
 Simulate replicate leak counts from the Poisson and negative binomial fits, compare the share of segments with no leak and the largest count with the observed values, and log the result.
 
-[D3_3_share_of_zeros.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_3_share_of_zeros.ipynb)
+[D3_3_share_of_zeros.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb)
 
 - [ ] Observed share of zeros and largest count (3 min)
 - [ ] Simulate from the Poisson fit (7 min)
@@ -1326,7 +1326,7 @@ Lab 3.4 · 25 min
 
 Repair the previous analyst's logistic fit, which a notice flag separates, then find the funnel in his consumption model, set classical and heteroskedasticity-consistent errors side by side, and close the diagnosis log with the corrected models.
 
-[D3_4_separation_hc.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D3_4_separation_hc.ipynb)
+[D3_4_separation_hc.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb)
 
 - [ ] The separated fit and its symptoms (5 min)
 - [ ] The cross-table that explains it, and the repair (5 min)
@@ -1467,7 +1467,7 @@ Lab 4.1 · 25 min
 
 Estimate the consumption difference of pressure-managed districts with naive and district-clustered standard errors side by side, and explain why the interval widens many times for the district-level term and little for household size.
 
-[D4_1_clustered_errors.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D4_1_clustered_errors.ipynb)
+[D4_1_clustered_errors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb)
 
 - [ ] Which predictors vary by household and which by district (4 min)
 - [ ] The naive fit (4 min)
@@ -1554,7 +1554,7 @@ Lab 4.2 · 25 min
 
 Fit a random-intercept model by district, plot each district's raw and shrunken effect against its size, and complete the table of naive, clustered and mixed-effects estimates.
 
-[D4_2_partial_pooling.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D4_2_partial_pooling.ipynb)
+[D4_2_partial_pooling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb)
 
 - [ ] Fit the random-intercept model (5 min)
 - [ ] District and household variance (4 min)
@@ -1643,7 +1643,7 @@ Lab 4.3 · 25 min
 
 Remove the candidate columns a utility could not justify for supply planning, tune ridge and lasso on the remaining 120 predictors, plot the coefficient paths and count how often each predictor is selected over bootstrap samples.
 
-[D4_3_ridge_lasso.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D4_3_ridge_lasso.ipynb)
+[D4_3_ridge_lasso.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb)
 
 - [ ] Remove the columns that fail data minimisation (4 min)
 - [ ] Ridge path and cross-validated penalty (5 min)
@@ -1725,7 +1725,7 @@ Lab 4.4 · 25 min
 
 Draft a one-page report of the consumption model from the supplied results, check it for numbers, intervals and limits, then choose a capstone brief and write its estimand and use.
 
-[D4_4_model_report.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D4_4_model_report.ipynb)
+[D4_4_model_report.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb)
 
 - [ ] The question, the use and the estimand (5 min)
 - [ ] Model, family and diagnostics (5 min)

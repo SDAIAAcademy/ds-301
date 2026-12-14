@@ -125,7 +125,7 @@ Lab 2.1 · 25 min
 
 Fit late payment with a linear model and a logistic model, count the predictions below zero and above one, and compare predicted with observed rates by decile.
 
-[D2_1_linear_vs_logistic.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_1_linear_vs_logistic.ipynb)
+[D2_1_linear_vs_logistic.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_1_linear_vs_logistic.ipynb)
 
 - [ ] Late-payment rates by band and autopay (4 min)
 - [ ] The linear probability model (5 min)
@@ -218,7 +218,7 @@ Lab 2.2 · 25 min
 
 Fit the late-payment model, turn the autopay coefficient into probability differences for three household profiles with intervals, and compare them with the single odds ratio.
 
-[D2_2_three_profiles.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_2_three_profiles.ipynb)
+[D2_2_three_profiles.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_2_three_profiles.ipynb)
 
 - [ ] Fit the model and read the odds ratios (5 min)
 - [ ] Describe the three profiles (3 min)
@@ -358,7 +358,7 @@ Lab 2.3 · 25 min
 
 Turn weekly leak reports into a year's count per pipe segment, fit a Poisson model with log kilometre-years as an offset, and read material, age and pressure as rate ratios.
 
-[D2_3_poisson_offset.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_3_poisson_offset.ipynb)
+[D2_3_poisson_offset.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_3_poisson_offset.ipynb)
 
 - [ ] Weekly reports into one count per segment (5 min)
 - [ ] Exposure: kilometres times years in service (4 min)
@@ -444,7 +444,7 @@ Lab 2.4 · 25 min
 
 Test the leak model's dispersion, refit it as a negative binomial model, and set rate ratios and expected counts with their intervals side by side for the two models.
 
-[D2_4_negative_binomial.ipynb](https://sdaiaacademy.github.io/ds-301/labs/D2_4_negative_binomial.ipynb)
+[D2_4_negative_binomial.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_4_negative_binomial.ipynb)
 
 - [ ] Variance against mean in groups (5 min)
 - [ ] The Pearson dispersion statistic (4 min)
