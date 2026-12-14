@@ -50,22 +50,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Three uses of a regression | [`D1_1_three_uses.ipynb`](labs/D1_1_three_uses.ipynb) |
-| 1.2 | Day 1 · Session 2 | Fake data first | [`D1_2_fake_data.ipynb`](labs/D1_2_fake_data.ipynb) |
-| 1.3 | Day 1 · Session 3 | A temperature spline | [`D1_3_temperature_spline.ipynb`](labs/D1_3_temperature_spline.ipynb) |
-| 1.4 | Day 1 · Session 4 | Interaction and marginal effects | [`D1_4_interaction_effects.ipynb`](labs/D1_4_interaction_effects.ipynb) |
-| 2.1 | Day 2 · Session 1 | Linear against logistic | [`D2_1_linear_vs_logistic.ipynb`](labs/D2_1_linear_vs_logistic.ipynb) |
-| 2.2 | Day 2 · Session 2 | Three household profiles | [`D2_2_three_profiles.ipynb`](labs/D2_2_three_profiles.ipynb) |
-| 2.3 | Day 2 · Session 3 | Leaks with an exposure | [`D2_3_poisson_offset.ipynb`](labs/D2_3_poisson_offset.ipynb) |
-| 2.4 | Day 2 · Session 4 | Dispersion and the negative binomial | [`D2_4_negative_binomial.ipynb`](labs/D2_4_negative_binomial.ipynb) |
-| 3.1 | Day 3 · Session 1 | Binned residuals | [`D3_1_binned_residuals.ipynb`](labs/D3_1_binned_residuals.ipynb) |
-| 3.2 | Day 3 · Session 2 | Influential districts | [`D3_2_influential_districts.ipynb`](labs/D3_2_influential_districts.ipynb) |
-| 3.3 | Day 3 · Session 3 | The share of zeros | [`D3_3_share_of_zeros.ipynb`](labs/D3_3_share_of_zeros.ipynb) |
-| 3.4 | Day 3 · Session 4 | Separation and robust errors | [`D3_4_separation_hc.ipynb`](labs/D3_4_separation_hc.ipynb) |
-| 4.1 | Day 4 · Session 1 | Clustered standard errors | [`D4_1_clustered_errors.ipynb`](labs/D4_1_clustered_errors.ipynb) |
-| 4.2 | Day 4 · Session 2 | Partial pooling | [`D4_2_partial_pooling.ipynb`](labs/D4_2_partial_pooling.ipynb) |
-| 4.3 | Day 4 · Session 3 | Ridge and lasso | [`D4_3_ridge_lasso.ipynb`](labs/D4_3_ridge_lasso.ipynb) |
-| 4.4 | Day 4 · Session 4 | A one-page model report | [`D4_4_model_report.ipynb`](labs/D4_4_model_report.ipynb) |
+| 1.1 | Day 1 · Session 1 | Three uses of a regression | [`D1_1_three_uses.ipynb`](labs/D1_1_three_uses.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_1_three_uses.ipynb) |
+| 1.2 | Day 1 · Session 2 | Fake data first | [`D1_2_fake_data.ipynb`](labs/D1_2_fake_data.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_2_fake_data.ipynb) |
+| 1.3 | Day 1 · Session 3 | A temperature spline | [`D1_3_temperature_spline.ipynb`](labs/D1_3_temperature_spline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_3_temperature_spline.ipynb) |
+| 1.4 | Day 1 · Session 4 | Interaction and marginal effects | [`D1_4_interaction_effects.ipynb`](labs/D1_4_interaction_effects.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_4_interaction_effects.ipynb) |
+| 2.1 | Day 2 · Session 1 | Linear against logistic | [`D2_1_linear_vs_logistic.ipynb`](labs/D2_1_linear_vs_logistic.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_1_linear_vs_logistic.ipynb) |
+| 2.2 | Day 2 · Session 2 | Three household profiles | [`D2_2_three_profiles.ipynb`](labs/D2_2_three_profiles.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_2_three_profiles.ipynb) |
+| 2.3 | Day 2 · Session 3 | Leaks with an exposure | [`D2_3_poisson_offset.ipynb`](labs/D2_3_poisson_offset.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_3_poisson_offset.ipynb) |
+| 2.4 | Day 2 · Session 4 | Dispersion and the negative binomial | [`D2_4_negative_binomial.ipynb`](labs/D2_4_negative_binomial.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_4_negative_binomial.ipynb) |
+| 3.1 | Day 3 · Session 1 | Binned residuals | [`D3_1_binned_residuals.ipynb`](labs/D3_1_binned_residuals.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_1_binned_residuals.ipynb) |
+| 3.2 | Day 3 · Session 2 | Influential districts | [`D3_2_influential_districts.ipynb`](labs/D3_2_influential_districts.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_2_influential_districts.ipynb) |
+| 3.3 | Day 3 · Session 3 | The share of zeros | [`D3_3_share_of_zeros.ipynb`](labs/D3_3_share_of_zeros.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb) |
+| 3.4 | Day 3 · Session 4 | Separation and robust errors | [`D3_4_separation_hc.ipynb`](labs/D3_4_separation_hc.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb) |
+| 4.1 | Day 4 · Session 1 | Clustered standard errors | [`D4_1_clustered_errors.ipynb`](labs/D4_1_clustered_errors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb) |
+| 4.2 | Day 4 · Session 2 | Partial pooling | [`D4_2_partial_pooling.ipynb`](labs/D4_2_partial_pooling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb) |
+| 4.3 | Day 4 · Session 3 | Ridge and lasso | [`D4_3_ridge_lasso.ipynb`](labs/D4_3_ridge_lasso.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb) |
+| 4.4 | Day 4 · Session 4 | A one-page model report | [`D4_4_model_report.ipynb`](labs/D4_4_model_report.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
