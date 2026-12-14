@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.3.0 (2026-12-14)
+
+- Replaced: Day 4, session 2 "Partial pooling" becomes "Time to an event: censoring and survival curves". Partial pooling and random intercepts are taught in DS-401. New slides `meter-question`, `finished-only-bias`, `km-curves`, `reading-km`, `hazard-idea`, `proportional-hazards`, `report-lifetimes` and the checkpoint `check-censoring`; `censored-meters`, `kaplan-meier` and `hazard-model` moved here from Day 2, session 3, with the hazard model now fitted to the lab's data.
+- New lab 4.2 "Meters to their first fault" on `data/meters.csv`, 1,200 pilot smart meters written by `prepare_data.py` (seed 301 + 2000): the two quick medians, a Kaplan-Meier table by hand checked against statsmodels, a Cox model against a constant-rate Poisson model with log weeks at risk as the offset, and a stretch item on proportional hazards. Removed: lab 4.2 "Partial pooling" and its reference results.
+- New script `labs/_tools/meter_figures.py` computes every number and the figure of the new session.
+- Day 2, session 3: new slides `zero-leaks`, `ratios-multiply` and `other-exposures`; the session outcome on censoring and the survival half of lab 2.3's stretch item moved to Day 4.
+- Day 4, session 1: the design-effect card uses ρ ≈ 0.07 from the naive model's residuals. Lab 4.4 reports the programme with its interval clustered by district (lab 4.1), in place of the mixed model; `readers-units` and `report-parts` follow.
+- Day 4 is now "Clusters, lifetimes and many predictors". LO2 adds first time-to-event models; LO4 no longer names a random-intercept model.
+- Day 1 `recap-ds201` and the pre-work notebook now name what comes from FN-103 (least squares as a projection) and from DS-201 (slope in units, robust interval, confounding), as a refresher only.
+- Practice questions: 20 exam-style items across all 16 sessions (`q-uses-03`, `q-fake-03`, `q-spline-03`, `q-spline-04`, `q-ame-03`, `q-family-03`, `q-logit-03`, `q-count-03`, `q-count-04`, `q-count-05`, `q-binned-03`, `q-influence-03`, `q-ppc-02`, `q-hc-02`, `q-cluster-03`, `q-censor-02`, `q-censor-03`, `q-censor-04`, `q-lasso-04`, `q-report-02`), two of them "choose TWO". Removed `q-pool-01` to `q-pool-03`; `q-censor-01` now links to Day 4.
+- Tools and sources: "Regression, survival and penalised models" (R survival in place of lme4); removed the statsmodels mixed-effects page and lme4, added survival on CRAN.
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: a skewed positive predictor on the log scale and how to read its coefficient per 10% and per doubling, `skewed-predictor` and `log-predictor-reading` (day 1, session 3), with a parallel example of commercial accounts.
