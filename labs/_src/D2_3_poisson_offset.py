@@ -18,7 +18,6 @@
 # - [ ] 4 · Rate ratios with intervals (6')
 # - [ ] 5 · Expected leaks for two segments (4')
 # - [ ] ✱ Stretch · Fit length as a predictor in place of the offset and read its coefficient
-# - [ ] ✱ Stretch · Time to the first leak of the year, with censoring
 
 # %%
 import os, sys, subprocess
@@ -202,47 +201,6 @@ try:
 except NotImplementedError:
     print("✱ stretch not done")
 
-# %% [markdown]
-# ## ✱ Stretch · Time to the first leak of the year
-#
-# A second question about the same reports: how long, from the first week a segment is observed in 2026, until its first leak report? A segment with no leak by week 52 has not "failed at week 52" and is not missing: it is **censored**, still without a leak when observation stopped. The clock is weeks under observation this year, not the age of the main.
-#
-# Build one row per segment with `weeks` (to the first leak, or to the end of observation) and `event` (1 for a leak, 0 for censored). Then compare the Kaplan-Meier median by material (`SurvfuncRight`) with the naive median of the leak times alone, and fit a Cox model (`PHReg`) with material, age, pressure and log length: a longer main reaches its first leak sooner.
-
-# %%
-from statsmodels.duration.survfunc import SurvfuncRight
-from statsmodels.duration.hazard_regression import PHReg
-
-
-def stretch_survival():
-    # BEGIN SOLUTION
-    start = weekly.groupby("segment_id")["week"].min()
-    first = weekly[weekly["leaks"] > 0].groupby("segment_id")["week"].min()
-    d = s.set_index("segment_id").copy()
-    d["event"] = d.index.map(first).notna().astype(int)
-    d["weeks"] = np.where(d["event"] == 1, d.index.map(first) - d.index.map(start) + 1, d["weeks_in_service"]).astype(float)
-    U.check((52 - d.index.map(start) + 1 == d["weeks_in_service"]).all() and (d["event"] == (d["leaks"] > 0)).all(),
-            "every segment is followed from its first observed week; segments with no leak are the censored ones")
-    print(f"{int(d['event'].sum())} segments with a first leak, {int((1 - d['event']).sum())} censored at the end of their observation")
-    for m, g in d.groupby("material", observed=True):
-        sf = SurvfuncRight(g["weeks"], g["event"])
-        naive = g.loc[g["event"] == 1, "weeks"].median()
-        print(f"{m:16s} Kaplan-Meier median {sf.quantile(0.5):4.0f} weeks; naive median of leak times only {naive:4.0f}")
-    d = d.reset_index()
-    cox = PHReg.from_formula("weeks ~ material + age_years + pressure_bar + np.log(length_km)", d, status=d["event"].values).fit()
-    hr = pd.DataFrame({"hazard_ratio": np.exp(cox.params), "low": np.exp(cox.conf_int()[:, 0]), "high": np.exp(cox.conf_int()[:, 1])},
-                      index=cox.model.exog_names)
-    print(hr.round(2).to_string())
-    U.check(hr.loc["np.log(length_km)", "low"] > 1 and hr.loc["age_years", "low"] > 1,
-            "longer and older mains reach their first leak sooner")
-    # END SOLUTION
-
-
-try:
-    stretch_survival()
-except NotImplementedError:
-    print("✱ stretch not done")
-
 # %%
 t = U.truth()["leaks"]
 U.note(f"Checked against the truth: the generator's rate rises by {t['age_per_year']} per year of age on the log scale (a ratio of {np.exp(10 * t['age_per_year']):.2f} per 10 years) and asbestos cement adds {t['material']['asbestos_cement']}.",
@@ -258,8 +216,6 @@ U.note(f"Checked against the truth: the generator's rate rises by {t['age_per_ye
 #    <details><summary>Answer</summary>Asbestos-cement mains have about 1.6 times the leaks per kilometre-year of PVC mains of the same age and pressure, in these data.</details>
 # 3. What happens to segments with no leak this year?
 #    <details><summary>Answer</summary>They stay in the model with a count of 0. Dropping them would make every rate look higher.</details>
-# 4. In the stretch, why is the median of the leak times alone the wrong answer to "how long until the first leak"?
-#    <details><summary>Answer</summary>It leaves out the censored segments, which went at least their whole observation without a leak, so it describes only the mains that leaked early and comes out far too short. Kaplan-Meier keeps them at risk until they leave observation.</details>
 #
 # ## Carry forward
 #

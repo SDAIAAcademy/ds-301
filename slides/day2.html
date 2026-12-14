@@ -390,98 +390,56 @@
   <aside class="notes"><p>5.6 times as many expected leaks: material, age and pressure multiply. A prediction without the offset is a rate for one kilometre-year, not a count for this main; a common slip.</p></aside>
 </section>
 
-<section class="slide" id="censored-meters" data-lo="LO2" data-label="Censoring">
-  <div class="kicker">Time to an event</div>
-  <h2>A meter still working at the cutoff is censored: neither a fault nor missing</h2>
+<section class="slide" id="zero-leaks" data-lo="LO2" data-label="Zero is a count">
+  <div class="kicker">Lab 2.3, step 1</div>
+  <h2>437 segments had no leak all year: they are counts of 0, not missing rows</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Meter</th><th class="num">Weeks followed</th><th>Status at the end</th></tr>
-      <tr><td>M1</td><td class="num">6</td><td>fault</td></tr>
-      <tr><td>M2</td><td class="num">9</td><td>still working</td></tr>
-      <tr><td>M3</td><td class="num">12</td><td>fault</td></tr>
-      <tr><td>M4</td><td class="num">15</td><td>still working</td></tr>
-      <tr><td>M5</td><td class="num">20</td><td>fault</td></tr>
-      <tr><td>M6</td><td class="num">26</td><td>still working</td></tr>
-      <tr><td>M7</td><td class="num">30</td><td>fault</td></tr>
-      <tr><td>M8</td><td class="num">40</td><td>still working</td></tr>
-    </table>
-    <div>
-      <p class="small">Median weeks to the first fault:</p>
-      <div class="stat"><div class="big">16</div><div class="lbl">drop the working meters</div></div>
-      <div class="stat"><div class="big">17.5</div><div class="lbl">count the cutoff as a fault</div></div>
-      <div class="stat"><div class="big">30</div><div class="lbl">Kaplan-Meier, censoring kept</div></div>
-    </div>
-  </div>
-  <aside class="notes"><p>Eight smart meters of a pilot, installed at different weeks and all read at the same cutoff: a parallel example, numbers from labs/_tools/parallel_examples.py. Ask first: what is the median time to a fault? Both quick answers are too short. Dropping M2, M4, M6 and M8 throws away four meters that went 9 to 40 weeks without a fault; calling the cutoff a fault invents four faults. "Half faulted" is no answer either: the meters were followed for different lengths of time.</p></aside>
-</section>
-
-<section class="slide" id="kaplan-meier" data-lo="LO2" data-label="Kaplan-Meier">
-  <div class="kicker">The Kaplan-Meier curve</div>
-  <h2>At each fault, keep the share of meters still at risk that did not fail</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th class="num">Week</th><th class="num">At risk</th><th class="num">Faults</th><th class="num">Still working</th></tr>
-      <tr><td class="num">6</td><td class="num">8</td><td class="num">1</td><td class="num">7/8 = 0.875</td></tr>
-      <tr><td class="num">12</td><td class="num">6</td><td class="num">1</td><td class="num">× 5/6 = 0.729</td></tr>
-      <tr><td class="num">20</td><td class="num">4</td><td class="num">1</td><td class="num">× 3/4 = 0.547</td></tr>
-      <tr class="hl"><td class="num">30</td><td class="num">2</td><td class="num">1</td><td class="num">× 1/2 = 0.273</td></tr>
+      <tr><th></th><th class="num">All 1,200 segments</th><th class="num">Zeros dropped</th></tr>
+      <tr><td>asbestos cement against PVC</td><td class="num">1.62</td><td class="num">1.44</td></tr>
+      <tr><td>age, per 10 years</td><td class="num">1.38</td><td class="num">1.29</td></tr>
+      <tr class="hl"><td>PVC, 10 years, 4 bar: leaks per km-year</td><td class="num">0.92</td><td class="num">1.43</td></tr>
     </table>
     <ul class="bullets">
-      <li>A censored meter counts as at risk until it leaves, then drops out without a step.</li>
-      <li>The median is the first week the curve reaches 0.5: week 30.</li>
-      <li>A curve that never reaches 0.5 has no median yet: say so.</li>
+      <li>46% of PVC segments had no leak, 17% of asbestos cement.</li>
+      <li>Dropping them keeps only the mains that happened to leak.</li>
+      <li>Every ratio moves towards 1; the base rate rises by half.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Work the second row aloud: M2 left at week 9 still working, so at week 12 six meters are at risk, not seven. statsmodels gives the same table (SurvfuncRight); R gives it with survival::survfit. Few meters remain at the right end, so its steps are large and uncertain.</p></aside>
+  <aside class="notes"><p>The usual way to lose them is an inner join of the weekly reports to the segment list: a segment with no report has no row to join. The lab's check counts 1,200 rows after the join. Zeros are most common on the least leaky mains, so dropping them raises those mains' rates most, and the contrasts the network engineer needs shrink. The right-hand column refits the same Poisson model on the 763 segments with at least one leak.</p></aside>
 </section>
 
-<section class="slide" id="hazard-model" data-lo="LO2" data-label="A hazard model">
-  <div class="kicker">A first hazard model</div>
-  <h2>Make B faults 1.5 times as often as make A per week at risk</h2>
-  <div class="cols cols-32">
-    <div class="figure">
-<!--FIG:km_pilot-->
-<svg viewBox="0 0 720 360" role="img" aria-label="Kaplan-Meier curves of 400 pilot meters: make B falls faster than make A; the horizontal line marks half still working">
-<rect x="70" y="20" width="630" height="290" fill="none" stroke="var(--line)"/>
-<line x1="70" x2="700" y1="310.0" y2="310.0" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="315.0" text-anchor="end" font-size="14" fill="var(--muted)">0</text>
-<line x1="70" x2="700" y1="237.5" y2="237.5" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="242.5" text-anchor="end" font-size="14" fill="var(--muted)">0.25</text>
-<line x1="70" x2="700" y1="165.0" y2="165.0" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="170.0" text-anchor="end" font-size="14" fill="var(--muted)">0.5</text>
-<line x1="70" x2="700" y1="92.5" y2="92.5" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="97.5" text-anchor="end" font-size="14" fill="var(--muted)">0.75</text>
-<line x1="70" x2="700" y1="20.0" y2="20.0" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="62" y="25.0" text-anchor="end" font-size="14" fill="var(--muted)">1</text>
-<line x1="70.0" x2="70.0" y1="310" y2="315" stroke="var(--muted)"/>
-<text x="70.0" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">0</text>
-<line x1="227.5" x2="227.5" y1="310" y2="315" stroke="var(--muted)"/>
-<text x="227.5" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">13</text>
-<line x1="385.0" x2="385.0" y1="310" y2="315" stroke="var(--muted)"/>
-<text x="385.0" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">26</text>
-<line x1="542.5" x2="542.5" y1="310" y2="315" stroke="var(--muted)"/>
-<text x="542.5" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">39</text>
-<line x1="700.0" x2="700.0" y1="310" y2="315" stroke="var(--muted)"/>
-<text x="700.0" y="332" text-anchor="middle" font-size="14" fill="var(--muted)">52</text>
-<text x="385" y="354" text-anchor="middle" font-size="14" fill="var(--muted)">weeks since installation</text>
-<text x="16" y="165" text-anchor="middle" font-size="14" fill="var(--muted)" transform="rotate(-90 16 165)">share still without a fault</text>
-<line x1="70" x2="700" y1="165.0" y2="165.0" stroke="var(--muted)" stroke-width="1.5"/>
-<polyline points="70.0,20.0 82.1,20.0 82.1,27.2 94.2,27.2 94.2,30.2 118.5,30.2 118.5,34.5 130.6,34.5 130.6,40.3 142.7,40.3 142.7,41.8 154.8,41.8 154.8,47.6 166.9,47.6 166.9,51.9 179.0,51.9 179.0,56.2 191.2,56.2 191.2,60.6 203.3,60.6 203.3,66.4 215.4,66.4 215.4,67.9 239.6,67.9 239.6,70.9 276.0,70.9 276.0,74.0 288.1,74.0 288.1,80.6 300.2,80.6 300.2,82.3 312.3,82.3 312.3,87.6 348.7,87.6 348.7,89.5 385.0,89.5 385.0,93.9 409.2,93.9 409.2,96.2 421.3,96.2 421.3,98.7 433.5,98.7 433.5,101.4 445.6,101.4 445.6,104.1 457.7,104.1 457.7,107.0 469.8,107.0 469.8,112.7 481.9,112.7 481.9,118.8 518.3,118.8 518.3,122.1 554.6,122.1 554.6,126.1 591.0,126.1 591.0,137.6 700.0,137.6" fill="none" stroke="var(--teal)" stroke-width="3"/>
-<text x="708.1" y="129.6" text-anchor="end" font-size="15" fill="var(--teal)">make A</text>
-<polyline points="70.0,20.0 82.1,20.0 82.1,21.4 94.2,21.4 94.2,27.2 106.3,27.2 106.3,28.7 118.5,28.7 118.5,33.0 130.6,33.0 130.6,38.8 142.7,38.8 142.7,47.6 154.8,47.6 154.8,54.8 166.9,54.8 166.9,59.2 179.0,59.2 179.0,62.1 191.2,62.1 191.2,66.4 203.3,66.4 203.3,73.7 215.4,73.7 215.4,78.0 227.5,78.0 227.5,83.8 239.6,83.8 239.6,85.3 251.7,85.3 251.7,89.7 263.8,89.7 263.8,92.7 276.0,92.7 276.0,100.5 288.1,100.5 288.1,106.9 300.2,106.9 300.2,108.5 312.3,108.5 312.3,111.9 336.5,111.9 336.5,115.3 348.7,115.3 348.7,122.4 360.8,122.4 360.8,124.2 372.9,124.2 372.9,129.9 385.0,129.9 385.0,135.9 445.6,135.9 445.6,141.0 469.8,141.0 469.8,149.7 494.0,149.7 494.0,152.9 506.2,152.9 506.2,156.1 530.4,156.1 530.4,160.2 542.5,160.2 542.5,164.5 591.0,164.5 591.0,170.8 627.3,170.8 627.3,182.4 700.0,182.4" fill="none" stroke="var(--coral)" stroke-width="3"/>
-<text x="708.1" y="204.4" text-anchor="end" font-size="15" fill="var(--coral)">make B</text>
-</svg>
-<!--/FIG:km_pilot-->
-      <div class="caption">400 synthetic pilot meters, installed in waves, read at one cutoff.</div>
-    </div>
+<section class="slide" id="ratios-multiply" data-lo="LO2" data-label="Ratios multiply">
+  <div class="kicker">Lab 2.3, step 4</div>
+  <h2>Rate ratios multiply: 1.38 per 10 years is 1.90 over 20 years, not 1.76</h2>
+  <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Model, B against A</th><th class="num">Ratio</th></tr>
-      <tr class="hl"><td>Cox hazard ratio</td><td class="num">1.51 (1.09 to 2.10)</td></tr>
-      <tr><td>Poisson, offset log weeks at risk</td><td class="num">1.52 (1.10 to 2.11)</td></tr>
-      <tr><td>Logistic on "faulted by the cutoff"</td><td class="num">1.72, no time</td></tr>
+      <tr><th>Older by</th><th class="num">Rate ratio</th><th class="num">More leaks</th></tr>
+      <tr><td>1 year</td><td class="num">exp(β) = 1.033</td><td class="num">3.3%</td></tr>
+      <tr><td>10 years</td><td class="num">exp(10β) = 1.38</td><td class="num">38%</td></tr>
+      <tr class="hl"><td>20 years</td><td class="num">1.38² = 1.90</td><td class="num">90%</td></tr>
+      <tr><td>30 years</td><td class="num">1.38³ ≈ 2.6</td><td class="num">about 160%</td></tr>
     </table>
+    <ul class="bullets">
+      <li>Choose the step the reader cares about: per decade, per bar.</li>
+      <li>Two bar more pressure: 1.32² = 1.74, at equal age and material.</li>
+      <li>10 × exp(β) = 10.3 is not a rate ratio of anything.</li>
+    </ul>
   </div>
-  <aside class="notes"><p>The Cox model (statsmodels PHReg, R survival::coxph) compares the weekly fault rates of the two makes and leaves the shape of the rate over time free. The Poisson row is the offset of this session again: the fault flag with log weeks at risk as the offset is a model with a constant hazard, and here it agrees. The logistic odds ratio answers another question and mixes in how long each meter was followed. Make A never reaches half faulted: its median is not reached. A hazard ratio assumes the ratio stays the same over time; the next check is to plot it.</p></aside>
+  <aside class="notes"><p>On the log scale effects add; on the rate scale they multiply. Adding 38% twice gives 76%, the wrong answer in the heading. The same holds for every log-link model of the course: odds ratios on Day 2, session 2, and hazard ratios on Day 4.</p></aside>
+</section>
+
+<section class="slide" id="other-exposures" data-lo="LO2" data-label="Other exposures">
+  <div class="kicker">The same offset elsewhere</div>
+  <h2>Any count with an exposure is a rate, and the offset model fits them all</h2>
+  <table class="t">
+    <tr><th>Count</th><th>Exposure</th><th>Rate reported</th></tr>
+    <tr><td>leaks on a main</td><td>kilometres × years in service</td><td>leaks per km-year</td></tr>
+    <tr><td>low-pressure complaints</td><td>customers × months</td><td>complaints per 1,000 customer-months</td></tr>
+    <tr class="hl"><td>first faults of meters</td><td>weeks each meter was followed</td><td>faults per 1,000 meter-weeks: a hazard</td></tr>
+  </table>
+  <p class="lead mt">Day 4 returns to the last row: time to a fault, when most meters have not failed yet.</p>
+  <aside class="notes"><p>The exposure is whatever the count would grow in proportion to if nothing else changed. Capstone brief C1 uses the second row. The third row is the bridge to Day 4, session 2: counting faults per meter-week keeps every meter still working in the denominator.</p></aside>
 </section>
 
 <section class="slide" id="check-offset" data-lo="LO2">
@@ -501,7 +459,7 @@
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes"><p>AI-off for the model and its reading. Typical slip: an inner join of counts to segments drops the segments with no leak. The check counts 1,200 rows. Age is reported per 10 years: exp(10β), not 10·exp(β). The second stretch item follows each segment to its first leak of the year; debrief after the lab only: 437 segments are censored, and the median of the leak times alone (15 weeks for PVC) is a third of the Kaplan-Meier median (45 weeks).</p></aside>
+  <aside class="notes"><p>AI-off for the model and its reading. Typical slip: an inner join of counts to segments drops the segments with no leak. The check counts 1,200 rows. Age is reported per 10 years: exp(10β), not 10·exp(β).</p></aside>
 </section>
 
 <!-- Session 4 -->
