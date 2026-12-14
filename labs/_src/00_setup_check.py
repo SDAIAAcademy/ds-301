@@ -35,7 +35,7 @@ print("Python", sys.version.split()[0])
 import sahil as U
 import statsmodels.formula.api as smf
 files = {"bills": U.bills, "districts": U.districts, "segments": U.segments, "weekly leak reports": U.leaks,
-         "district leak summary": U.district_leaks, "candidate predictors": U.candidates}
+         "district leak summary": U.district_leaks, "candidate predictors": U.candidates, "smart meter pilot": U.meters}
 for label, load in files.items():
     print(f"✅ {label}: {len(load())} rows")
 fit = smf.ols("log_m3 ~ household_size", data=U.bills()).fit()

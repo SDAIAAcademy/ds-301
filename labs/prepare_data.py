@@ -303,6 +303,49 @@ HANDOVER_MODELS = {
 }
 
 
+# ------------------------------------------------------------------ smart meters to their first fault (lab 4.2)
+
+METER_SHAPE = 1.4          # Weibull shape: the fault rate rises slowly with age
+METER_SCALE_WEEKS = 125.0  # Weibull scale for make A in an indoor box
+METER_HR = {"make B": 1.7, "kerbside box": 1.5}
+CUTOFF_WEEK = 104          # the meters are read once, at the end of week 104 of the pilot
+
+
+def make_meters(rng: np.random.Generator) -> pd.DataFrame:
+    """1,200 smart meters installed in waves over 78 weeks and read at one cutoff.
+
+    Each meter is followed from installation to its first fault, to its removal for another reason
+    (an account closed, a building demolished: unrelated to faults), or to the cutoff, whichever
+    comes first. Proportional hazards hold by construction.
+    """
+    n = 1200
+    make = rng.choice(["A", "B"], n, p=[0.6, 0.4])
+    site = rng.choice(["indoor", "kerbside"], n, p=[0.45, 0.55])
+    installed = rng.integers(1, 79, n)
+    follow = CUTOFF_WEEK - installed
+    hr = np.where(make == "B", METER_HR["make B"], 1.0) * np.where(site == "kerbside", METER_HR["kerbside box"], 1.0)
+    t_fault = METER_SCALE_WEEKS * (-np.log(rng.uniform(size=n)) / hr) ** (1 / METER_SHAPE)
+    removed = rng.uniform(size=n) < 0.06
+    t_removed = np.where(removed, rng.uniform(1, follow), np.inf)
+    t_cens = np.minimum(follow, t_removed)
+    fault = t_fault <= t_cens
+    weeks = np.maximum(1, np.where(fault, np.ceil(t_fault), np.floor(t_cens))).astype(int)
+    status = np.where(fault, "fault", np.where(t_removed < follow, "removed", "working"))
+    m = pd.DataFrame({"meter_id": [f"SM{i:04d}" for i in rng.permutation(n) + 1], "make": make, "site": site,
+                      "installed_week": installed, "weeks": weeks, "status": status})
+
+    def true_median(hr_make):
+        t = np.arange(1, 400, 0.01)
+        s = sum(p * np.exp(-hr_make * h * (t / METER_SCALE_WEEKS) ** METER_SHAPE) for p, h in ((0.45, 1.0), (0.55, METER_HR["kerbside box"])))
+        return round(float(t[np.argmax(s <= 0.5)]), 1)
+
+    TRUTH["meters"] = {"weibull_shape": METER_SHAPE, "scale_weeks_make_A_indoor": METER_SCALE_WEEKS,
+                       "hazard_ratio": METER_HR, "removed_share": 0.06, "cutoff_week": CUTOFF_WEEK,
+                       "true_median_weeks": {"A": true_median(1.0), "B": true_median(METER_HR["make B"])},
+                       "note": "removals are unrelated to faults, so censoring is non-informative by construction"}
+    return m.sort_values("meter_id").reset_index(drop=True)
+
+
 # ------------------------------------------------------------------ capstone datasets
 
 def make_capstone(rng: np.random.Generator, dist: pd.DataFrame) -> list[dict]:
@@ -377,7 +420,9 @@ def main() -> None:
     dleaks = make_district_leaks(seg, leaks)
     cand = make_candidates(rng, bills)
     make_capstone(np.random.default_rng(SEED + 1000), dist)
+    meters = make_meters(np.random.default_rng(SEED + 2000))
 
+    write_csv(meters, DATA / "meters.csv")
     write_csv(dist.drop(columns=["_u", "social_share", "villa_share"]), DATA / "districts.csv")
     write_csv(bills, DATA / "bills.csv", {"temperature_c": 1})
     write_csv(seg, DATA / "segments.csv")

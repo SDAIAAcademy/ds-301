@@ -157,6 +157,15 @@ def district_leaks() -> pd.DataFrame:
     return pd.read_csv(DATA / "handover" / "district_leaks.csv")
 
 
+def meters() -> pd.DataFrame:
+    """1,200 pilot smart meters: make, site, installation week, weeks followed and status at the end.
+
+    status is 'fault' (the first fault, in week `weeks` after installation), 'working' (still working
+    at the cutoff) or 'removed' (taken out for a reason unrelated to faults, still working).
+    """
+    return pd.read_csv(DATA / "meters.csv")
+
+
 def candidates() -> pd.DataFrame:
     """2,000 households with 126 candidate columns and next August's log consumption."""
     return pd.read_csv(DATA / "candidates.csv")
