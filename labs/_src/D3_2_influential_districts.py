@@ -5,7 +5,7 @@
 #
 # The previous analyst's district model says older mains do not leak more: its age coefficient is negative. It rests on 30 points, one per district, and a few points can carry a fit of 30. You measure each district's leverage and influence, refit without the three most influential, then trace them before deciding what to do: two are a data error, one is a real district unlike the others.
 #
-# **Use and estimand.** Descriptive: how district leak rates per 100 km move with the mean age and pressure of their mains, across Sahil's 30 districts in 2026.
+# **Use and estimand.** Descriptive: how district leak rates per 100 km move with the mean age and pressure of their mains, across the 30 districts of a water utility (the case organisation) in 2026.
 #
 # **AI policy.** AI-off for the influence measures and the decision. The hint-only tutor may help with the table and the stretch item.
 #
@@ -31,14 +31,14 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 d = U.district_leaks()

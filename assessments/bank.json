@@ -67,7 +67,7 @@
     {
       "id": "q-uses-03",
       "type": "single",
-      "prompt": "Sahil Water's planning team has a regression of monthly consumption on 40,000 bills. Villa households used 46% more water than standard households of the same size in the same month. The finance director wants the board paper to promise a saving. Moving 2,000 villas to the standard tariff would cut their demand by 46%. Households did not choose their band at random; it follows the type of property. The planning use of the bills was approved as a secondary use under the Personal Data Protection Law (PDPL). Which sentence should the board paper use?",
+      "prompt": "A water utility's planning team has a regression of monthly consumption on 40,000 bills. Villa households used 46% more water than standard households of the same size in the same month. The finance director wants the board paper to promise a saving. Moving 2,000 villas to the standard tariff would cut their demand by 46%. Households did not choose their band at random; it follows the type of property. The planning use of the bills was approved as a secondary use under the Personal Data Protection Law (PDPL). Which sentence should the board paper use?",
       "options": [
         "Villas used about 46% more than comparable standard homes; that is no tariff forecast",
         "Moving 2,000 villas to the standard tariff would cut their monthly demand by about 46%",
@@ -1207,7 +1207,7 @@
     {
       "id": "q-censor-01",
       "type": "single",
-      "prompt": "Sahil Water follows 60 new pressure valves to the end of the year. 18 have failed and 42 still work, most of them installed in the last months. An analyst reports the median of the 18 failure times as the median time to failure. What is wrong with it?",
+      "prompt": "A water utility follows 60 new pressure valves to the end of the year. 18 have failed and 42 still work, most of them installed in the last months. An analyst reports the median of the 18 failure times as the median time to failure. What is wrong with it?",
       "options": [
         "Nothing: only valves that failed have a time to failure",
         "The 42 working valves should be entered as failing at the cutoff",

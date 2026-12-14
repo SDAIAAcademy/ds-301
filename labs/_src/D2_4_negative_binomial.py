@@ -5,7 +5,7 @@
 #
 # The network engineer wants to choose mains for renewal from the rate ratios of lab 2.3. Before he does, you check the Poisson model's promise that a count's variance equals its mean. Some mains leak far more than others of the same kind, so the counts vary more, and the Poisson intervals are too narrow. You test the dispersion, refit with a negative binomial model and set the two side by side.
 #
-# **Use and estimand.** Descriptive: leaks per kilometre-year by material, age and pressure across Sahil's segments in 2026, as rate ratios and as expected counts, with honest intervals.
+# **Use and estimand.** Descriptive: leaks per kilometre-year by material, age and pressure across the segments of a water utility (the case organisation) in 2026, as rate ratios and as expected counts, with honest intervals.
 #
 # **AI policy.** AI-off for the dispersion check and the refit. The hint-only tutor may help with the table and the stretch item.
 #
@@ -31,7 +31,7 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -40,7 +40,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 print("mode:", U.MODE)
 

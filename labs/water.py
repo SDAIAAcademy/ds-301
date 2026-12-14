@@ -1,6 +1,6 @@
-"""Helpers for the DS-301 labs: the data of Sahil Water, effects with intervals, checks and safety nets.
+"""Helpers for the DS-301 labs: the data of the case organisation (a water utility), effects with intervals, checks and safety nets.
 
-    import sahil as U
+    import water as U
 
 NumPy, pandas, patsy and statsmodels. Nothing calls or downloads a model.
 
@@ -111,7 +111,7 @@ def stored(lab: str, name: str, mode: str | None = None):
     return _unjson(store[name])
 
 
-# ---------------------------------------------------------------- the data of Sahil Water
+# ---------------------------------------------------------------- the data of the utility
 
 def districts() -> pd.DataFrame:
     """30 districts: households, coastal, temperature offset, pressure management."""

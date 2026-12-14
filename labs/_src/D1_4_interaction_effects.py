@@ -5,7 +5,7 @@
 #
 # The planner's next question: how much more water does one more person in a household mean, in cubic metres a month, and is it the same on every tariff band? You let the size slope differ by band with an interaction, then turn the log-scale coefficients into the number she asked for: an average marginal effect in cubic metres, with an interval, for each band.
 #
-# **Use and estimand.** Descriptive: among Sahil's billed households, the average difference in monthly consumption between a household and the same household with one more person, by tariff band. It compares households; it is not what happens when someone moves in.
+# **Use and estimand.** Descriptive: among the billed households of a water utility (the case organisation), the average difference in monthly consumption between a household and the same household with one more person, by tariff band. It compares households; it is not what happens when someone moves in.
 #
 # **AI policy.** AI-off for the fit and the first reading of the interaction. The hint-only tutor may help with the plot and the stretch item.
 #
@@ -31,14 +31,14 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 b = U.bills()

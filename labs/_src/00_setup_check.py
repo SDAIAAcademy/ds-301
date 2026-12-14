@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Setup check
 #
-# Run this once before Day 1. It imports every library the labs use, reads each data file of Sahil Water and fits one small model. Nothing calls or downloads a model; a laptop processor or a Colab CPU runtime is enough.
+# Run this once before Day 1. It imports every library the labs use, reads each data file of the case organisation, a water utility, and fits one small model. Nothing calls or downloads a model; a laptop processor or a Colab CPU runtime is enough.
 
 # %%
 import os, sys, subprocess
@@ -15,7 +15,7 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -32,7 +32,7 @@ for name in ["numpy", "pandas", "scipy", "statsmodels", "sklearn", "matplotlib",
 print("Python", sys.version.split()[0])
 
 # %%
-import sahil as U
+import water as U
 import statsmodels.formula.api as smf
 files = {"bills": U.bills, "districts": U.districts, "segments": U.segments, "weekly leak reports": U.leaks,
          "district leak summary": U.district_leaks, "candidate predictors": U.candidates, "smart meter pilot": U.meters}

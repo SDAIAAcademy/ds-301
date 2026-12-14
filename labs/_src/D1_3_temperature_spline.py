@@ -5,7 +5,7 @@
 #
 # The planner plans supply month by month, and summer is where the network runs short. She asks how monthly consumption rises with temperature for a typical household. You fit log consumption with a straight temperature term, see what it misses, replace it with a spline, and draw the curve in cubic metres with its band.
 #
-# **Use and estimand.** Descriptive: the mean monthly consumption of a four-person household on the standard tariff, as a function of the month's temperature, among Sahil's billed households.
+# **Use and estimand.** Descriptive: the mean monthly consumption of a four-person household on the standard tariff, as a function of the month's temperature, among the billed households of a water utility (the case organisation).
 #
 # **AI policy.** AI-off for the first fit and its reading. The hint-only tutor may help with plotting and the stretch item.
 #
@@ -31,14 +31,14 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 b = U.bills()

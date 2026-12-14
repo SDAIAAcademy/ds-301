@@ -387,7 +387,7 @@
 
 <section class="slide" id="zeros-plot" data-lo="LO3" data-label="The share of zeros">
   <div class="kicker">Lab 3.3, steps 2 to 4</div>
-  <h2>No Poisson replicate has as many zero-leak segments as Sahil; the negative binomial does</h2>
+  <h2>No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does</h2>
   <div class="figure">
 <!--FIG:zeros-->
 <svg viewBox="0 0 720 400" role="img" aria-label="Share of segments with no leak in 1,000 replicate years: Poisson replicates run from 23% to 31%, negative binomial ones from 33% to 42%; the observed share, 36.4%, is beyond every Poisson replicate and in the middle of the negative binomial ones">
@@ -520,7 +520,7 @@
     lam = mu * gen.gamma(1 / alpha, alpha, size=(R, len(mu)))   # mean 1, variance alpha
     return gen.poisson(lam)</code></pre>
   <p class="lead">Each replicate gives each segment its own hidden leakiness: exactly what the Poisson model leaves out.</p>
-  <aside class="notes"><p>This is also how the generator built Sahil's leaks: a gamma frailty with shape 1.5 per segment. In R: rnbinom(n, size = 1/alpha, mu = mu).</p></aside>
+  <aside class="notes"><p>This is also how the generator built the leaks of the case organisation, a water utility: a gamma frailty with shape 1.5 per segment. In R: rnbinom(n, size = 1/alpha, mu = mu).</p></aside>
 </section>
 
 <section class="slide" id="zero-inflation" data-lo="LO3" data-label="Before a fancier model">
@@ -710,7 +710,7 @@
     <div class="card c-coral"><h4>Trace before you delete</h4><p class="small mb0">Errors are corrected; real units stay and are reported both ways.</p></div>
     <div class="card c-purple"><h4>Log with numbers</h4><p class="small mb0">Problem, evidence, fix: the diagnostics section of your capstone.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of the five problems would have changed a decision at Sahil. Usually: the district model (renewal) and the overdispersion (renewal list confidence).</p></aside>
+  <aside class="notes"><p>Ask which of the five problems would have changed a decision at the utility. Usually: the district model (renewal) and the overdispersion (renewal list confidence).</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

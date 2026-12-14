@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 3 (Simulation-based checks) · 25 min.
 #
-# The previous analyst's renewal plan used a Poisson model of leaks per segment. The network engineer asks a practical question: how many mains will have no leak next year, and how bad can the worst main get? A model that fits should be able to produce data that look like Sahil's. You simulate many replicate years from the Poisson fit and from a negative binomial fit, and compare the share of zero-leak segments and the largest count with what was observed.
+# The previous analyst's renewal plan used a Poisson model of leaks per segment. The network engineer asks a practical question: how many mains will have no leak next year, and how bad can the worst main get? A model that fits should be able to produce data that look like the leak records of the case organisation, a water utility. You simulate many replicate years from the Poisson fit and from a negative binomial fit, and compare the share of zero-leak segments and the largest count with what was observed.
 #
 # **Use and estimand.** Predictive: the share of segments with no leak in a year, and the largest count on one segment, as the model reproduces them.
 #
@@ -31,7 +31,7 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -40,7 +40,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 print("mode:", U.MODE)
 
@@ -153,7 +153,7 @@ for ax, key, label in ((axes[0], "zeros", "share of segments with no leak"), (ax
 axes[0].legend()
 plt.show()
 U.check(tails["poisson"]["zeros"] < 0.01 and 0.05 < tails["nb"]["zeros"] < 0.95,
-        "the Poisson model cannot produce as many zero-leak segments as Sahil has; the negative binomial can")
+        "the Poisson model cannot produce as many zero-leak segments as the utility has; the negative binomial can")
 
 # %% [markdown]
 # **Look at.** No test statistic was needed beyond counting. The check works for any model you can simulate from, and it answers in the network engineer's terms: how many mains with no leak, how bad the worst one.

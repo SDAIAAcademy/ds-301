@@ -5,7 +5,7 @@
 #
 # The planner takes the consumption model to the planning committee next week. She does not want coefficients on a log scale; she wants a page that says what was asked, what was fitted, how it was checked, what the numbers are in cubic metres and percentages, and what they do not mean. You draft that page from the stored results of this course, check it for numbers, intervals and limits, and then choose your capstone brief and write its use and estimand.
 #
-# **Use and estimand.** Descriptive: monthly household consumption at Sahil by household size, band and temperature, and the difference between programme and other districts, at equal household size, band and temperature.
+# **Use and estimand.** Descriptive: monthly household consumption at a water utility (the case organisation) by household size, band and temperature, and the difference between programme and other districts, at equal household size, band and temperature.
 #
 # **AI policy.** AI-off for the report text and the capstone choice: the wording is the skill. The hint-only tutor may comment on a draft you wrote, and help with the stretch item.
 #
@@ -31,14 +31,14 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 ame = U.stored("d1_4", "ame_table", "full")        # m³ a month per extra household member, by band
@@ -60,7 +60,7 @@ def write_head():
     return {"question": "How does a household's monthly consumption differ with its size, band and the month's temperature, and do programme districts use less?",
             "use": "descriptive",
             "estimand": "mean m³ a month per extra household member in each band, mean m³ at 20, 30 and 40 °C, and the percentage difference between "
-                        "programme and other districts at equal size, band and temperature, for Sahil's billed households in 2026"}
+                        "programme and other districts at equal size, band and temperature, for the utility's billed households in 2026"}
     # END SOLUTION
 
 # %%
@@ -159,7 +159,7 @@ U.text_check(LIMITS, {}, ["comparison", "district"], max_words=70)
 # **The page.** Your four parts make a report of well under a page. Read it as the planner would.
 
 # %%
-page = (f"## Household consumption at Sahil Water, 2026\n\n**Question.** {HEAD['question']}\n\n**Use.** {HEAD['use'].capitalize()}. "
+page = (f"## Household consumption at the utility, 2026\n\n**Question.** {HEAD['question']}\n\n**Use.** {HEAD['use'].capitalize()}. "
         f"**Estimand.** {HEAD['estimand']}.\n\n**Model and checks.** {MODEL}\n\n**Effects.** {EFFECTS}\n\n**Limits.** {LIMITS}\n")
 print(page)
 print(f"{len(page.split())} words")

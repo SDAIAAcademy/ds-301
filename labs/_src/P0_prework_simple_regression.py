@@ -3,7 +3,7 @@
 #
 # About two hours, before Day 1 and the supervised entry quiz.
 #
-# This notebook is a refresher of what FN-103 and DS-201 taught and Day 1 assumes, not a new course in least squares: fitting a line, reading its slope and intercept, its standard error and interval, its residuals, and the difference between an interval for a mean and an interval for one new household. It uses the bills of Sahil Water, the fictional utility of the course. Work through it at your own pace; each exercise has a stored answer, so the notebook runs to the end even if you skip one.
+# This notebook is a refresher of what FN-103 and DS-201 taught and Day 1 assumes, not a new course in least squares: fitting a line, reading its slope and intercept, its standard error and interval, its residuals, and the difference between an interval for a mean and an interval for one new household. It uses the bills of a water utility, the fictional case organisation of the course. Work through it at your own pace; each exercise has a stored answer, so the notebook runs to the end even if you skip one.
 #
 # **AI policy.** Work without an assistant: the entry quiz is supervised and asks the same things.
 #
@@ -30,14 +30,14 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 b = U.bills()

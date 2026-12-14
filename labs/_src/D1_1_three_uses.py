@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (A regression answers a question) · 25 min.
 #
-# The head of network and demand planning at Sahil Water keeps a folder of regression results that people send her. Before you fit anything this week, you sort five of them: does each claim describe, predict or explain a cause, and does the evidence it names support that use? Then you write the estimand of two of them: the quantity the claim is about, before any model.
+# The head of network and demand planning at a water utility (the case organisation) keeps a folder of regression results that people send her. Before you fit anything this week, you sort five of them: does each claim describe, predict or explain a cause, and does the evidence it names support that use? Then you write the estimand of two of them: the quantity the claim is about, before any model.
 #
 # **AI policy.** AI-off: this lab is a first interpretation, so no assistant. The stretch item may use the hint-only tutor.
 #
@@ -29,11 +29,11 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 # %% [markdown]

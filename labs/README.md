@@ -1,8 +1,8 @@
 # Regression and Generalised Linear Modelling: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-301 Regression and Generalised Linear Modelling (الانحدار والنماذج الخطية المُعمَّمة)**. Every lab works on **Sahil Water (شركة ساحل للمياه)**, a fictional utility with 40,000 households in 30 districts. Each lab starts from supplied files, so none depends on an earlier one, and each ends with a short verification note: what was checked against the generator's truth and what was not.
+Hands-on notebooks for the SDAIA Academy course **DS-301 Regression and Generalised Linear Modelling (الانحدار والنماذج الخطية المُعمَّمة)**. Every lab works on **a water utility (مرفق مياه)**, the case organisation: a fictional utility with 40,000 households in 30 districts. Each lab starts from supplied files, so none depends on an earlier one, and each ends with a short verification note: what was checked against the generator's truth and what was not.
 
-**Nothing calls or downloads a model.** A laptop processor or a Colab CPU runtime is enough. The optional hint-only tutor, Sadeed, is an instruction file, `tutor_instruction.md`, that you paste into an assistant your Academy has approved.
+**Nothing calls or downloads a model.** A laptop processor or a Colab CPU runtime is enough. The optional hint-only tutor is an instruction file, `tutor_instruction.md`, that you paste into an assistant your Academy has approved.
 
 ## Quick start
 
@@ -50,7 +50,7 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 **Assistant policy.** The supervised checks and each lab's first fit and interpretation are done without an assistant. In the other steps and the stretch items the tutor instruction may hint one step at a time; it never writes model code. The capstone is open to an assistant and is defended live.
 
-## The case study: Sahil Water
+## The case study: a water utility with 30 districts
 
 Synthetic and deterministic (seed 301), written by `prepare_data.py`. No real utility, household, district or person is described.
 

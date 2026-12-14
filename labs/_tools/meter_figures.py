@@ -19,7 +19,7 @@ from statsmodels.duration.hazard_regression import PHReg
 from statsmodels.duration.survfunc import SurvfuncRight
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import sahil as U  # noqa: E402
+import water as U  # noqa: E402
 
 
 def km(t, e):

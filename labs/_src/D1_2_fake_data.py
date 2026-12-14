@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 2 (Fake data first) · 25 min.
 #
-# Before you fit Sahil Water's real bills, you fit bills you made yourself. You keep the real households' size, band and temperature, invent their consumption from a model whose coefficients you chose, and fit it. If the fit cannot give back what you planted, the problem is in your code or your design, and the real data would never have told you.
+# Before you fit the real bills of a water utility (the case organisation), you fit bills you made yourself. You keep the real households' size, band and temperature, invent their consumption from a model whose coefficients you chose, and fit it. If the fit cannot give back what you planted, the problem is in your code or your design, and the real data would never have told you.
 #
 # **AI policy.** AI-off for the simulator and the first fit. The hint-only tutor may help with the stretch item.
 #
@@ -29,14 +29,14 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 b = U.bills()

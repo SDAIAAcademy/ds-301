@@ -5,7 +5,7 @@
 #
 # The pipe network engineer has weekly leak reports for 1,200 pipe segments and a budget to renew some of them. He asks how the leak rate differs by material, age and pressure. Segments differ in length and some entered service mid-year, so a raw count compares unlike things. You turn the reports into counts with an exposure and fit a Poisson model with an offset.
 #
-# **Use and estimand.** Descriptive: leaks per kilometre per year by material, age and pressure, across Sahil's segments in 2026, as rate ratios.
+# **Use and estimand.** Descriptive: leaks per kilometre per year by material, age and pressure, across the segments of a water utility (the case organisation) in 2026, as rate ratios.
 #
 # **AI policy.** AI-off for the model and its reading. The hint-only tutor may help with the aggregation and the stretch item.
 #
@@ -31,7 +31,7 @@ if IN_COLAB:
     os.chdir("/content/ds-301/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sahil.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -39,7 +39,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-import sahil as U
+import water as U
 print("mode:", U.MODE)
 
 weekly = U.leaks()

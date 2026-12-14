@@ -3,7 +3,7 @@
     uv run python _tools/parallel_examples.py          (from labs/)
 
 1. Day 1, session 3: a skewed positive predictor on the log scale. Synthetic commercial
-   accounts of Sahil Water (shops and offices) with their floor area; three fits and their
+   accounts of the utility (shops and offices) with their floor area; three fits and their
    readings per 10% and per doubling.
 2. Day 4, session 2: time to an event with right-censoring. Eight smart meters by hand
    (naive medians against Kaplan-Meier), small enough to work on the board. The 1,200 meters of

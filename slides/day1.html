@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome. Introduce yourself and ask one calibrating question: "Who has fitted a model with an interaction and had to explain it to someone outside the team?" A show of hands tells you how fast to take session 4. The rhythm of every day: four sessions, each about 25 minutes of ideas and a 25-minute lab.</p><p>Everyone works as a junior data scientist at Sahil Water, answering the head of network and demand planning. All data are synthetic.</p></aside>
+  <aside class="notes"><p>Welcome. Introduce yourself and ask one calibrating question: "Who has fitted a model with an interaction and had to explain it to someone outside the team?" A show of hands tells you how fast to take session 4. The rhythm of every day: four sessions, each about 25 minutes of ideas and a 25-minute lab.</p><p>Everyone works as a junior data scientist at a water utility, the case organisation, answering the head of network and demand planning. All data are synthetic.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
@@ -18,7 +18,7 @@
     <div class="card c-cyan"><h4>Predict</h4><p class="small mb0">How much will each district draw next August?</p></div>
     <div class="card c-coral"><h4>Explain a cause</h4><p class="small mb0">Would a usage letter make households use less?</p></div>
   </div>
-  <div class="callout note mt"><b>Sahil Water.</b> A fictional utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.</div>
+  <div class="callout note mt"><b>The case organisation.</b> A fictional water utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.</div>
   <aside class="notes"><p>Ask the room to name one regression they produced this year and say which of the three it was. Most will say "predict" or "describe"; many will admit a report read it as cause. That gap is the session.</p><p>The data: bills.csv, segments.csv, leaks.csv and two files from the analyst who left. His models carry the five problems of Day 3.</p></aside>
 </section>
 
@@ -246,7 +246,7 @@ def simulate(X, p, gen):
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?</p>
     <div class="opts">
-      <div class="opt" data-why="Confuses recovering a planted model with the real data following it">That Sahil's real bills follow a temperature spline</div>
+      <div class="opt" data-why="Confuses recovering a planted model with the real data following it">That the utility's real bills follow a temperature spline</div>
       <div class="opt" data-why="Reads coverage as a property of the effect, not of the interval method">That the temperature effect is causal</div>
       <div class="opt" data-why="Assumes the real data share the fake data's noise; real residuals may fan out or cluster">That the real model's intervals will cover 95%</div>
       <div class="opt" data-ok>That the code and the estimator work when the model is right</div>
@@ -452,7 +452,7 @@ def simulate(X, p, gen):
       <li>Log consumption on log area: AIC 336, against 626 with area as it is.</li>
     </ul>
   </div>
-  <aside class="notes"><p>A parallel example, not a lab: Sahil Water's commercial accounts, synthetic, from labs/_tools/parallel_examples.py. The log needs a positive predictor; a column with zeros needs a stated reason for any shift added before the log. Ask the room for other columns that would go the same way: incomes, lengths, counts of customers.</p></aside>
+  <aside class="notes"><p>A parallel example, not a lab: the utility's commercial accounts, synthetic, from labs/_tools/parallel_examples.py. The log needs a positive predictor; a column with zeros needs a stated reason for any shift added before the log. Ask the room for other columns that would go the same way: incomes, lengths, counts of customers.</p></aside>
 </section>
 
 <section class="slide" id="log-predictor-reading" data-lo="LO1" data-label="Reading a log predictor">

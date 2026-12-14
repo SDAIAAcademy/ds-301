@@ -6,7 +6,7 @@
  },
  "effects": "Each extra household member goes with 1.6 m³ a month more on the social tariff (1.5 to 1.7), 2.3 on the standard (2.3 to 2.4) and 5.0 for villas (4.8 to 5.2). A typical household uses 20.7 m³ in a 30 °C month and 37.9 m³ (37.3 to 38.4) in a 40 °C month. Households in programme districts used 7.8% less (between 15.3% less and 0.5% more, counting districts, not bills).",
  "head": {
-  "estimand": "mean m³ a month per extra household member in each band, mean m³ at 20, 30 and 40 °C, and the percentage difference between programme and other districts at equal size, band and temperature, for Sahil's billed households in 2026",
+  "estimand": "mean m³ a month per extra household member in each band, mean m³ at 20, 30 and 40 °C, and the percentage difference between programme and other districts at equal size, band and temperature, for the utility's billed households in 2026",
   "question": "How does a household's monthly consumption differ with its size, band and the month's temperature, and do programme districts use less?",
   "use": "descriptive"
  },

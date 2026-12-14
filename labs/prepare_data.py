@@ -1,4 +1,4 @@
-"""Write the synthetic data of Sahil Water (شركة ساحل للمياه) for the DS-301 labs.
+"""Write the synthetic data of the case organisation, a fictional water utility, for the DS-301 labs.
 
     uv run python prepare_data.py
 
