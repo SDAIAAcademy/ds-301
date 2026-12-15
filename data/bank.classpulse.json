@@ -63,16 +63,16 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 10
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 11
     },
     {
       "id": "check-fake-data-q1",
       "type": "single",
-      "prompt": "You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?",
+      "prompt": "You simulate bills from a model with a curved temperature term, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?",
       "options": [
-        "That the utility's real bills follow a temperature spline",
+        "That the utility's real bills follow that temperature curve",
         "That the temperature effect is causal",
         "That the real model's intervals will cover 95%",
         "That the code and the estimator work when the model is right"
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 19
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 20
     },
     {
       "id": "check-spline-q1",
@@ -125,7 +125,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The mean of the log is below the log of the mean, so exp(prediction) underestimates the mean. Add σ²/2 before exp, or use smearing.",
+      "explanation": "The mean of the log is below the log of the mean, so exp(prediction) underestimates the mean. Add σ²/2 before exp.",
       "misconceptions": [
         "",
         "Blames flexibility for a bias that any log model has; the spline's residuals showed no pattern",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 30
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 31
     },
     {
       "id": "check-interaction-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 39
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 40
     },
     {
       "id": "review-day1-q1",
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 3
     },
     {
@@ -243,9 +243,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 10
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 11
     },
     {
       "id": "check-logistic-q1",
@@ -279,9 +279,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 18
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 19
     },
     {
       "id": "check-offset-q1",
@@ -315,9 +315,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 29
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 30
     },
     {
       "id": "check-dispersion-q1",
@@ -327,7 +327,7 @@
         "A much smaller rate ratio, since the Poisson estimate is inflated",
         "The same interval, with a better AIC",
         "A similar rate ratio with an interval about one and a half times as wide",
-        "No answer: counts with overdispersion need a zero-inflated model"
+        "No answer: overdispersed counts need a separate model for the zeros"
       ],
       "key": {
         "indices": [
@@ -352,9 +352,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 37
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 38
     },
     {
       "id": "review-day2-q1",
@@ -388,8 +388,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 3
     },
     {
@@ -399,7 +399,7 @@
       "options": [
         "Nothing: some bins always fall outside",
         "Switch to a Poisson model of faults",
-        "Use robust standard errors",
+        "Widen the standard errors to allow for it",
         "Give age a curved term, such as a spline, and plot the binned residuals again"
       ],
       "key": {
@@ -424,8 +424,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 11
     },
     {
@@ -460,8 +460,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 19
     },
     {
@@ -496,8 +496,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 27
     },
     {
@@ -522,7 +522,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A huge coefficient with a huge standard error points to separation; a flag created by the outcome is leakage as well, so no estimation method rescues it.",
+      "explanation": "A huge coefficient with a huge standard error points to separation; a flag that comes after the outcome cannot be used to predict it, so no estimation method rescues it.",
       "misconceptions": [
         "Reads a runaway coefficient as a very strong real effect",
         "",
@@ -532,8 +532,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 35
     },
     {
@@ -568,8 +568,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 3
     },
     {
@@ -604,8 +604,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 11
     },
     {
@@ -640,8 +640,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 24
     },
     {
@@ -676,8 +676,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 33
     },
     {
@@ -712,8 +712,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 41
     },
     {
@@ -748,9 +748,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 5
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 7
     },
     {
       "id": "q-uses-02",
@@ -784,9 +784,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 6
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 8
     },
     {
       "id": "q-uses-03",
@@ -820,9 +820,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 5
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 7
     },
     {
       "id": "q-fake-01",
@@ -856,9 +856,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 16
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 17
     },
     {
       "id": "q-fake-02",
@@ -888,9 +888,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 18
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 19
     },
     {
       "id": "q-fake-03",
@@ -924,9 +924,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 17
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 18
     },
     {
       "id": "q-spline-01",
@@ -960,9 +960,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 27
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 28
     },
     {
       "id": "q-spline-02",
@@ -996,9 +996,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 26
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 27
     },
     {
       "id": "q-logpred-01",
@@ -1032,9 +1032,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 29
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 30
     },
     {
       "id": "q-spline-03",
@@ -1068,9 +1068,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 23
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 24
     },
     {
       "id": "q-spline-04",
@@ -1104,9 +1104,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 25
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 26
     },
     {
       "id": "q-ame-01",
@@ -1140,9 +1140,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 33
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 34
     },
     {
       "id": "q-ame-02",
@@ -1176,9 +1176,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 34
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 35
     },
     {
       "id": "q-ame-03",
@@ -1212,9 +1212,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 35
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 36
     },
     {
       "id": "q-family-01",
@@ -1223,7 +1223,7 @@
       "options": [
         "A linear model of the number of faults, with meter age as a predictor",
         "A logistic model of whether the district had at least one meter fault in the month",
-        "A Poisson or negative binomial model of faults with log meters as an offset",
+        "A Poisson model of faults with log meters as an offset",
         "A linear model of faults divided by meters installed, with no weights"
       ],
       "key": {
@@ -1248,9 +1248,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 6
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 24
     },
     {
       "id": "q-family-02",
@@ -1280,9 +1280,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 7
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 6
     },
     {
       "id": "q-family-03",
@@ -1292,7 +1292,7 @@
         "Acceptable for this one average difference, since every rate stays well inside 0 and 1",
         "Wrong, because a straight line on a 0 or 1 outcome gives a biased average difference",
         "Acceptable for any use, including the predicted chance of a late bill for each single bill",
-        "Wrong, because a late flag must be modelled as a count with an exposure term"
+        "Wrong, because a late flag must be modelled as a count with a Poisson family"
       ],
       "key": {
         "indices": [
@@ -1316,9 +1316,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 9
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 10
     },
     {
       "id": "q-logit-01",
@@ -1352,9 +1352,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 13
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 14
     },
     {
       "id": "q-logit-02",
@@ -1389,9 +1389,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 17
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 18
     },
     {
       "id": "q-logit-03",
@@ -1425,9 +1425,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 15
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 16
     },
     {
       "id": "q-count-01",
@@ -1461,9 +1461,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 23
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 24
     },
     {
       "id": "q-count-03",
@@ -1497,9 +1497,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 27
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 28
     },
     {
       "id": "q-count-05",
@@ -1533,9 +1533,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 25
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 26
     },
     {
       "id": "q-count-02",
@@ -1570,9 +1570,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 33
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 34
     },
     {
       "id": "q-count-04",
@@ -1607,9 +1607,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
-      "slide": 35
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
+      "slide": 36
     },
     {
       "id": "q-binned-01",
@@ -1643,8 +1643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 7
     },
     {
@@ -1679,8 +1679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 9
     },
     {
@@ -1715,8 +1715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 8
     },
     {
@@ -1751,8 +1751,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 16
     },
     {
@@ -1788,8 +1788,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 17
     },
     {
@@ -1825,8 +1825,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 17
     },
     {
@@ -1861,8 +1861,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 23
     },
     {
@@ -1897,8 +1897,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 26
     },
     {
@@ -1907,7 +1907,7 @@
       "prompt": "A logistic model gives a flag a coefficient of 25 with a standard error of 5,000. A cross-table shows that every row with the flag has the outcome. The flag is recorded before the outcome and is legitimate. What do you do?",
       "options": [
         "Report the odds ratio of exp(25), since the flag predicts the outcome without error",
-        "Fit with a penalty, such as Firth's method or a small ridge penalty, and say so",
+        "Fit with a method that shrinks the estimate, such as Firth's method, and say so",
         "Keep the fit and use HC3 standard errors, which are robust to the problem",
         "Remove the rows with the flag and refit the model on the remaining rows"
       ],
@@ -1923,7 +1923,7 @@
       "scored": true,
       "timer": 75,
       "displayMode": "full",
-      "explanation": "The coefficient runs away because of separation; for a legitimate predictor a penalty gives a finite, honest estimate. A flag created by the outcome would instead be removed.",
+      "explanation": "The coefficient runs away because of separation; for a legitimate predictor a fit that shrinks it, such as Firth's method, gives a finite, honest estimate. A flag created by the outcome would instead be removed.",
       "misconceptions": [
         "Reports a runaway estimate as a finding",
         "",
@@ -1933,8 +1933,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 31
     },
     {
@@ -1965,8 +1965,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 33
     },
     {
@@ -2001,8 +2001,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 33
     },
     {
@@ -2037,8 +2037,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 6
     },
     {
@@ -2073,8 +2073,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 8
     },
     {
@@ -2109,8 +2109,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 7
     },
     {
@@ -2145,8 +2145,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 16
     },
     {
@@ -2181,8 +2181,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 17
     },
     {
@@ -2217,8 +2217,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 23
     },
     {
@@ -2253,8 +2253,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 20
     },
     {
@@ -2290,8 +2290,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 28
     },
     {
@@ -2326,8 +2326,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 30
     },
     {
@@ -2362,8 +2362,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 31
     },
     {
@@ -2399,8 +2399,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 32
     },
     {
@@ -2435,8 +2435,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 37
     },
     {
@@ -2471,8 +2471,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000,
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000,
       "slide": 37
     },
     {
@@ -2507,8 +2507,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000
     },
     {
       "id": "q-capstone-02",
@@ -2543,8 +2543,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000
     },
     {
       "id": "q-capstone-03",
@@ -2578,8 +2578,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000
     },
     {
       "id": "q-capstone-04",
@@ -2609,8 +2609,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797327328000,
-      "updatedAt": 1797327328000
+      "createdAt": 1797370679000,
+      "updatedAt": 1797370679000
     }
   ]
 }

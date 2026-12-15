@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute standard errors clustered by district
 - Explain why clustering widens some intervals and not others
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#programme-question] Do the 13 programme districts use less water? The naive answer is suspiciously sure
 
 *The case*
@@ -64,7 +66,7 @@ Pressure management is decided per district. How many pieces of evidence are the
 
 #### [day4#unit-of-variation] Ask first where each predictor varies: within districts or only between them
 
-*Lab 4.1, step 1*
+*Where each predictor varies*
 
 | Predictor | Varies | Evidence comes from |
 | --- | --- | --- |
@@ -81,11 +83,11 @@ Pressure management is decided per district. How many pieces of evidence are the
 - Every household in it carries the same deviation.
 - 9,423 bills from D17 repeat one district's deviation 9,423 times.
 
-- **Design effect.** With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.
+- **How much wider.** The design effect: with m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.
 
 #### [day4#clustered-se] Clustered errors let residuals within a district be correlated in any way
 
-*Lab 4.1, step 3*
+*Errors by district*
 
 ```python
 fit = smf.ols(FORMULA, data=b).fit(
@@ -99,13 +101,13 @@ fit = smf.ols(FORMULA, data=b).fit(
 
 #### [day4#ratios] The programme's standard error grows 13.7 times; household size's does not grow at all
 
-*Lab 4.1, step 4*
+*Term by term*
 
-Figure: Clustered over naive standard errors. Lab 4.1.
+Figure: Clustered over naive standard errors.
 
-#### [day4#interval-changes] From "certainly about 8% less" to "somewhere between 15% less and no difference"
+#### [day4#interval-changes] The programme's interval, naive and clustered by district
 
-*Lab 4.1, step 3*
+*The honest interval*
 
 - **Naive.** −8.3% to −7.2%. A planner would budget on it.
 - **Clustered by district.** −15.3% to +0.5%. A planner would ask for more districts or a trial.
@@ -148,6 +150,8 @@ Estimate the consumption difference of pressure-managed districts with naive and
 - Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time
 - Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#meter-question] How long does a smart meter last before its first fault, and does make B fail sooner?
 
 *The asset manager's question*
@@ -162,7 +166,7 @@ Estimate the consumption difference of pressure-managed districts with naive and
 
 #### [day4#censored-meters] A meter still working at the cutoff is censored: neither a fault nor missing
 
-*Lab 4.2, step 1*
+*Meters still working*
 
 | Meter | Weeks followed | Status at the end |
 | --- | --- | --- |
@@ -179,11 +183,11 @@ Median weeks to the first fault:
 
 - **16** drop the working meters
 - **17.5** count the cutoff as a fault
-- **30** Kaplan-Meier, censoring kept
+- **30** keep working meters at risk until they leave
 
-#### [day4#finished-only-bias] Averaging only the finished lifetimes is biased: a late install can only finish early
+#### [day4#finished-only-bias] Why do the latest installs show the shortest lifetimes?
 
-*Lab 4.2, step 2*
+*Finished lifetimes only*
 
 | Installed in | Longest possible follow-up | Median week of the faults seen |
 | --- | --- | --- |
@@ -192,12 +196,12 @@ Median weeks to the first fault:
 | weeks 53 to 78 | 51 | 23 |
 
 - A fault is only recorded if it comes before the reading.
-- So every finished lifetime is shorter than its meter's follow-up.
+- So every finished lifetime is shorter than its meter's follow-up: averaging only them is biased.
 - Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.
 
 #### [day4#kaplan-meier] At each fault, keep the share of meters still at risk that did not fail
 
-*Lab 4.2, step 3*
+*Step by step*
 
 | Week | At risk | Faults | Still working |
 | --- | --- | --- | --- |
@@ -207,18 +211,18 @@ Median weeks to the first fault:
 | 30 | 2 | 1 | × 1/2 = 0.273 |
 
 - A censored meter counts as at risk until it leaves, then drops out without a step.
-- The median is the first week the curve reaches 0.5: week 30.
+- These steps make the Kaplan-Meier curve, an estimate of the share still working at each week: the survival curve. Its median is the first week it reaches 0.5: week 30.
 - A curve that never reaches 0.5 has no median yet: say so.
 
 #### [day4#km-curves] Half of the make B meters had a fault by week 56; half of make A by week 81
 
-*Lab 4.2, step 3*
+*Two makes*
 
-Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
+Figure: Kaplan-Meier curves by make, 1,200 pilot meters.
 
 #### [day4#reading-km] Read three things from a curve: the median, the share still working at a time, and how many are left
 
-*Lab 4.2, step 3*
+*Reading the curve*
 
 | Make | Median, weeks | Still working at 52 | at 78 | Still at risk at 78 |
 | --- | --- | --- | --- | --- |
@@ -229,7 +233,7 @@ Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
 
 #### [day4#hazard-idea] The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure
 
-*From Day 2*
+*A rate over time*
 
 | Make | Faults | Meter-weeks at risk | Per 1,000 meter-weeks |
 | --- | --- | --- | --- |
@@ -240,9 +244,11 @@ Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
 - 11.9 ÷ 7.4 = 1.6: make B's crude rate ratio.
 - As a Poisson model: the fault flag with log weeks at risk as the offset.
 
-#### [day4#hazard-model] At equal site, make B faults 1.7 times as often per week at risk as make A
+#### [day4#hazard-model] At equal site, how many times as often per week at risk does make B fault?
 
-*Lab 4.2, step 4*
+*A hazard model*
+
+A Cox model compares the weekly fault rates and leaves their shape over age free; exp(β) is a hazard ratio.
 
 ```python
 cox = PHReg.from_formula(
@@ -258,9 +264,9 @@ cox = PHReg.from_formula(
 | Poisson, offset log weeks at risk | 1.65 (1.38 to 1.96) |
 | Logistic on "faulted by the reading" | 1.86, ignores time |
 
-#### [day4#proportional-hazards] A hazard ratio assumes the same ratio at every age: fit it by period and compare
+#### [day4#proportional-hazards] A hazard ratio assumes proportional hazards, the same ratio at every age: fit it by period and compare
 
-*Lab 4.2, stretch*
+*The same ratio at every age?*
 
 | Make B against A, at equal site | Hazard ratio | 95% interval |
 | --- | --- | --- |
@@ -275,7 +281,7 @@ The intervals overlap: no clear sign that the ratio changes. If it did, report a
 
 - **The curve.** Medians and the share still working at a stated week, with the number still at risk.
 - **The ratio.** Hazard ratio with its interval, at equal site; never as "lasts 1.7 times shorter".
-- **The assumption.** Censoring must be unrelated to faults. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.
+- **The assumption.** Censoring must be unrelated to faults: non-informative censoring. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.
 
 #### [day4#check-censoring] What does this coding do to the curve?
 
@@ -313,6 +319,8 @@ Follow 1,200 pilot smart meters of two makes to their first fault, show why the 
 - Tune ridge and lasso penalties by cross-validation
 - Measure how stable the lasso's selection is
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#candidates] Billing exported 126 candidate columns to predict August consumption
 
 *The case*
@@ -323,43 +331,49 @@ Follow 1,200 pilot smart meters of two makes to their first fault, show why the 
 
 #### [day4#minimisation] Remove what the purpose cannot justify, before you check whether it predicts
 
-*Lab 4.3, step 1*
+*Minimisation first*
 
 - The PDPL limits personal data to the minimum needed for the purpose (Article 11).
 - Health data is sensitive data under the Law.
 - A supply forecast needs none of the six columns.
 
-> **What goes wrong.** "Let the lasso decide." A penalty chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.
+> **What goes wrong.** "Let the model decide." A model chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.
 
 #### [day4#ridge] Ridge shrinks every coefficient a little and keeps them all
 
-*Lab 4.3, step 2*
+*Shrinking every coefficient*
 
-- Least squares plus a penalty on the sum of squared coefficients.
+- Least squares plus a penalty, a cost on the sum of squared coefficients (L2). A penalty on a fit is regularisation.
 - Correlated predictors share the weight between them.
 - Standardise first, so one penalty treats all alike.
 
-**120** nonzero coefficients at the cross-validated penalty, 34.6
+**120** nonzero coefficients at the penalty that predicts best, 34.6
+
+> **Recap.** Cross-validation fits on part of the data and scores on the held-out rest, to choose a setting such as the penalty.
 
 #### [day4#lasso] The lasso sets coefficients to zero: one fit selects 27 of 120 predictors
 
-*Lab 4.3, step 3*
+*Setting coefficients to zero*
 
-- A penalty on the sum of absolute coefficients.
+- A penalty on the sum of absolute coefficients (L1).
 - Cross-validation picks the penalty that predicts best.
 - That penalty is chosen for prediction, not to find the true predictors.
 
 - **Correlated groups.** The twelve lag months are correlated at about 0.9. The lasso picks some of a group and drops the rest, almost at random.
 
-#### [day4#selection] Over 100 bootstrap samples, eight predictors are selected every time; the rest come and go
+#### [day4#selection] Refit the lasso on 100 resampled data sets: which predictors does it keep every time?
 
-*Lab 4.3, step 4*
+*Stability*
 
-Figure: Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent. Lab 4.3.
+> **Recap.** A bootstrap sample draws n rows with replacement from the n rows of the data.
+
+Figure: Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent.
+
+Eight are selected every time; the rest come and go.
 
 #### [day4#report-stable] Report the stable set for prediction; report no selected predictor as a "driver"
 
-*Lab 4.3, step 5*
+*What to report*
 
 - **Defensible.** "Eight predictors were selected in every bootstrap sample; the forecast uses the lasso's predictions."
 - **Not defensible.** "The lasso shows that October consumption and dishwashers drive August demand."
@@ -402,6 +416,8 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 - Separate descriptive, predictive and causal statements
 - State the limits of a model in a report
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#report-parts] A model report has five parts, and the capstone README has the same five
 
 *The report*
@@ -414,7 +430,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#readers-units] Write m³ and percentages, never coefficients on a log scale
 
-*Lab 4.4, step 3*
+*The reader's units*
 
 | Not for the planner | For the planner |
 | --- | --- |
@@ -424,7 +440,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#three-uses-again] The use decides which words you may write
 
-*Lab 4.4, steps 1 and 4*
+*Words that claim*
 
 - **Descriptive.** "used", "differed", "at equal size and band": the consumption report.
 - **Predictive.** "forecast", "expected", "with this error": the August forecast.
@@ -432,7 +448,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#limits] Limits say what the numbers are not, what the intervals leave out, and where not to use the model
 
-*Lab 4.4, step 4*
+*Where the model stops*
 
 - The programme figure compares districts that chose to join; it is not the saving from joining.
 - Intervals cover sampling and district variation in 2026, not a change of tariff.
@@ -440,7 +456,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#briefs] Three briefs from the planner; each hides a problem your diagnostics should find
 
-*Lab 4.4, step 5*
+*The capstone briefs*
 
 - **C1 · Pressure complaints.** Complaints per 1,000 customers, 30 districts × 12 months. Counts with an exposure.
 - **C2 · Kit offer.** 6,000 households, letter or text chosen at random. A binary outcome.

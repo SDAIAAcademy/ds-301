@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.0",
   "build": {
-    "at": "2026-12-15T09:35:28Z",
-    "version": "2027.3.0",
-    "commit": "9d5f1f7"
+    "at": "2026-12-15T21:37:59Z",
+    "version": "2027.4.0",
+    "commit": "61b2a5e"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-301",
     "code": "DS-301",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Regression and Generalised Linear Modelling",
     "tagline": "Fit linear, logistic and count models that answer a stated question, check them by simulating from the fit, and report effects with intervals people can read",
     "description": "Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.",

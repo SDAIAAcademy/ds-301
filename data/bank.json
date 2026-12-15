@@ -6,7 +6,7 @@
     "code": "DS-301",
     "title": "Regression and Generalised Linear Modelling",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -42,9 +42,9 @@
     {
       "id": "check-fake-data-q1",
       "type": "single",
-      "prompt": "You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?",
+      "prompt": "You simulate bills from a model with a curved temperature term, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?",
       "options": [
-        "That the utility's real bills follow a temperature spline",
+        "That the utility's real bills follow that temperature curve",
         "That the temperature effect is causal",
         "That the real model's intervals will cover 95%",
         "That the code and the estimator work when the model is right"
@@ -82,7 +82,7 @@
       "correct": [
         0
       ],
-      "explanation": "The mean of the log is below the log of the mean, so exp(prediction) underestimates the mean. Add σ²/2 before exp, or use smearing.",
+      "explanation": "The mean of the log is below the log of the mean, so exp(prediction) underestimates the mean. Add σ²/2 before exp.",
       "misconceptions": [
         "",
         "Blames flexibility for a bias that any log model has; the spline's residuals showed no pattern",
@@ -256,7 +256,7 @@
         "A much smaller rate ratio, since the Poisson estimate is inflated",
         "The same interval, with a better AIC",
         "A similar rate ratio with an interval about one and a half times as wide",
-        "No answer: counts with overdispersion need a zero-inflated model"
+        "No answer: overdispersed counts need a separate model for the zeros"
       ],
       "correct": [
         2
@@ -315,7 +315,7 @@
       "options": [
         "Nothing: some bins always fall outside",
         "Switch to a Poisson model of faults",
-        "Use robust standard errors",
+        "Widen the standard errors to allow for it",
         "Give age a curved term, such as a spline, and plot the binned residuals again"
       ],
       "correct": [
@@ -411,7 +411,7 @@
       "correct": [
         1
       ],
-      "explanation": "A huge coefficient with a huge standard error points to separation; a flag created by the outcome is leakage as well, so no estimation method rescues it.",
+      "explanation": "A huge coefficient with a huge standard error points to separation; a flag that comes after the outcome cannot be used to predict it, so no estimation method rescues it.",
       "misconceptions": [
         "Reads a runaway coefficient as a very strong real effect",
         "",
@@ -1014,7 +1014,7 @@
       "options": [
         "A linear model of the number of faults, with meter age as a predictor",
         "A logistic model of whether the district had at least one meter fault in the month",
-        "A Poisson or negative binomial model of faults with log meters as an offset",
+        "A Poisson model of faults with log meters as an offset",
         "A linear model of faults divided by meters installed, with no weights"
       ],
       "correct": [
@@ -1031,8 +1031,8 @@
         "LO2"
       ],
       "day": 2,
-      "session": 1,
-      "slide": "family-from-outcome",
+      "session": 3,
+      "slide": "offset",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -1073,7 +1073,7 @@
         "Acceptable for this one average difference, since every rate stays well inside 0 and 1",
         "Wrong, because a straight line on a 0 or 1 outcome gives a biased average difference",
         "Acceptable for any use, including the predicted chance of a late bill for each single bill",
-        "Wrong, because a late flag must be modelled as a count with an exposure term"
+        "Wrong, because a late flag must be modelled as a count with a Poisson family"
       ],
       "correct": [
         0
@@ -1603,14 +1603,14 @@
       "prompt": "A logistic model gives a flag a coefficient of 25 with a standard error of 5,000. A cross-table shows that every row with the flag has the outcome. The flag is recorded before the outcome and is legitimate. What do you do?",
       "options": [
         "Report the odds ratio of exp(25), since the flag predicts the outcome without error",
-        "Fit with a penalty, such as Firth's method or a small ridge penalty, and say so",
+        "Fit with a method that shrinks the estimate, such as Firth's method, and say so",
         "Keep the fit and use HC3 standard errors, which are robust to the problem",
         "Remove the rows with the flag and refit the model on the remaining rows"
       ],
       "correct": [
         1
       ],
-      "explanation": "The coefficient runs away because of separation; for a legitimate predictor a penalty gives a finite, honest estimate. A flag created by the outcome would instead be removed.",
+      "explanation": "The coefficient runs away because of separation; for a legitimate predictor a fit that shrinks it, such as Firth's method, gives a finite, honest estimate. A flag created by the outcome would instead be removed.",
       "misconceptions": [
         "Reports a runaway estimate as a finding",
         "",

@@ -1,27 +1,27 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.0",
   "build": {
-    "at": "2026-12-15T09:35:28Z",
-    "version": "2027.3.0",
-    "commit": "9d5f1f7"
+    "at": "2026-12-15T21:37:59Z",
+    "version": "2027.4.0",
+    "commit": "61b2a5e"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 175,
-    "words": 11909,
-    "notes": 159,
+    "slides": 177,
+    "words": 12255,
+    "notes": 161,
     "notes_ratio": 0.91,
     "activities": 19,
     "styles": 9,
     "slide_minutes": null,
     "components": {
-      "cards": 69,
+      "cards": 68,
       "pills": 0,
-      "callouts": 47,
-      "tables": 32,
+      "callouts": 52,
+      "tables": 33,
       "code": 9,
       "tokens": 0,
       "flows": 6,
@@ -39,10 +39,10 @@
       "figures": 15,
       "matrices": 0,
       "timers": 3,
-      "columns": 83,
+      "columns": 82,
       "images": 0,
       "drawings": 31,
-      "fragments": 21
+      "fragments": 283
     },
     "minutes": 800
   },
@@ -52,17 +52,17 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Linear models that answer a question",
-      "slides": 42,
-      "words": 3078,
-      "notes": 38,
-      "notes_ratio": 0.9,
+      "slides": 43,
+      "words": 3134,
+      "notes": 39,
+      "notes_ratio": 0.91,
       "activities": 4,
       "styles": 0,
       "slide_minutes": null,
       "components": {
-        "cards": 18,
+        "cards": 17,
         "pills": 0,
-        "callouts": 15,
+        "callouts": 17,
         "tables": 5,
         "code": 4,
         "tokens": 0,
@@ -81,10 +81,10 @@
         "figures": 4,
         "matrices": 0,
         "timers": 0,
-        "columns": 22,
+        "columns": 21,
         "images": 0,
         "drawings": 8,
-        "fragments": 14
+        "fragments": 81
       },
       "minutes": 200,
       "sessions": [
@@ -93,14 +93,14 @@
           "label": "Session 1",
           "title": "A regression answers a question",
           "slides": 9,
-          "words": 753,
+          "words": 766,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 7,
+            "cards": 6,
             "pills": 0,
             "callouts": 4,
             "tables": 1,
@@ -121,10 +121,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 4,
+            "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 7
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Fake data first",
           "slides": 9,
-          "words": 625,
+          "words": 634,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -165,7 +165,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 12
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Transformations and splines",
           "slides": 11,
-          "words": 817,
+          "words": 870,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -184,7 +184,7 @@
           "components": {
             "cards": 3,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 6,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -206,7 +206,7 @@
             "columns": 8,
             "images": 0,
             "drawings": 3,
-            "fragments": 0
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Interactions and marginal effects",
           "slides": 11,
-          "words": 723,
+          "words": 694,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 2,
-            "fragments": 7
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -259,9 +259,9 @@
       "kind": "day",
       "label": "Day 2",
       "title": "Generalised linear models",
-      "slides": 40,
-      "words": 2602,
-      "notes": 36,
+      "slides": 41,
+      "words": 2772,
+      "notes": 37,
       "notes_ratio": 0.9,
       "activities": 5,
       "styles": 4,
@@ -270,7 +270,7 @@
         "cards": 10,
         "pills": 0,
         "callouts": 11,
-        "tables": 10,
+        "tables": 11,
         "code": 2,
         "tokens": 0,
         "flows": 1,
@@ -291,7 +291,7 @@
         "columns": 20,
         "images": 0,
         "drawings": 8,
-        "fragments": 0
+        "fragments": 73
       },
       "minutes": 200,
       "sessions": [
@@ -299,10 +299,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "Links and families",
-          "slides": 8,
-          "words": 550,
-          "notes": 7,
-          "notes_ratio": 0.88,
+          "slides": 9,
+          "words": 688,
+          "notes": 8,
+          "notes_ratio": 0.89,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
@@ -310,7 +310,7 @@
             "cards": 2,
             "pills": 0,
             "callouts": 3,
-            "tables": 2,
+            "tables": 3,
             "code": 0,
             "tokens": 0,
             "flows": 0,
@@ -331,7 +331,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 20
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Reading a logistic model",
           "slides": 8,
-          "words": 515,
+          "words": 528,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -372,7 +372,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 16
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Counts and exposure",
           "slides": 11,
-          "words": 704,
+          "words": 731,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Overdispersion",
           "slides": 10,
-          "words": 598,
+          "words": 590,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -454,7 +454,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 3,
-            "fragments": 0
+            "fragments": 12
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Check and repair",
       "slides": 38,
-      "words": 2683,
+      "words": 2733,
       "notes": 34,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 12,
         "pills": 0,
-        "callouts": 10,
+        "callouts": 11,
         "tables": 7,
         "code": 1,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 15,
         "images": 0,
         "drawings": 8,
-        "fragments": 7
+        "fragments": 56
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Residuals that tell you something",
           "slides": 9,
-          "words": 680,
+          "words": 681,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -538,7 +538,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 13
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Influential observations",
           "slides": 8,
-          "words": 554,
+          "words": 553,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 11
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Simulation-based checks",
           "slides": 8,
-          "words": 501,
+          "words": 519,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -620,7 +620,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 2,
-            "fragments": 7
+            "fragments": 15
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Separation and error structure",
           "slides": 10,
-          "words": 689,
+          "words": 721,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -639,7 +639,7 @@
           "components": {
             "cards": 4,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 4,
             "code": 0,
             "tokens": 0,
@@ -661,7 +661,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 17
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Clusters, lifetimes and many predictors",
       "slides": 44,
-      "words": 3140,
+      "words": 3210,
       "notes": 40,
       "notes_ratio": 0.91,
       "activities": 5,
@@ -683,7 +683,7 @@
       "components": {
         "cards": 22,
         "pills": 0,
-        "callouts": 9,
+        "callouts": 11,
         "tables": 9,
         "code": 2,
         "tokens": 0,
@@ -705,7 +705,7 @@
         "columns": 23,
         "images": 0,
         "drawings": 7,
-        "fragments": 0
+        "fragments": 70
       },
       "minutes": 200,
       "sessions": [
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "Clustered data",
           "slides": 9,
-          "words": 573,
+          "words": 564,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -745,7 +745,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 10
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Time to an event: censoring and survival curves",
           "slides": 13,
-          "words": 1039,
+          "words": 1077,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -786,7 +786,7 @@
             "columns": 9,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "Penalised regression",
           "slides": 9,
-          "words": 606,
+          "words": 655,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -805,7 +805,7 @@
           "components": {
             "cards": 6,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 5,
             "tables": 0,
             "code": 0,
             "tokens": 0,
@@ -827,7 +827,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 16
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Reporting a model",
           "slides": 10,
-          "words": 657,
+          "words": 649,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 19
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -912,7 +912,7 @@
         "columns": 3,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 3
       },
       "minutes": null,
       "sessions": []
@@ -987,8 +987,9 @@
       "level": "Applied",
       "slides": [
         "day2#late-payment-question",
-        "day2#family-from-outcome",
         "day2#lpm-breaks",
+        "day2#logit-link",
+        "day2#family-from-outcome",
         "day2#decile-plot",
         "day2#when-lpm-ok",
         "day2#check-family",

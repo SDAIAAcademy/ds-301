@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.3.0"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,6 +48,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Transformations and splines**: A log outcome makes effects multiplicative, and a spline lets temperature bend without guessing its shape
 - **Session 4 · Interactions and marginal effects**: An interaction lets the effect of household size differ by tariff band, and an average marginal effect turns coefficients into cubic metres
 
+#### [day1#course-map] The course at a glance
+
+*Regression and Generalised Linear Modelling*
+
 ### Session 1: A regression answers a question
 
 #### [day1#s1] A regression answers a question
@@ -57,6 +61,20 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Distinguish descriptive, predictive and causal uses of a regression
 - State the estimand of a question before choosing a model
 - Judge whether the evidence behind a published claim supports the use it states
+
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#recap-ds201] What this course assumes you know
+
+*Before we start*
+
+- A regression coefficient is the difference in the outcome per unit of its predictor, the other predictors held equal.
+- Least squares picks the coefficients that make the sum of squared residuals, observed minus fitted values, smallest.
+- An estimate's sampling distribution is how it would vary over repeated samples; its spread is the standard error (SE).
+- A 95% confidence interval comes from a method that holds the true value in 95% of repeated samples.
+- A confounder moves with both a predictor and the outcome; leaving it out shifts that predictor's coefficient.
+
+Refreshers: pre-work notebook P0; FN-103; DS-201.
 
 #### [day1#planner-folder] Every regression the planner receives answers one of three questions
 
@@ -86,10 +104,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 1. **1 · Question** How much more water does one more person mean?
 2. **2 · Estimand** Average difference in m³ a month, billed households, by band
-3. **3 · Model** Log consumption with size, band, a temperature spline
+3. **3 · Model** Consumption on size, band and a curve in temperature
 4. **4 · Estimate** A number with an interval, in the estimand's units
 
-> **Takeaway.** The estimand decides the model and what its output must be turned into. Lab 1.4 answers exactly this one.
+> **Takeaway.** The estimand decides the model and what its output must be turned into.
 
 #### [day1#what-each-use-needs] Each use asks something different of the data
 
@@ -101,24 +119,14 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 A good fit supports none of them on its own.
 
-#### [day1#secondary-use] A planning model built on billing data is a secondary use of that data
+#### [day1#secondary-use] May the utility build planning models from its billing data?
 
 *The national rules*
 
-- The General Rules for Secondary Use of Data define it as using data **for purposes other than those of collection**.
-- The Personal Data Protection Law asks that personal data be **limited to the minimum necessary** for the purpose.
-- So every model of this course states its purpose, and lab 4.3 removes the columns that purpose cannot justify.
+- Planning with billing data is a secondary use: in the General Rules for Secondary Use of Data, use **for purposes other than those of collection**.
+- The Personal Data Protection Law (PDPL) asks for data minimisation: personal data **limited to the minimum necessary** for the purpose.
+- So every model here states its purpose; lab 4.3 drops the columns it cannot justify.
 - Households appear as pseudonymised keys; results are reported by band or district only.
-
-#### [day1#recap-ds201] You can already fit a line, put an interval on its slope and spot confounding
-
-*What you bring from FN-103 and DS-201*
-
-- Least squares as a projection of the outcome on the predictors (FN-103)
-- The slope in the reader's units, with a robust interval when residuals fan out (DS-201)
-- A confounder that moves a slope when the two travel together (DS-201)
-
-- **New here.** Curves and interactions, families other than the normal, checks by simulation, grouped data, time to an event and many predictors.
 
 #### [day1#check-three-uses] Which use does this evidence support?
 
@@ -156,19 +164,21 @@ Label five published regression claims descriptive, predictive or causal, decide
 - Recover known coefficients and check their intervals by coverage
 - Show what leaving out a correlated term does to a coefficient
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#why-fake-data] On real data you never learn whether the fit got the answer right
 
 *The problem with real data*
 
 - A fit always returns numbers, with intervals, whatever the code does.
-- Fake data reverse it: **you choose the coefficients**, generate outcomes, fit, and compare.
+- Fake data reverse it: outcomes simulated from coefficients **you choose**, then fitted and compared.
 - A miss means the code, the model or the design is wrong.
 
-- **In lab 1.2.** The 40,000 real households keep their size, band and temperature; only their consumption is invented from a model you write.
+- **In the lab.** The 40,000 real households keep size, band and temperature; only consumption is simulated, from a model you write.
 
 #### [day1#simulator-code] A simulator is the model written forwards
 
-*Lab 1.2, step 1*
+*Simulating outcomes*
 
 ```python
 # file: D1_2_fake_data.ipynb
@@ -185,7 +195,7 @@ def simulate(X, p, gen):
 
 #### [day1#recovery] One fit gives back what you planted, to within its standard error
 
-*Lab 1.2, step 2*
+*Getting the planted values back*
 
 | Term | Planted | Estimate |
 | --- | --- | --- |
@@ -193,29 +203,29 @@ def simulate(X, p, gen):
 | social band | -0.450 | -0.4474 |
 | villa band | 0.400 | 0.3918 |
 | temperature, per degree | 0.030 | 0.0299 |
-| sigma | 0.300 | 0.3023 |
+| residual SD, σ | 0.300 | 0.3023 |
 
-Solution run of lab 1.2, full mode, 40,000 simulated households.
+One fit to 40,000 simulated households (lab 1.2, full mode).
 
-#### [day1#coverage] Over 200 fake data sets, 94% of the intervals hold the planted value
+#### [day1#coverage] Over 200 fake data sets, how often does the 95% interval hold the planted value?
 
-*Lab 1.2, step 3*
+*Honest intervals*
 
 Figure: 200 estimates of the size coefficient; the planted value in coral.
 
 - The spread of the 200 estimates, 0.00083, matches one fit's standard error, 0.00079.
-- 94% is within simulation noise of 95%.
+- The share of intervals holding the true value is their coverage: 94%, within simulation noise of 95%.
 - Coverage is a claim you can test, not a property you trust.
 
-#### [day1#omitted-band] Leave out the band and the size coefficient drifts, with no warning
+#### [day1#omitted-band] Leave out the band: what happens to the size coefficient?
 
-*Lab 1.2, step 4*
+*A term left out*
 
 - **0.095** planted
 - **0.0943** with the band
 - **0.0761** without the band
 
-> **Why.** Social-tariff households are larger (5.5 people against 4.2 on standard) and, in this fake world, use much less. Without the band, size absorbs part of the band's shift.
+> **Why.** The band is a confounder: social-tariff households are larger (5.5 people against 4.2 on standard) and here use much less. Size absorbs the band's shift; nothing in the fit warns you.
 
 #### [day1#fake-data-limits] Fake data test the method, never the world
 
@@ -230,9 +240,9 @@ Figure: 200 estimates of the size coefficient; the planted value in coral.
 
 *Checkpoint*
 
-**Question:** You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?
+**Question:** You simulate bills from a model with a curved temperature term, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?
 
-- A. That the utility's real bills follow a temperature spline
+- A. That the utility's real bills follow that temperature curve
 - B. That the temperature effect is causal
 - C. That the real model's intervals will cover 95%
 - D. That the code and the estimator work when the model is right
@@ -263,28 +273,36 @@ Simulate monthly consumption for 40,000 households from a known model, recover i
 - Plot a fitted curve with its band and back-transform it correctly
 - Put a skewed positive predictor on the log scale and read its coefficient per 10% or per doubling
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#log-scale] On the log scale, a coefficient is a percentage change
 
 *Transformations*
 
+> **Recap.** A log transform replaces a positive value by its logarithm, so equal ratios become equal steps; it suits right-skewed values.
+
 - Consumption is skewed, and a hot month adds a share, not a fixed amount.
 - A coefficient b on log consumption means about **100 × (eb − 1)%** per unit.
-- The straight temperature term in lab 1.3: 3.0% more per degree, at every temperature.
+- The straight temperature term: 3.0% more per degree, at every temperature.
 
 - **Rule of thumb.** For b below 0.1, the percentage is close to 100 × b. For 0.40 it is 49%, not 40%.
 
-#### [day1#straight-line-misses] A straight temperature term is too high in mild months and too low in hot ones
+#### [day1#straight-line-misses] Where does a straight temperature term go wrong?
 
-*Lab 1.3, step 2*
+*What a straight line misses*
 
-Figure: Mean residual in each two-degree bin, 40,000 bills. Lab 1.3 solution run.
+Figure: Mean residual in each two-degree bin, 40,000 bills.
+
+Too low in the coolest and hottest months, too high in mild ones: a U.
+
+> **The fix.** Let the term bend: a spline, a smooth curve made of polynomial pieces (teal).
 
 #### [day1#what-a-spline-is] A spline lets the data choose the curve; you choose only how flexible
 
 *A flexible term*
 
-- Polynomial pieces joined smoothly at knots.
-- `bs(temperature_c, df=5)`: five columns; the model weights them.
+- The pieces meet smoothly at points called knots.
+- `bs(temperature_c, df=5)`: five degrees of freedom, five columns; the model weights them.
 - Its coefficients mean nothing alone: read the curve.
 
 ```python
@@ -296,9 +314,9 @@ smf.ols("log_m3 ~ household_size + tariff_band"
 
 #### [day1#temp-curve] Consumption is flat until about 28 °C, then doubles by 40 °C
 
-*Lab 1.3, step 4*
+*The fitted curve*
 
-Figure: Four people, standard tariff: mean m³ a month. Lab 1.3.
+Figure: Four people, standard tariff: mean m³ a month.
 
 | °C | m³ | 95% band |
 | --- | --- | --- |
@@ -313,17 +331,17 @@ Figure: Four people, standard tariff: mean m³ a month. Lab 1.3.
 - **Interval for the mean.** Where the average household of this kind sits: 37.3 to 38.4 m³ at 40 °C. Narrow, because 40,000 bills pin it down.
 - **Interval for one household.** Where one such household's bill may fall: many times wider, since σ is about 0.31 on the log scale.
 
-#### [day1#median-vs-mean] exp(prediction) is the median; the mean is about 5% higher
+#### [day1#median-vs-mean] Back on the m³ scale, is exp(prediction) the median bill or the mean bill?
 
-*Lab 1.3, step 5*
+*Back to cubic metres*
 
 - **19.7 m³** exp(prediction) at 30 °C
-- **20.7 m³** exp(prediction + σ²/2)
 - **20.4 m³** observed mean, 435 such bills
+- **20.7 m³** exp(prediction + σ²/2)
 
-> **What goes wrong.** A plan that sums exp(prediction) over households runs about 5% short, every month.
+> **The median.** The mean is about 5% higher: a plan that sums exp(prediction) runs 5% short every month.
 
-#### [day1#skewed-predictor] A floor area from 15 to 1,324 m² goes into the model as its log
+#### [day1#skewed-predictor] A floor area from 15 to 1,324 m²: how should it enter the model?
 
 *Transforming a predictor*
 
@@ -332,7 +350,7 @@ Figure: Four people, standard tariff: mean m³ a month. Lab 1.3.
 
 - Twice the floor area goes with a share more water, not a fixed amount.
 - A straight term lets the few largest premises set the slope.
-- Log consumption on log area: AIC 336, against 626 with area as it is.
+- The Akaike information criterion (AIC), a fit score charging for each parameter, lower better: 336 on log area, 626 on area as it is.
 
 #### [day1#log-predictor-reading] Read a log predictor per 10% or per doubling, never per unit
 
@@ -344,7 +362,7 @@ Figure: Four people, standard tariff: mean m³ a month. Lab 1.3.
 | log m³ on log area | 0.599 | 1.1^0.599: 5.9% more | 2^0.599: 51% more |
 | m³ on log area | 20.3 | 20.3 × ln 1.1: 1.9 m³ | 20.3 × ln 2: 14.1 m³ |
 
-> **What goes wrong.** Reading 0.599 as "60% more per doubling". With logs on both sides the coefficient is an elasticity: about 0.6% more water per 1% more area.
+> **What goes wrong.** Reading 0.599 as "60% more per doubling". With logs on both sides it is an elasticity: the percentage change in the outcome per 1% more predictor, here about 0.6%.
 
 #### [day1#check-spline] What did the planner's total get wrong?
 
@@ -382,9 +400,11 @@ Fit log consumption with a straight temperature term and with a spline, compare 
 - Compute an average marginal effect on the outcome scale
 - Report marginal effects by group with intervals from simulation
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#interaction-meaning] An interaction gives each band its own slope for household size
 
-*Lab 1.4, steps 1 and 2*
+*Different slopes by band*
 
 ```python
 "log_m3 ~ tariff_band * household_size
@@ -405,11 +425,11 @@ Fit log consumption with a straight temperature term and with a spline, compare 
 
 - 12.1% of a villa's bill is many more cubic metres than 7.6% of a small flat's.
 - The effect in m³ depends on each household's level: its band, size and month.
-- So compute it for every household, then average: an **average marginal effect**.
+- So compute it for every household, then average: an average marginal effect.
 
 #### [day1#ame-recipe] An average marginal effect: predict, add one, predict again, average
 
-*Lab 1.4, step 3*
+*The recipe*
 
 1. **1 · Predict** each bill as it is, in m³
 2. **2 · Change** the same bill with one more person
@@ -420,7 +440,7 @@ Fit log consumption with a straight temperature term and with a spline, compare 
 
 #### [day1#interval-by-simulation] The interval comes from redoing the average under 1,000 plausible coefficient vectors
 
-*Lab 1.4, step 4*
+*Intervals by simulation*
 
 - Draw coefficient vectors from their estimated sampling distribution.
 - Recompute the average marginal effect for each draw.
@@ -434,11 +454,11 @@ U.contrast(f, b, "household_size",
 
 #### [day1#ame-bands] One more person goes with 1.6 m³ more on social and 5.0 m³ more on villa
 
-*Lab 1.4, step 5*
+*Effects by band*
 
-Figure: Average marginal effect of household size by band, m³ a month, with 95% intervals. Lab 1.4, 40,000 bills.
+Figure: Average marginal effect of one more person by band, m³ a month, 95% intervals.
 
-#### [day1#describe-not-cause] Write the effect as a comparison of households, not as what a tariff does
+#### [day1#describe-not-cause] The villa effect in one sentence for the planner
 
 *The sentence*
 
@@ -447,7 +467,7 @@ Figure: Average marginal effect of household size by band, m³ a month, with 95%
 
 > **The course rule.** Bands are tied to income and housing. No coefficient is presented as a tariff's effect on poorer households.
 
-#### [day1#check-interaction] What is the villa effect of one more person?
+#### [day1#check-interaction] How many m³ go with one more person in a villa?
 
 *Checkpoint*
 
@@ -485,7 +505,7 @@ Add a tariff-by-household-size interaction to the spline model, compute the aver
 
 *Next*
 
-Late payment as a probability, leak reports as counts with pipe length as exposure. Finish any lab of today at home; each starts from the supplied files.
+Late payment as a probability, leak reports as counts on pipes of different lengths.
 
 ## Day 2: Generalised linear models
 
@@ -529,6 +549,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Fit a linear probability model and a logistic model to the same outcome
 - Show where the linear model breaks
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#late-payment-question] Which bills are likely to be paid late? The outcome is a flag
 
 *The billing manager's question*
@@ -543,21 +565,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - A probability lives between 0 and 1.
 - Near the bounds, differences are squeezed: 3.8% cannot fall by 20 points.
 
-#### [day2#family-from-outcome] The outcome chooses the family; the link connects its mean to a straight line
+#### [day2#lpm-breaks] A straight line fitted to the late flag, and its predictions for autopay bills
 
-*Generalised linear models*
+*A straight line for a flag*
 
-| Outcome | Family | Link | A coefficient is |
-| --- | --- | --- | --- |
-| m³ a month (log) | normal | identity | a difference in log m³ |
-| late or not | binomial | logit | a difference in log odds |
-| leaks on a segment | Poisson or negative binomial | log | a difference in log rate |
-
-Straight on the link scale; curved, and bounded, on the outcome's scale.
-
-#### [day2#lpm-breaks] The straight line gives 4,369 bills a negative chance of being late
-
-*Lab 2.1, steps 2 and 3*
+A straight line fitted to a 0/1 outcome is a linear probability model.
 
 - **−25 points** autopay, the same for every bill
 - **4,369** predictions below 0, all on autopay
@@ -565,17 +577,44 @@ Straight on the link scale; curved, and bounded, on the outcome's scale.
 
 > **What goes wrong.** A line subtracts the same 25 points from a bill at 30% and from a bill at 4%. The second has nothing left to lose.
 
-#### [day2#decile-plot] By decile, the logistic model sits on the diagonal; the line misses at both ends
+#### [day2#logit-link] A scale on which a straight line can run on forever while the probability p stays between 0 and 1
 
-*Lab 2.1, step 5*
+*A scale without bounds*
+
+| p | 0.04 | 0.20 | 0.50 | 0.80 | 0.96 |
+| --- | --- | --- | --- | --- | --- |
+| log(p / (1 − p)) | −3.2 | −1.4 | 0 | 1.4 | 3.2 |
+
+- That scale is the logit, log(p / (1 − p)): from −∞ near p = 0 to +∞ near p = 1.
+- One step on it moves p most near 0.5 and least near 0 or 1.
+- A straight line on the logit scale is the logistic model.
+
+#### [day2#family-from-outcome] A flag, a count and log m³ each need their own kind of model
+
+*One recipe for every outcome*
+
+- A family: the outcome's distribution, chosen from what the outcome is.
+- A link: the scale on which the outcome's mean is a straight line.
+
+| Outcome | Family | Link | A coefficient is |
+| --- | --- | --- | --- |
+| m³ a month (log) | normal | identity | a difference in log m³ |
+| late or not | binomial | logit | a difference on the logit scale |
+| leaks on a segment | Poisson | log | a difference in log rate |
+
+Family and link make a generalised linear model (GLM): straight on the link scale; for a flag or a count, curved and bounded on the outcome's scale.
+
+#### [day2#decile-plot] Group the bills by decile of the prediction and compare with the observed late rate
+
+*Checking the predictions*
 
 Figure: Mean prediction and observed rate in ten groups of 4,000 bills.
 
+- In the middle the two agree.
 - Lowest decile: the line predicts −4.1%; 2.8% are late.
 - Largest gap: 6.9 points for the line, 2.4 for the logistic model.
-- In the middle the two agree.
 
-#### [day2#when-lpm-ok] A linear probability model can describe one average difference, not probabilities
+#### [day2#when-lpm-ok] The straight line on the late flag, judged by its use
 
 *A fair hearing*
 
@@ -620,9 +659,13 @@ Fit late payment with a linear model and a logistic model, count the predictions
 - Turn a coefficient into probability differences for stated profiles
 - Report a probability difference with an interval
 
-#### [day2#odds-ratios] exp(coefficient) is an odds ratio: exact, and hard to use
+Course map: Day 2 of 4, session 2 of 4
 
-*Lab 2.2, step 1*
+#### [day2#odds-ratios] What does exp(coefficient) do to a bill's chance of being late?
+
+*Reading a logistic coefficient*
+
+p / (1 − p) is the odds, whose log is the logit; exp(coefficient) multiplies them: an odds ratio, exact and hard to use.
 
 | Term | Odds ratio | 95% interval |
 | --- | --- | --- |
@@ -631,11 +674,11 @@ Fit late payment with a linear model and a logistic model, count the predictions
 | each extra person | 1.06 | 1.05 to 1.08 |
 | each extra SAR on the bill | 1.003 | 1.003 to 1.004 |
 
-> **What goes wrong.** "Autopay cuts late payment by 90%." It multiplies the odds by 0.1; the probability falls by much less, and by a different amount for each household.
+> **What goes wrong.** "Autopay cuts late payment by 90%." It multiplies the odds by 0.1; the probability falls by less, and by a different amount for each household.
 
 #### [day2#three-profiles] Three households the billing manager recognises
 
-*Lab 2.2, step 2*
+*Profiles*
 
 - **A.** Social tariff, 7 people, a 180 SAR bill, 3 late payments in the past year.
 - **B.** Standard tariff, 4 people, a 120 SAR bill, no late payments.
@@ -643,9 +686,9 @@ Fit late payment with a linear model and a logistic model, count the predictions
 
 For each: the probability of a late bill without and with autopay, and the difference with an interval.
 
-#### [day2#profiles-curve] One coefficient, three differences: 48, 17 and 41 points
+#### [day2#profiles-curve] One autopay coefficient: how many points does it move each household?
 
-*Lab 2.2, steps 3 and 4*
+*One shift, three differences*
 
 Figure: Each profile moves 2.3 units left on the log odds scale.
 
@@ -657,7 +700,7 @@ Figure: Each profile moves 2.3 units left on the log odds scale.
 
 #### [day2#average-over-bills] Averaged over the bills described, autopay goes with 25 points less late payment
 
-*Lab 2.2, stretch*
+*Averaging over bills*
 
 | Item | Value |
 | --- | --- |
@@ -666,11 +709,11 @@ Figure: Each profile moves 2.3 units left on the log odds scale.
 | social | −26.5 |
 | villa | −32.8 |
 
-Average marginal effect of autopay in percentage points, lab 2.2 stretch item.
+Average marginal effect of autopay in percentage points.
 
 #### [day2#chose-autopay] Households chose autopay, so the difference describes them, not what promoting it would do
 
-*Lab 2.2, step 5*
+*Who chose autopay*
 
 - **Write.** "Among households like A, bills on autopay were late about 48 points less often than bills without it (46 to 49)."
 - **Do not write.** "Autopay would cut A's late payments by 48 points."
@@ -713,6 +756,8 @@ Fit the late-payment model, turn the autopay coefficient into probability differ
 - Use the log of the exposure as an offset
 - Read coefficients as rate ratios
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#leak-question] Which mains leak more often, per kilometre, and by how much?
 
 *The network engineer's question*
@@ -721,9 +766,9 @@ Fit the late-payment model, turn the autopay coefficient into probability differ
 - Segments run from 0.1 to 8 km; some entered service mid-year.
 - The renewal budget goes to the mains with the highest rate.
 
-#### [day2#exposure] A count means nothing without its exposure
+#### [day2#exposure] Leaks grow with length and time in service: that exposure turns a count into a rate
 
-*Lab 2.3, step 2*
+*Counts need a denominator*
 
 1. **Length** kilometres of main
 2. **Time** weeks in service ÷ 52
@@ -732,7 +777,7 @@ Fit the late-payment model, turn the autopay coefficient into probability differ
 
 #### [day2#offset] The offset puts log exposure in the model with its coefficient fixed at 1
 
-*Lab 2.3, step 3*
+*Exposure in the model*
 
 ```python
 po = smf.glm("leaks ~ material + age_years + pressure_bar", data=s,
@@ -742,15 +787,17 @@ po = smf.glm("leaks ~ material + age_years + pressure_bar", data=s,
 
 log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per kilometre-year.
 
-#### [day2#raw-vs-adjusted] Asbestos cement leaks 4.2 times as often as PVC per km, but only 1.6 times at equal age
+#### [day2#raw-vs-adjusted] Asbestos cement leaks 4.2 times as often as PVC per km: how much of that is the material?
 
-*Lab 2.3, steps 2 and 4*
+*Raw and adjusted rates*
 
 | Material | Leaks per km-year, raw |
 | --- | --- |
 | PVC | 1.12 |
 | ductile iron | 1.71 |
 | asbestos cement | 4.70 |
+
+exp(β) of the Poisson model is a rate ratio: how many times the rate, other terms equal.
 
 | Rate ratio | Poisson | 95% interval |
 | --- | --- | --- |
@@ -759,9 +806,11 @@ log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per ki
 | age, per 10 years | 1.38 | 1.32 to 1.44 |
 | pressure, per bar | 1.32 | 1.25 to 1.39 |
 
-#### [day2#expected-counts] On the count scale: 10.4 leaks a year against 1.9 for two 2 km mains
+At equal age and pressure: 1.6 times, not 4.2.
 
-*Lab 2.3, step 5*
+#### [day2#expected-counts] Two 2 km mains: how many leaks a year should each expect?
+
+*On the count scale*
 
 - **10.4** asbestos cement, 40 years, 5 bar, 2 km
 - **1.85** PVC, 10 years, 4 bar, 2 km
@@ -770,7 +819,11 @@ log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per ki
 
 #### [day2#zero-leaks] 437 segments had no leak all year: they are counts of 0, not missing rows
 
-*Lab 2.3, step 1*
+*Zero is a count*
+
+- 46% of PVC segments had no leak, 17% of asbestos cement.
+- Dropping them keeps only the mains that happened to leak.
+- Every ratio moves towards 1; the base rate rises by half.
 
 |  | All 1,200 segments | Zeros dropped |
 | --- | --- | --- |
@@ -778,19 +831,15 @@ log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per ki
 | age, per 10 years | 1.38 | 1.29 |
 | PVC, 10 years, 4 bar: leaks per km-year | 0.92 | 1.43 |
 
-- 46% of PVC segments had no leak, 17% of asbestos cement.
-- Dropping them keeps only the mains that happened to leak.
-- Every ratio moves towards 1; the base rate rises by half.
+#### [day2#ratios-multiply] A rate ratio of 1.38 per 10 years of age: what goes with 20 years?
 
-#### [day2#ratios-multiply] Rate ratios multiply: 1.38 per 10 years is 1.90 over 20 years, not 1.76
-
-*Lab 2.3, step 4*
+*Rate ratios multiply*
 
 | Older by | Rate ratio | More leaks |
 | --- | --- | --- |
 | 1 year | exp(β) = 1.033 | 3.3% |
 | 10 years | exp(10β) = 1.38 | 38% |
-| 20 years | 1.38² = 1.90 | 90% |
+| 20 years | 1.38² = 1.90 | 90%, not 76% |
 | 30 years | 1.38³ ≈ 2.6 | about 160% |
 
 - Choose the step the reader cares about: per decade, per bar.
@@ -805,7 +854,7 @@ log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per ki
 | --- | --- | --- |
 | leaks on a main | kilometres × years in service | leaks per km-year |
 | low-pressure complaints | customers × months | complaints per 1,000 customer-months |
-| first faults of meters | weeks each meter was followed | faults per 1,000 meter-weeks: a hazard |
+| first faults of meters | weeks each meter was followed | faults per 1,000 meter-weeks |
 
 Day 4 returns to the last row: time to a fault, when most meters have not failed yet.
 
@@ -845,27 +894,29 @@ Turn weekly leak reports into a year's count per pipe segment, fit a Poisson mod
 - Fit a negative binomial model with the same exposure
 - Compare effects and intervals on the count scale
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#poisson-promise] A Poisson model promises that a count's variance equals its mean
 
 *An assumption you can check*
 
 - Mains of the same material and age still differ: soil, workmanship, traffic.
-- That hidden leakiness adds variance the model does not know about.
+- That hidden leakiness makes counts vary more than the model allows: overdispersion.
 - The coefficients survive; the **standard errors are too small**.
 
-#### [day2#mean-variance] In every group the variance is above the mean; overall about 2.3 times
+#### [day2#mean-variance] Do the leak counts keep the Poisson promise?
 
-*Lab 2.4, steps 1 and 2*
+*Checking the promise*
 
-Figure: Ten groups of 120 segments by fitted mean. Lab 2.4.
+Figure: Ten groups of 120 segments by fitted mean.
 
-- Pearson dispersion: **2.32**; about 1 if the Poisson model fitted.
 - The top group: mean 10.7, variance 153.
-- The curve mean + α·mean² follows the points.
+- The Pearson dispersion, the variance relative to what the model allows: **2.32**; about 1 if the Poisson model fitted.
+- The curve mean + α·mean², the variance of the negative binomial model, follows the points.
 
 #### [day2#negative-binomial] The negative binomial adds one parameter for the extra variance
 
-*Lab 2.4, step 3*
+*One more parameter*
 
 ```python
 nb = smf.negativebinomial(
@@ -882,18 +933,18 @@ variance = μ + α·μ². With α = 0 it is the Poisson model.
 
 #### [day2#intervals-widen] The rate ratios barely move; their intervals widen by 1.6 to 1.8 times
 
-*Lab 2.4, step 4*
+*Honest intervals*
 
-Figure: Rate ratios with 95% intervals: Poisson in coral, negative binomial in teal. Lab 2.4.
+Figure: Rate ratios with 95% intervals: Poisson in coral, negative binomial in teal.
 
 #### [day2#count-scale] Per 10 km a year, asbestos cement has about 11 more leaks than PVC
 
-*Lab 2.4, step 5*
+*On the count scale*
 
 - **10.1** Poisson: 6.6 to 13.3
 - **10.8** negative binomial: 4.7 to 16.9
 
-> **The evidence of LO2.** Effects on the count scale with honest intervals, next to lab 2.2's differences on the probability scale.
+> **The evidence of LO2.** Effects on the count scale with honest intervals.
 
 #### [day2#check-dispersion] What does a dispersion of 2.3 change?
 
@@ -904,7 +955,7 @@ Figure: Rate ratios with 95% intervals: Poisson in coral, negative binomial in t
 - A. A much smaller rate ratio, since the Poisson estimate is inflated
 - B. The same interval, with a better AIC
 - C. A similar rate ratio with an interval about one and a half times as wide
-- D. No answer: counts with overdispersion need a zero-inflated model
+- D. No answer: overdispersed counts need a separate model for the zeros
 
 #### [day2#lab-2-4] Dispersion and the negative binomial
 
@@ -977,6 +1028,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Draw binned residuals against a predictor with their band
 - Find a missing term and show the repaired fit
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#handover-files] Five model specifications, four questions, and nobody has checked them
 
 *The case*
@@ -989,40 +1042,38 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | leaks | leaks per segment for the renewal plan | Poisson with offset |
 | consumption | m³ a month for the supply plan | least squares, classical errors |
 
-#### [day3#check-before-trust] A fit that converged has passed no check at all
+#### [day3#check-before-trust] Every model the previous analyst left runs, converges and prints sensible-looking coefficients
 
 *The habit*
 
-- Every one of the previous analyst's models runs, converges and prints sensible-looking coefficients.
-- Checks compare what the model implies with what the data show.
-- Each check targets one assumption: form, influence, distribution, structure.
+- Converging is not a check: checks compare what the model implies with what the data show.
+- Each check targets one assumption: the form of a term, single units, the distribution, the structure.
 
 - **The log.** Problem, evidence, fix. One line per problem, with numbers. It is the diagnostics section of the capstone, which carries 30% of its rubric.
 
-#### [day3#raw-residuals] Raw residuals of a yes-or-no model make two bands, whatever the model
+#### [day3#raw-residuals] Raw residuals of a yes-or-no model, plotted against a predictor
 
-*Lab 3.1, step 2*
+*Checking a logistic model*
 
 - A late bill leaves 1 − p; an on-time bill leaves −p.
 - Plotted against anything, they form two curved bands.
 - Information appears only in **averages** of many residuals.
 
-- **Binned residuals.** Sort by a predictor, cut into 20 bins, plot each bin's mean residual with a ±2 standard-error band. About one bin in 20 falls outside when the form is right.
+- **Average them.** Binned residuals: sort by a predictor, cut into 20 bins, plot each bin's mean residual with a ±2 SE band. About one bin in 20 falls outside when the form is right.
 
-#### [day3#binned-plot] Against the bill, 7 of 20 bins fall outside the band; with its log, none
+#### [day3#binned-plot] Binned against the bill, do the residuals stay inside the band?
 
-*Lab 3.1, steps 3 and 4*
+*The bill term*
 
 Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 
 - Small bills: late less often than the model says (−5.3 points).
-- Middle bills: more often (+2 to +3 points).
-- The largest bills: less often again.
-- AIC falls from 35,947 to 35,798 with the log.
+- Middle bills: more often (+2 to +3 points); the largest bills: less often again.
+- 7 of 20 bins outside; with the log of the bill, none. AIC falls from 35,947 to 35,798.
 
-#### [day3#per-predictor] Plot against each predictor; the fitted probability alone can hide the problem
+#### [day3#per-predictor] Binned residuals against each predictor and against the fitted probability
 
-*Why per predictor*
+*Where to bin*
 
 - **7** bins outside, against the bill
 - **0** against household size
@@ -1032,7 +1083,7 @@ Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 
 #### [day3#log-line-one] A log line names the problem, the evidence with its number, and the fix
 
-*Lab 3.1, step 5*
+*The diagnosis log*
 
 | Problem | Evidence | Fix |
 | --- | --- | --- |
@@ -1048,7 +1099,7 @@ Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 
 - A. Nothing: some bins always fall outside
 - B. Switch to a Poisson model of faults
-- C. Use robust standard errors
+- C. Widen the standard errors to allow for it
 - D. Give age a curved term, such as a spline, and plot the binned residuals again
 
 #### [day3#lab-3-1] Binned residuals
@@ -1076,25 +1127,27 @@ Draw binned residual plots for the previous analyst's late-payment model, find t
 - Find the most influential units and refit without them
 - Trace an influential unit to its cause before deciding
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#age-backwards] The previous analyst's district model says older mains leak less
 
-*Lab 3.2, step 1*
+*A coefficient backwards*
 
 **−4.5** leaks per 100 km for each year of mean age, 30 districts
 
 - **Against lab 2.3.** On 1,200 segments, each 10 years of age went with about 38% more leaks per kilometre-year.
 
-A fit on 30 points can be carried by a few of them.
+A fit on 30 points can be carried by a few of them: those points are influential.
 
 #### [day3#districts-plot] Two districts sit far above the rest; a third sits alone at an age of 2.5 years
 
-*Lab 3.2, step 2*
+*Thirty districts*
 
 Figure: The previous analyst's summary: leaks per 100 km against mean main age, 30 districts.
 
-#### [day3#leverage-cooks] Leverage is how unusual the predictors are; Cook's distance is how much the fit moves
+#### [day3#leverage-cooks] Leverage is how unusual the predictors are; Cook's distance is how much the fit moves without the point
 
-*Lab 3.2, step 2*
+*Two kinds of unusual*
 
 | District | Leverage | Cook's distance | Why it stands out |
 | --- | --- | --- | --- |
@@ -1107,7 +1160,7 @@ Mean leverage 3/30 = 0.10; a common flag for Cook's distance is 4/n = 0.13.
 
 #### [day3#dont-just-drop] Without the three, the age slope turns positive; but first ask what each district is
 
-*Lab 3.2, steps 3 and 4*
+*Three unusual districts*
 
 1. **D08, D21** Kilometres a tenth of the segment table's: keyed in tens of km
 2. **Correct** Recompute from segments.csv
@@ -1116,9 +1169,9 @@ Mean leverage 3/30 = 0.10; a common flag for Cook's distance is 4/n = 0.13.
 
 > **What goes wrong.** Dropping points until the fit looks right. Errors are corrected; real units stay.
 
-#### [day3#aggregation-loses] A model of 30 district averages throws away what 1,200 segments know
+#### [day3#aggregation-loses] Two ways to answer the network engineer: 30 district averages or 1,200 segments
 
-*A better model*
+*Choosing the data*
 
 - **District averages.** 30 points; one keying error reverses a slope; age and pressure barely vary between districts.
 - **Segment level.** 1,200 rows with their own age and pressure; the count model of Day 2, with exposure and the right family.
@@ -1159,12 +1212,14 @@ Fit the previous analyst's district model of leaks per 100 km, find the three mo
 - Choose a test statistic that matters to the question
 - Judge a model by where the observed statistic falls
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#simulate-from-fit] If the model is right, data simulated from it look like the data you have
 
 *The idea*
 
 1. **1 · Fit** the model to the data
-2. **2 · Simulate** 1,000 replicate data sets from the fit
+2. **2 · Simulate** 1,000 replicate data sets: new outcomes drawn from the fit
 3. **3 · Compute** a statistic that matters, in each
 4. **4 · Compare** with the observed value
 
@@ -1172,21 +1227,23 @@ Fit the previous analyst's district model of leaks per 100 km, find the three mo
 
 #### [day3#choose-statistic] Choose a statistic the model was not fitted to match
 
-*Lab 3.3, step 1*
+*Choosing the statistic*
 
 - **Total leaks.** Useless: a Poisson model reproduces 3,055 by construction.
 - **Share with no leak.** 36.4% of segments. The network engineer plans inspection crews with it.
 - **Largest count.** 75 leaks on one segment. The worst main sets the repair budget.
 
-#### [day3#zeros-plot] No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does
+#### [day3#zeros-plot] Where does the observed share of zero-leak segments fall among the replicates?
 
-*Lab 3.3, steps 2 to 4*
+*The share of zeros*
 
-Figure: Share of segments with no leak in 1,000 replicate years from each fit. Lab 3.3.
+Figure: Share of segments with no leak in 1,000 replicate years from each fit.
+
+Beyond every Poisson replicate; in the middle of the negative binomial ones.
 
 #### [day3#nb-simulation] A negative binomial count is a Poisson count with a gamma-distributed rate
 
-*Lab 3.3, step 3*
+*Simulating counts*
 
 ```python
 def replicate_nb(mu, alpha, R, gen):
@@ -1196,13 +1253,13 @@ def replicate_nb(mu, alpha, R, gen):
 
 Each replicate gives each segment its own hidden leakiness: exactly what the Poisson model leaves out.
 
-#### [day3#zero-inflation] Reach for a zero-inflated model only when the simpler one fails the check
+#### [day3#zero-inflation] 36.4% of segments had no leak: more zeros than the Poisson model allows
 
 *The next model*
 
 - Excess zeros against a Poisson model are often just overdispersion.
 - Here the negative binomial reproduces both the zeros and the largest count.
-- A zero-inflated model would need its own story: mains that cannot leak at all.
+- A zero-inflated model adds units that can only be zero; use one only when the simpler model fails the check, and with that story: mains that cannot leak at all.
 
 #### [day3#check-simulation] Which check would reveal the problem?
 
@@ -1240,9 +1297,11 @@ Simulate replicate leak counts from the Poisson and negative binomial fits, comp
 - Repair a separated fit and say why the variable does not belong
 - Use heteroskedasticity-consistent standard errors on a funnel
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#too-good] A coefficient of 27 with a standard error of 6,675 is a symptom, not a finding
 
-*Lab 3.4, step 1*
+*A fit too good*
 
 | late_v2 term | Coefficient | Std. error |
 | --- | --- | --- |
@@ -1254,22 +1313,24 @@ Simulate replicate leak counts from the Poisson and negative binomial fits, comp
 - AIC 28,434 against 35,798: "almost perfect".
 - One term's standard error in the thousands.
 
-#### [day3#separation-table] Every one of the 2,622 bills with a notice was late: the notice follows the outcome
+#### [day3#separation-table] The disconnection notice against late payment, bill by bill
 
-*Lab 3.4, step 2*
+*The cross-table*
+
+All 2,622 bills with a notice were late. A predictor that splits the outcome perfectly causes separation: its coefficient runs off towards infinity.
 
 | notice_sent | on time | late |
 | --- | --- | --- |
 | 0 | 31,406 | 5,972 |
 | 1 | 0 | 2,622 |
 
-- **The repair.** Remove it. A disconnection notice is sent after a bill is 30 days late: a consequence of the outcome cannot predict it.
+- **The repair.** Remove it. A disconnection notice is sent after a bill is 30 days late: it comes after the outcome, so it cannot be used to predict it.
 
-> **When the separating variable is legitimate** (a rare category with no late bills), use a penalised fit, such as Firth's method or a small ridge penalty, and say so.
+> **When the separating variable is legitimate** (a rare category with no late bills), use a fit that shrinks the coefficient, such as Firth's method, and say so.
 
 #### [day3#funnel] In cubic metres, the residual spread grows almost fourfold with the fitted value
 
-*Lab 3.4, step 3*
+*The funnel*
 
 Figure: The previous analyst's consumption model on the m³ scale, 40,000 bills. Lab 3.4.
 
@@ -1277,9 +1338,11 @@ Figure: The previous analyst's consumption model on the m³ scale, 40,000 bills.
 - Classical standard errors assume one spread for every bill.
 - The estimates are fine; their uncertainty is not.
 
+> **Recap.** A spread that changes across observations is heteroskedasticity; heteroskedasticity-consistent (robust) standard errors, such as HC3, stay honest under it.
+
 #### [day3#hc3] Heteroskedasticity-consistent errors change the uncertainty, not the estimates
 
-*Lab 3.4, step 4*
+*Robust errors*
 
 | Term | Estimate, m³ | Classical SE | HC3 SE | Ratio |
 | --- | --- | --- | --- | --- |
@@ -1291,7 +1354,7 @@ Not always wider: the social band sits where the spread is small, so its robust 
 
 #### [day3#the-log] Five problems, five pieces of evidence, five repairs
 
-*Lab 3.4, step 5*
+*The diagnosis log*
 
 | Problem | Evidence | Fix |
 | --- | --- | --- |
@@ -1383,6 +1446,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute standard errors clustered by district
 - Explain why clustering widens some intervals and not others
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#programme-question] Do the 13 programme districts use less water? The naive answer is suspiciously sure
 
 *The case*
@@ -1394,7 +1459,7 @@ Pressure management is decided per district. How many pieces of evidence are the
 
 #### [day4#unit-of-variation] Ask first where each predictor varies: within districts or only between them
 
-*Lab 4.1, step 1*
+*Where each predictor varies*
 
 | Predictor | Varies | Evidence comes from |
 | --- | --- | --- |
@@ -1411,11 +1476,11 @@ Pressure management is decided per district. How many pieces of evidence are the
 - Every household in it carries the same deviation.
 - 9,423 bills from D17 repeat one district's deviation 9,423 times.
 
-- **Design effect.** With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.
+- **How much wider.** The design effect: with m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.
 
 #### [day4#clustered-se] Clustered errors let residuals within a district be correlated in any way
 
-*Lab 4.1, step 3*
+*Errors by district*
 
 ```python
 fit = smf.ols(FORMULA, data=b).fit(
@@ -1429,13 +1494,13 @@ fit = smf.ols(FORMULA, data=b).fit(
 
 #### [day4#ratios] The programme's standard error grows 13.7 times; household size's does not grow at all
 
-*Lab 4.1, step 4*
+*Term by term*
 
-Figure: Clustered over naive standard errors. Lab 4.1.
+Figure: Clustered over naive standard errors.
 
-#### [day4#interval-changes] From "certainly about 8% less" to "somewhere between 15% less and no difference"
+#### [day4#interval-changes] The programme's interval, naive and clustered by district
 
-*Lab 4.1, step 3*
+*The honest interval*
 
 - **Naive.** −8.3% to −7.2%. A planner would budget on it.
 - **Clustered by district.** −15.3% to +0.5%. A planner would ask for more districts or a trial.
@@ -1478,6 +1543,8 @@ Estimate the consumption difference of pressure-managed districts with naive and
 - Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time
 - Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#meter-question] How long does a smart meter last before its first fault, and does make B fail sooner?
 
 *The asset manager's question*
@@ -1492,7 +1559,7 @@ Estimate the consumption difference of pressure-managed districts with naive and
 
 #### [day4#censored-meters] A meter still working at the cutoff is censored: neither a fault nor missing
 
-*Lab 4.2, step 1*
+*Meters still working*
 
 | Meter | Weeks followed | Status at the end |
 | --- | --- | --- |
@@ -1509,11 +1576,11 @@ Median weeks to the first fault:
 
 - **16** drop the working meters
 - **17.5** count the cutoff as a fault
-- **30** Kaplan-Meier, censoring kept
+- **30** keep working meters at risk until they leave
 
-#### [day4#finished-only-bias] Averaging only the finished lifetimes is biased: a late install can only finish early
+#### [day4#finished-only-bias] Why do the latest installs show the shortest lifetimes?
 
-*Lab 4.2, step 2*
+*Finished lifetimes only*
 
 | Installed in | Longest possible follow-up | Median week of the faults seen |
 | --- | --- | --- |
@@ -1522,12 +1589,12 @@ Median weeks to the first fault:
 | weeks 53 to 78 | 51 | 23 |
 
 - A fault is only recorded if it comes before the reading.
-- So every finished lifetime is shorter than its meter's follow-up.
+- So every finished lifetime is shorter than its meter's follow-up: averaging only them is biased.
 - Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.
 
 #### [day4#kaplan-meier] At each fault, keep the share of meters still at risk that did not fail
 
-*Lab 4.2, step 3*
+*Step by step*
 
 | Week | At risk | Faults | Still working |
 | --- | --- | --- | --- |
@@ -1537,18 +1604,18 @@ Median weeks to the first fault:
 | 30 | 2 | 1 | × 1/2 = 0.273 |
 
 - A censored meter counts as at risk until it leaves, then drops out without a step.
-- The median is the first week the curve reaches 0.5: week 30.
+- These steps make the Kaplan-Meier curve, an estimate of the share still working at each week: the survival curve. Its median is the first week it reaches 0.5: week 30.
 - A curve that never reaches 0.5 has no median yet: say so.
 
 #### [day4#km-curves] Half of the make B meters had a fault by week 56; half of make A by week 81
 
-*Lab 4.2, step 3*
+*Two makes*
 
-Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
+Figure: Kaplan-Meier curves by make, 1,200 pilot meters.
 
 #### [day4#reading-km] Read three things from a curve: the median, the share still working at a time, and how many are left
 
-*Lab 4.2, step 3*
+*Reading the curve*
 
 | Make | Median, weeks | Still working at 52 | at 78 | Still at risk at 78 |
 | --- | --- | --- | --- | --- |
@@ -1559,7 +1626,7 @@ Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
 
 #### [day4#hazard-idea] The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure
 
-*From Day 2*
+*A rate over time*
 
 | Make | Faults | Meter-weeks at risk | Per 1,000 meter-weeks |
 | --- | --- | --- | --- |
@@ -1570,9 +1637,11 @@ Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
 - 11.9 ÷ 7.4 = 1.6: make B's crude rate ratio.
 - As a Poisson model: the fault flag with log weeks at risk as the offset.
 
-#### [day4#hazard-model] At equal site, make B faults 1.7 times as often per week at risk as make A
+#### [day4#hazard-model] At equal site, how many times as often per week at risk does make B fault?
 
-*Lab 4.2, step 4*
+*A hazard model*
+
+A Cox model compares the weekly fault rates and leaves their shape over age free; exp(β) is a hazard ratio.
 
 ```python
 cox = PHReg.from_formula(
@@ -1588,9 +1657,9 @@ cox = PHReg.from_formula(
 | Poisson, offset log weeks at risk | 1.65 (1.38 to 1.96) |
 | Logistic on "faulted by the reading" | 1.86, ignores time |
 
-#### [day4#proportional-hazards] A hazard ratio assumes the same ratio at every age: fit it by period and compare
+#### [day4#proportional-hazards] A hazard ratio assumes proportional hazards, the same ratio at every age: fit it by period and compare
 
-*Lab 4.2, stretch*
+*The same ratio at every age?*
 
 | Make B against A, at equal site | Hazard ratio | 95% interval |
 | --- | --- | --- |
@@ -1605,7 +1674,7 @@ The intervals overlap: no clear sign that the ratio changes. If it did, report a
 
 - **The curve.** Medians and the share still working at a stated week, with the number still at risk.
 - **The ratio.** Hazard ratio with its interval, at equal site; never as "lasts 1.7 times shorter".
-- **The assumption.** Censoring must be unrelated to faults. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.
+- **The assumption.** Censoring must be unrelated to faults: non-informative censoring. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.
 
 #### [day4#check-censoring] What does this coding do to the curve?
 
@@ -1643,6 +1712,8 @@ Follow 1,200 pilot smart meters of two makes to their first fault, show why the 
 - Tune ridge and lasso penalties by cross-validation
 - Measure how stable the lasso's selection is
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#candidates] Billing exported 126 candidate columns to predict August consumption
 
 *The case*
@@ -1653,43 +1724,49 @@ Follow 1,200 pilot smart meters of two makes to their first fault, show why the 
 
 #### [day4#minimisation] Remove what the purpose cannot justify, before you check whether it predicts
 
-*Lab 4.3, step 1*
+*Minimisation first*
 
 - The PDPL limits personal data to the minimum needed for the purpose (Article 11).
 - Health data is sensitive data under the Law.
 - A supply forecast needs none of the six columns.
 
-> **What goes wrong.** "Let the lasso decide." A penalty chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.
+> **What goes wrong.** "Let the model decide." A model chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.
 
 #### [day4#ridge] Ridge shrinks every coefficient a little and keeps them all
 
-*Lab 4.3, step 2*
+*Shrinking every coefficient*
 
-- Least squares plus a penalty on the sum of squared coefficients.
+- Least squares plus a penalty, a cost on the sum of squared coefficients (L2). A penalty on a fit is regularisation.
 - Correlated predictors share the weight between them.
 - Standardise first, so one penalty treats all alike.
 
-**120** nonzero coefficients at the cross-validated penalty, 34.6
+**120** nonzero coefficients at the penalty that predicts best, 34.6
+
+> **Recap.** Cross-validation fits on part of the data and scores on the held-out rest, to choose a setting such as the penalty.
 
 #### [day4#lasso] The lasso sets coefficients to zero: one fit selects 27 of 120 predictors
 
-*Lab 4.3, step 3*
+*Setting coefficients to zero*
 
-- A penalty on the sum of absolute coefficients.
+- A penalty on the sum of absolute coefficients (L1).
 - Cross-validation picks the penalty that predicts best.
 - That penalty is chosen for prediction, not to find the true predictors.
 
 - **Correlated groups.** The twelve lag months are correlated at about 0.9. The lasso picks some of a group and drops the rest, almost at random.
 
-#### [day4#selection] Over 100 bootstrap samples, eight predictors are selected every time; the rest come and go
+#### [day4#selection] Refit the lasso on 100 resampled data sets: which predictors does it keep every time?
 
-*Lab 4.3, step 4*
+*Stability*
 
-Figure: Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent. Lab 4.3.
+> **Recap.** A bootstrap sample draws n rows with replacement from the n rows of the data.
+
+Figure: Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent.
+
+Eight are selected every time; the rest come and go.
 
 #### [day4#report-stable] Report the stable set for prediction; report no selected predictor as a "driver"
 
-*Lab 4.3, step 5*
+*What to report*
 
 - **Defensible.** "Eight predictors were selected in every bootstrap sample; the forecast uses the lasso's predictions."
 - **Not defensible.** "The lasso shows that October consumption and dishwashers drive August demand."
@@ -1732,6 +1809,8 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 - Separate descriptive, predictive and causal statements
 - State the limits of a model in a report
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#report-parts] A model report has five parts, and the capstone README has the same five
 
 *The report*
@@ -1744,7 +1823,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#readers-units] Write m³ and percentages, never coefficients on a log scale
 
-*Lab 4.4, step 3*
+*The reader's units*
 
 | Not for the planner | For the planner |
 | --- | --- |
@@ -1754,7 +1833,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#three-uses-again] The use decides which words you may write
 
-*Lab 4.4, steps 1 and 4*
+*Words that claim*
 
 - **Descriptive.** "used", "differed", "at equal size and band": the consumption report.
 - **Predictive.** "forecast", "expected", "with this error": the August forecast.
@@ -1762,7 +1841,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#limits] Limits say what the numbers are not, what the intervals leave out, and where not to use the model
 
-*Lab 4.4, step 4*
+*Where the model stops*
 
 - The programme figure compares districts that chose to join; it is not the saving from joining.
 - Intervals cover sampling and district variation in 2026, not a change of tariff.
@@ -1770,7 +1849,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 
 #### [day4#briefs] Three briefs from the planner; each hides a problem your diagnostics should find
 
-*Lab 4.4, step 5*
+*The capstone briefs*
 
 - **C1 · Pressure complaints.** Complaints per 1,000 customers, 30 districts × 12 months. Counts with an exposure.
 - **C2 · Kit offer.** 6,000 households, letter or text chosen at random. A binary outcome.
@@ -1914,7 +1993,8 @@ Clone your repository into a fresh folder and rerun the notebook from the raw da
 
 - **Follow-up task:** critique a published regression from your own field with the checklist in labs/followup/README.md
 - **Your repository stays yours:** keep it rerunnable and add the next check you named today
-- **Next Academy courses:** DS-303 Causal Inference from Observational Data, DS-305 Uncertainty, Interpretability and Model Validation, DS-401 Bayesian Modelling and Decisions under Uncertainty
+
+Next Academy courses: DS-303 Causal Inference from Observational Data, DS-305 Uncertainty, Interpretability and Model Validation, DS-401 Bayesian Modelling and Decisions under Uncertainty.
 
 #### [capstone#thanks] Thank you
 

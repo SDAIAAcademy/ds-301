@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -106,7 +106,8 @@ Clone your repository into a fresh folder and rerun the notebook from the raw da
 
 - **Follow-up task:** critique a published regression from your own field with the checklist in labs/followup/README.md
 - **Your repository stays yours:** keep it rerunnable and add the next check you named today
-- **Next Academy courses:** DS-303 Causal Inference from Observational Data, DS-305 Uncertainty, Interpretability and Model Validation, DS-401 Bayesian Modelling and Decisions under Uncertainty
+
+Next Academy courses: DS-303 Causal Inference from Observational Data, DS-305 Uncertainty, Interpretability and Model Validation, DS-401 Bayesian Modelling and Decisions under Uncertainty.
 
 #### [capstone#thanks] Thank you
 

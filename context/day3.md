@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Draw binned residuals against a predictor with their band
 - Find a missing term and show the repaired fit
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#handover-files] Five model specifications, four questions, and nobody has checked them
 
 *The case*
@@ -65,40 +67,38 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | leaks | leaks per segment for the renewal plan | Poisson with offset |
 | consumption | m³ a month for the supply plan | least squares, classical errors |
 
-#### [day3#check-before-trust] A fit that converged has passed no check at all
+#### [day3#check-before-trust] Every model the previous analyst left runs, converges and prints sensible-looking coefficients
 
 *The habit*
 
-- Every one of the previous analyst's models runs, converges and prints sensible-looking coefficients.
-- Checks compare what the model implies with what the data show.
-- Each check targets one assumption: form, influence, distribution, structure.
+- Converging is not a check: checks compare what the model implies with what the data show.
+- Each check targets one assumption: the form of a term, single units, the distribution, the structure.
 
 - **The log.** Problem, evidence, fix. One line per problem, with numbers. It is the diagnostics section of the capstone, which carries 30% of its rubric.
 
-#### [day3#raw-residuals] Raw residuals of a yes-or-no model make two bands, whatever the model
+#### [day3#raw-residuals] Raw residuals of a yes-or-no model, plotted against a predictor
 
-*Lab 3.1, step 2*
+*Checking a logistic model*
 
 - A late bill leaves 1 − p; an on-time bill leaves −p.
 - Plotted against anything, they form two curved bands.
 - Information appears only in **averages** of many residuals.
 
-- **Binned residuals.** Sort by a predictor, cut into 20 bins, plot each bin's mean residual with a ±2 standard-error band. About one bin in 20 falls outside when the form is right.
+- **Average them.** Binned residuals: sort by a predictor, cut into 20 bins, plot each bin's mean residual with a ±2 SE band. About one bin in 20 falls outside when the form is right.
 
-#### [day3#binned-plot] Against the bill, 7 of 20 bins fall outside the band; with its log, none
+#### [day3#binned-plot] Binned against the bill, do the residuals stay inside the band?
 
-*Lab 3.1, steps 3 and 4*
+*The bill term*
 
 Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 
 - Small bills: late less often than the model says (−5.3 points).
-- Middle bills: more often (+2 to +3 points).
-- The largest bills: less often again.
-- AIC falls from 35,947 to 35,798 with the log.
+- Middle bills: more often (+2 to +3 points); the largest bills: less often again.
+- 7 of 20 bins outside; with the log of the bill, none. AIC falls from 35,947 to 35,798.
 
-#### [day3#per-predictor] Plot against each predictor; the fitted probability alone can hide the problem
+#### [day3#per-predictor] Binned residuals against each predictor and against the fitted probability
 
-*Why per predictor*
+*Where to bin*
 
 - **7** bins outside, against the bill
 - **0** against household size
@@ -108,7 +108,7 @@ Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 
 #### [day3#log-line-one] A log line names the problem, the evidence with its number, and the fix
 
-*Lab 3.1, step 5*
+*The diagnosis log*
 
 | Problem | Evidence | Fix |
 | --- | --- | --- |
@@ -124,7 +124,7 @@ Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 
 - A. Nothing: some bins always fall outside
 - B. Switch to a Poisson model of faults
-- C. Use robust standard errors
+- C. Widen the standard errors to allow for it
 - D. Give age a curved term, such as a spline, and plot the binned residuals again
 
 #### [day3#lab-3-1] Binned residuals
@@ -152,25 +152,27 @@ Draw binned residual plots for the previous analyst's late-payment model, find t
 - Find the most influential units and refit without them
 - Trace an influential unit to its cause before deciding
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#age-backwards] The previous analyst's district model says older mains leak less
 
-*Lab 3.2, step 1*
+*A coefficient backwards*
 
 **−4.5** leaks per 100 km for each year of mean age, 30 districts
 
 - **Against lab 2.3.** On 1,200 segments, each 10 years of age went with about 38% more leaks per kilometre-year.
 
-A fit on 30 points can be carried by a few of them.
+A fit on 30 points can be carried by a few of them: those points are influential.
 
 #### [day3#districts-plot] Two districts sit far above the rest; a third sits alone at an age of 2.5 years
 
-*Lab 3.2, step 2*
+*Thirty districts*
 
 Figure: The previous analyst's summary: leaks per 100 km against mean main age, 30 districts.
 
-#### [day3#leverage-cooks] Leverage is how unusual the predictors are; Cook's distance is how much the fit moves
+#### [day3#leverage-cooks] Leverage is how unusual the predictors are; Cook's distance is how much the fit moves without the point
 
-*Lab 3.2, step 2*
+*Two kinds of unusual*
 
 | District | Leverage | Cook's distance | Why it stands out |
 | --- | --- | --- | --- |
@@ -183,7 +185,7 @@ Mean leverage 3/30 = 0.10; a common flag for Cook's distance is 4/n = 0.13.
 
 #### [day3#dont-just-drop] Without the three, the age slope turns positive; but first ask what each district is
 
-*Lab 3.2, steps 3 and 4*
+*Three unusual districts*
 
 1. **D08, D21** Kilometres a tenth of the segment table's: keyed in tens of km
 2. **Correct** Recompute from segments.csv
@@ -192,9 +194,9 @@ Mean leverage 3/30 = 0.10; a common flag for Cook's distance is 4/n = 0.13.
 
 > **What goes wrong.** Dropping points until the fit looks right. Errors are corrected; real units stay.
 
-#### [day3#aggregation-loses] A model of 30 district averages throws away what 1,200 segments know
+#### [day3#aggregation-loses] Two ways to answer the network engineer: 30 district averages or 1,200 segments
 
-*A better model*
+*Choosing the data*
 
 - **District averages.** 30 points; one keying error reverses a slope; age and pressure barely vary between districts.
 - **Segment level.** 1,200 rows with their own age and pressure; the count model of Day 2, with exposure and the right family.
@@ -235,12 +237,14 @@ Fit the previous analyst's district model of leaks per 100 km, find the three mo
 - Choose a test statistic that matters to the question
 - Judge a model by where the observed statistic falls
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#simulate-from-fit] If the model is right, data simulated from it look like the data you have
 
 *The idea*
 
 1. **1 · Fit** the model to the data
-2. **2 · Simulate** 1,000 replicate data sets from the fit
+2. **2 · Simulate** 1,000 replicate data sets: new outcomes drawn from the fit
 3. **3 · Compute** a statistic that matters, in each
 4. **4 · Compare** with the observed value
 
@@ -248,21 +252,23 @@ Fit the previous analyst's district model of leaks per 100 km, find the three mo
 
 #### [day3#choose-statistic] Choose a statistic the model was not fitted to match
 
-*Lab 3.3, step 1*
+*Choosing the statistic*
 
 - **Total leaks.** Useless: a Poisson model reproduces 3,055 by construction.
 - **Share with no leak.** 36.4% of segments. The network engineer plans inspection crews with it.
 - **Largest count.** 75 leaks on one segment. The worst main sets the repair budget.
 
-#### [day3#zeros-plot] No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does
+#### [day3#zeros-plot] Where does the observed share of zero-leak segments fall among the replicates?
 
-*Lab 3.3, steps 2 to 4*
+*The share of zeros*
 
-Figure: Share of segments with no leak in 1,000 replicate years from each fit. Lab 3.3.
+Figure: Share of segments with no leak in 1,000 replicate years from each fit.
+
+Beyond every Poisson replicate; in the middle of the negative binomial ones.
 
 #### [day3#nb-simulation] A negative binomial count is a Poisson count with a gamma-distributed rate
 
-*Lab 3.3, step 3*
+*Simulating counts*
 
 ```python
 def replicate_nb(mu, alpha, R, gen):
@@ -272,13 +278,13 @@ def replicate_nb(mu, alpha, R, gen):
 
 Each replicate gives each segment its own hidden leakiness: exactly what the Poisson model leaves out.
 
-#### [day3#zero-inflation] Reach for a zero-inflated model only when the simpler one fails the check
+#### [day3#zero-inflation] 36.4% of segments had no leak: more zeros than the Poisson model allows
 
 *The next model*
 
 - Excess zeros against a Poisson model are often just overdispersion.
 - Here the negative binomial reproduces both the zeros and the largest count.
-- A zero-inflated model would need its own story: mains that cannot leak at all.
+- A zero-inflated model adds units that can only be zero; use one only when the simpler model fails the check, and with that story: mains that cannot leak at all.
 
 #### [day3#check-simulation] Which check would reveal the problem?
 
@@ -316,9 +322,11 @@ Simulate replicate leak counts from the Poisson and negative binomial fits, comp
 - Repair a separated fit and say why the variable does not belong
 - Use heteroskedasticity-consistent standard errors on a funnel
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#too-good] A coefficient of 27 with a standard error of 6,675 is a symptom, not a finding
 
-*Lab 3.4, step 1*
+*A fit too good*
 
 | late_v2 term | Coefficient | Std. error |
 | --- | --- | --- |
@@ -330,22 +338,24 @@ Simulate replicate leak counts from the Poisson and negative binomial fits, comp
 - AIC 28,434 against 35,798: "almost perfect".
 - One term's standard error in the thousands.
 
-#### [day3#separation-table] Every one of the 2,622 bills with a notice was late: the notice follows the outcome
+#### [day3#separation-table] The disconnection notice against late payment, bill by bill
 
-*Lab 3.4, step 2*
+*The cross-table*
+
+All 2,622 bills with a notice were late. A predictor that splits the outcome perfectly causes separation: its coefficient runs off towards infinity.
 
 | notice_sent | on time | late |
 | --- | --- | --- |
 | 0 | 31,406 | 5,972 |
 | 1 | 0 | 2,622 |
 
-- **The repair.** Remove it. A disconnection notice is sent after a bill is 30 days late: a consequence of the outcome cannot predict it.
+- **The repair.** Remove it. A disconnection notice is sent after a bill is 30 days late: it comes after the outcome, so it cannot be used to predict it.
 
-> **When the separating variable is legitimate** (a rare category with no late bills), use a penalised fit, such as Firth's method or a small ridge penalty, and say so.
+> **When the separating variable is legitimate** (a rare category with no late bills), use a fit that shrinks the coefficient, such as Firth's method, and say so.
 
 #### [day3#funnel] In cubic metres, the residual spread grows almost fourfold with the fitted value
 
-*Lab 3.4, step 3*
+*The funnel*
 
 Figure: The previous analyst's consumption model on the m³ scale, 40,000 bills. Lab 3.4.
 
@@ -353,9 +363,11 @@ Figure: The previous analyst's consumption model on the m³ scale, 40,000 bills.
 - Classical standard errors assume one spread for every bill.
 - The estimates are fine; their uncertainty is not.
 
+> **Recap.** A spread that changes across observations is heteroskedasticity; heteroskedasticity-consistent (robust) standard errors, such as HC3, stay honest under it.
+
 #### [day3#hc3] Heteroskedasticity-consistent errors change the uncertainty, not the estimates
 
-*Lab 3.4, step 4*
+*Robust errors*
 
 | Term | Estimate, m³ | Classical SE | HC3 SE | Ratio |
 | --- | --- | --- | --- | --- |
@@ -367,7 +379,7 @@ Not always wider: the social band sits where the spread is small, so its robust 
 
 #### [day3#the-log] Five problems, five pieces of evidence, five repairs
 
-*Lab 3.4, step 5*
+*The diagnosis log*
 
 | Problem | Evidence | Fix |
 | --- | --- | --- |
