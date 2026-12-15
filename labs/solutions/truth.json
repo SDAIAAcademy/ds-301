@@ -103,5 +103,20 @@
    "planted": "nine gardens recorded as 0; the timer reduces the garden slope; district effects",
    "truth": "log y = 3.2 + 0.25 log(garden/150) + 0.30 pool - 0.12 timer*log(garden/50) + temp effect + district"
   }
+ },
+ "meters": {
+  "weibull_shape": 1.4,
+  "scale_weeks_make_A_indoor": 125.0,
+  "hazard_ratio": {
+   "make B": 1.7,
+   "kerbside box": 1.5
+  },
+  "removed_share": 0.06,
+  "cutoff_week": 104,
+  "true_median_weeks": {
+   "A": 81.7,
+   "B": 55.9
+  },
+  "note": "removals are unrelated to faults, so censoring is non-informative by construction"
  }
 }

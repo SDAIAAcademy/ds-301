@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,18 +12,18 @@ source: "https://sdaiaacademy.github.io/ds-301/"
 
 Fit linear, logistic and count models that answer a stated question, check them by simulating from the fit, and report effects with intervals people can read
 
-Participants build regression models that answer a stated question and defend what each term means. On synthetic data from Sahil Water, a fictional utility with 30 districts, they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors and random intercepts, and penalise many predictors. Results are reported as marginal effects with intervals.
+Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.
 
 - **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 - **Prerequisites:** DS-201 Statistical Inference by Simulation; Fits a simple linear regression and reads its coefficient table; Pre-work: about two hours on simple regression, labs/P0_prework_simple_regression.ipynb, before the supervised entry quiz; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Sahil Water: Sahil Water (شركة ساحل للمياه) is a fictional utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only.
+- **Case study:** A water utility with 30 districts: The case organisation is a fictional water utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only.
 
 ## Outcomes
 
 - LO1 (Applied): Implement linear models with interactions and splines and report average marginal effects with intervals, given household consumption with tariff band, household size and temperature
-- LO2 (Applied): Apply logistic and count models, choosing between Poisson and negative binomial from a dispersion check, given late-payment flags and weekly leak reports with pipe length as exposure
+- LO2 (Applied): Apply logistic, count and first time-to-event models, choosing between Poisson and negative binomial from a dispersion check and keeping censored units in a survival curve, given late-payment flags, weekly leak reports with pipe length as exposure and meter lifetimes
 - LO3 (Performance): Diagnose misfit with residuals, influence measures and simulation from the fitted model, then correct the model, given a model with five seeded problems such as overdispersion and separation
-- LO4 (Applied): Analyse grouped data with clustered standard errors and a random-intercept model and explain how the intervals change, given readings nested in 30 districts of very different sizes
+- LO4 (Applied): Analyse grouped data with clustered standard errors and explain why the intervals of district-level and household-level terms change differently, given readings nested in 30 districts of very different sizes
 - LO5 (Applied): Apply ridge and lasso with cross-validated tuning and measure the stability of the selected predictors, given 120 correlated candidate predictors
 - LO6 (Performance): Build and defend a regression model for a planner's question, justifying terms, family, uncertainty and whether the use is descriptive, predictive or causal, given a supplied dataset and a written brief
 
@@ -66,7 +66,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Predict.** How much will each district draw next August?
 - **Explain a cause.** Would a usage letter make households use less?
 
-> **Sahil Water.** A fictional utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.
+> **The case organisation.** A fictional water utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.
 
 #### [day1#one-coefficient-three-readings] A coefficient means what the question and the design let it mean
 
@@ -112,13 +112,13 @@ A good fit supports none of them on its own.
 
 #### [day1#recap-ds201] You can already fit a line, put an interval on its slope and spot confounding
 
-*What you bring from DS-201*
+*What you bring from FN-103 and DS-201*
 
-- Least squares and the slope in the reader's units
-- A slope interval, and a robust one when residuals fan out
-- Adding a variable moves a slope when the two travel together
+- Least squares as a projection of the outcome on the predictors (FN-103)
+- The slope in the reader's units, with a robust interval when residuals fan out (DS-201)
+- A confounder that moves a slope when the two travel together (DS-201)
 
-- **New here.** Curves and interactions, families other than the normal, checks by simulation, grouped data and many predictors.
+- **New here.** Curves and interactions, families other than the normal, checks by simulation, grouped data, time to an event and many predictors.
 
 #### [day1#check-three-uses] Which use does this evidence support?
 
@@ -232,7 +232,7 @@ Figure: 200 estimates of the size coefficient; the planted value in coral.
 
 **Question:** You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?
 
-- A. That Sahil's real bills follow a temperature spline
+- A. That the utility's real bills follow a temperature spline
 - B. That the temperature effect is causal
 - C. That the real model's intervals will cover 95%
 - D. That the code and the estimator work when the model is right
@@ -712,7 +712,6 @@ Fit the late-payment model, turn the autopay coefficient into probability differ
 - Fit a Poisson model to counts
 - Use the log of the exposure as an offset
 - Read coefficients as rate ratios
-- Keep units still without the event as censored, read a Kaplan-Meier curve and a first hazard ratio
 
 #### [day2#leak-question] Which mains leak more often, per kilometre, and by how much?
 
@@ -769,53 +768,46 @@ log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per ki
 
 > **Pass the offset.** A prediction for a new main needs its exposure: `po.predict(new, offset=np.log(new["km_years"]))`.
 
-#### [day2#censored-meters] A meter still working at the cutoff is censored: neither a fault nor missing
+#### [day2#zero-leaks] 437 segments had no leak all year: they are counts of 0, not missing rows
 
-*Time to an event*
+*Lab 2.3, step 1*
 
-| Meter | Weeks followed | Status at the end |
+|  | All 1,200 segments | Zeros dropped |
 | --- | --- | --- |
-| M1 | 6 | fault |
-| M2 | 9 | still working |
-| M3 | 12 | fault |
-| M4 | 15 | still working |
-| M5 | 20 | fault |
-| M6 | 26 | still working |
-| M7 | 30 | fault |
-| M8 | 40 | still working |
+| asbestos cement against PVC | 1.62 | 1.44 |
+| age, per 10 years | 1.38 | 1.29 |
+| PVC, 10 years, 4 bar: leaks per km-year | 0.92 | 1.43 |
 
-Median weeks to the first fault:
+- 46% of PVC segments had no leak, 17% of asbestos cement.
+- Dropping them keeps only the mains that happened to leak.
+- Every ratio moves towards 1; the base rate rises by half.
 
-- **16** drop the working meters
-- **17.5** count the cutoff as a fault
-- **30** Kaplan-Meier, censoring kept
+#### [day2#ratios-multiply] Rate ratios multiply: 1.38 per 10 years is 1.90 over 20 years, not 1.76
 
-#### [day2#kaplan-meier] At each fault, keep the share of meters still at risk that did not fail
+*Lab 2.3, step 4*
 
-*The Kaplan-Meier curve*
+| Older by | Rate ratio | More leaks |
+| --- | --- | --- |
+| 1 year | exp(β) = 1.033 | 3.3% |
+| 10 years | exp(10β) = 1.38 | 38% |
+| 20 years | 1.38² = 1.90 | 90% |
+| 30 years | 1.38³ ≈ 2.6 | about 160% |
 
-| Week | At risk | Faults | Still working |
-| --- | --- | --- | --- |
-| 6 | 8 | 1 | 7/8 = 0.875 |
-| 12 | 6 | 1 | × 5/6 = 0.729 |
-| 20 | 4 | 1 | × 3/4 = 0.547 |
-| 30 | 2 | 1 | × 1/2 = 0.273 |
+- Choose the step the reader cares about: per decade, per bar.
+- Two bar more pressure: 1.32² = 1.74, at equal age and material.
+- 10 × exp(β) = 10.3 is not a rate ratio of anything.
 
-- A censored meter counts as at risk until it leaves, then drops out without a step.
-- The median is the first week the curve reaches 0.5: week 30.
-- A curve that never reaches 0.5 has no median yet: say so.
+#### [day2#other-exposures] Any count with an exposure is a rate, and the offset model fits them all
 
-#### [day2#hazard-model] Make B faults 1.5 times as often as make A per week at risk
+*The same offset elsewhere*
 
-*A first hazard model*
+| Count | Exposure | Rate reported |
+| --- | --- | --- |
+| leaks on a main | kilometres × years in service | leaks per km-year |
+| low-pressure complaints | customers × months | complaints per 1,000 customer-months |
+| first faults of meters | weeks each meter was followed | faults per 1,000 meter-weeks: a hazard |
 
-Figure: 400 synthetic pilot meters, installed in waves, read at one cutoff.
-
-| Model, B against A | Ratio |
-| --- | --- |
-| Cox hazard ratio | 1.51 (1.09 to 2.10) |
-| Poisson, offset log weeks at risk | 1.52 (1.10 to 2.11) |
-| Logistic on "faulted by the cutoff" | 1.72, no time |
+Day 4 returns to the last row: time to a fault, when most meters have not failed yet.
 
 #### [day2#check-offset] What does the offset do?
 
@@ -841,7 +833,7 @@ Turn weekly leak reports into a year's count per pipe segment, fit a Poisson mod
 - [ ] The Poisson model with an offset (6 min)
 - [ ] Rate ratios with intervals (6 min)
 - [ ] Expected leaks for two segments (4 min)
-- [ ] ✱ Stretch: Fit length as a predictor in place of the offset and read its coefficient; then follow each segment to its first leak of the year, keeping those without one as censored
+- [ ] ✱ Stretch: Fit log length as a predictor in place of the offset and read its coefficient
 
 ### Session 4: Overdispersion
 
@@ -1186,7 +1178,7 @@ Fit the previous analyst's district model of leaks per 100 km, find the three mo
 - **Share with no leak.** 36.4% of segments. The network engineer plans inspection crews with it.
 - **Largest count.** 75 leaks on one segment. The worst main sets the repair budget.
 
-#### [day3#zeros-plot] No Poisson replicate has as many zero-leak segments as Sahil; the negative binomial does
+#### [day3#zeros-plot] No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does
 
 *Lab 3.3, steps 2 to 4*
 
@@ -1343,30 +1335,30 @@ Repair the previous analyst's logistic fit, which a notice flag separates, then 
 - **Trace before you delete.** Errors are corrected; real units stay and are reported both ways.
 - **Log with numbers.** Problem, evidence, fix: the diagnostics section of your capstone.
 
-#### [day3#next] Day 4: Grouped data and many predictors
+#### [day3#next] Day 4: Clusters, lifetimes and many predictors
 
 *Next*
 
-Households grouped in districts of very different sizes, 120 candidate predictors, and a report the planner can read. Tomorrow you also choose your capstone brief.
+Households grouped in districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report the planner can read. Tomorrow you also choose your capstone brief.
 
-## Day 4: Grouped data and many predictors
+## Day 4: Clusters, lifetimes and many predictors
 
-Districts of very different sizes, 120 candidate predictors, and a report people can read
+Districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report people can read
 
-#### [day4#title] Grouped data and many predictors
+#### [day4#title] Clusters, lifetimes and many predictors
 
 *SDAIA Academy · Regression and Generalised Linear Modelling*
 
-Day 4: Districts of very different sizes, 120 candidate predictors, and a report people can read
+Day 4: Districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report people can read
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-301
 
-#### [day4#agenda] Grouped data and many predictors
+#### [day4#agenda] Clusters, lifetimes and many predictors
 
 *Today*
 
 - **Session 1 · Clustered data**: Households in one district share more than the model knows, so a district-level effect has far fewer independent pieces of evidence than rows
-- **Session 2 · Partial pooling**: A random intercept for each district pools what districts share, so small districts borrow strength and shrink
+- **Session 2 · Time to an event: censoring and survival curves**: A meter still working at the reading is censored, not failed: a Kaplan-Meier curve keeps it, and a hazard model compares fault rates
 - **Session 3 · Penalised regression**: With many correlated predictors, a penalty trades a little bias for stability; which predictors it keeps is itself uncertain
 - **Session 4 · Reporting a model**: A model report says what was asked, what was fitted, how it was checked and what the numbers do not mean
 
@@ -1419,7 +1411,7 @@ Pressure management is decided per district. How many pieces of evidence are the
 - Every household in it carries the same deviation.
 - 9,423 bills from D17 repeat one district's deviation 9,423 times.
 
-- **Design effect.** With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ = 0.06, about 80.
+- **Design effect.** With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.
 
 #### [day4#clustered-se] Clustered errors let residuals within a district be correlated in any way
 
@@ -1476,92 +1468,170 @@ Estimate the consumption difference of pressure-managed districts with naive and
 - [ ] Two sentences that explain the change (5 min)
 - [ ] ✱ Stretch: Resample whole districts and compare the bootstrap interval
 
-### Session 2: Partial pooling
+### Session 2: Time to an event: censoring and survival curves
 
-#### [day4#s2] Partial pooling
+#### [day4#s2] Time to an event: censoring and survival curves
 
 *Session 2*
 
-- Fit a random-intercept model
-- Read the district variance and the share of variance between districts
-- Show how small districts shrink towards the average
+- Recognise censored units and explain why averaging only the finished lifetimes is biased
+- Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time
+- Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure
 
-#### [day4#three-choices] Ignore districts, give each its own mean, or let them share: partial pooling
+#### [day4#meter-question] How long does a smart meter last before its first fault, and does make B fail sooner?
 
-*The idea*
+*The asset manager's question*
 
-- **Complete pooling.** One mean for all. Districts differ, so it is wrong for most of them.
-- **No pooling.** Each district its own mean. D13's rests on 40 bills: noisy.
-- **Partial pooling.** Each district its own level, drawn from a distribution of district levels whose spread is estimated.
+- A pilot installed 1,200 meters of makes A and B, in indoor and kerbside boxes.
+- They went in over 78 weeks; every meter was read once, at the end of week 104.
+- The next order is 20,000 meters of one make.
 
-#### [day4#random-intercept] A random intercept gives each district its own level, drawn from a normal distribution
+- **510** had a first fault
+- **626** still working at the reading
+- **64** removed while working, for other reasons
+
+#### [day4#censored-meters] A meter still working at the cutoff is censored: neither a fault nor missing
 
 *Lab 4.2, step 1*
 
-```python
-mix = smf.mixedlm(FORMULA, data=b, groups=b["district"]).fit()
-# R:  lmer(log_m3 ~ tariff_band * household_size + bs(temperature_c, 5)
-#                  + pressure_managed + (1 | district), data = b)
-```
+| Meter | Weeks followed | Status at the end |
+| --- | --- | --- |
+| M1 | 6 | fault |
+| M2 | 9 | still working |
+| M3 | 12 | fault |
+| M4 | 15 | still working |
+| M5 | 20 | fault |
+| M6 | 26 | still working |
+| M7 | 30 | fault |
+| M8 | 40 | still working |
 
-- Two variances: between districts (τ²) and between bills within one (σ²).
-- The programme's standard error now counts districts, as clustering did.
+Median weeks to the first fault:
 
-#### [day4#variances] Only 6% of the variance is between districts, and it still changes everything for the programme
+- **16** drop the working meters
+- **17.5** count the cutoff as a fault
+- **30** Kaplan-Meier, censoring kept
+
+#### [day4#finished-only-bias] Averaging only the finished lifetimes is biased: a late install can only finish early
 
 *Lab 4.2, step 2*
 
-- **0.079** SD between districts, log scale (about ±8%)
-- **0.301** SD between bills within a district
-- **6.4%** share of variance between districts
+| Installed in | Longest possible follow-up | Median week of the faults seen |
+| --- | --- | --- |
+| weeks 1 to 26 | 103 | 46 |
+| weeks 27 to 52 | 77 | 34 |
+| weeks 53 to 78 | 51 | 23 |
 
-#### [day4#shrinkage] Small districts move towards the average; large ones stay where their data put them
+- A fault is only recorded if it comes before the reading.
+- So every finished lifetime is shorter than its meter's follow-up.
+- Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.
+
+#### [day4#kaplan-meier] At each fault, keep the share of meters still at risk that did not fail
 
 *Lab 4.2, step 3*
 
-Figure: Raw district means and random-intercept estimates against bills per district. Lab 4.2.
+| Week | At risk | Faults | Still working |
+| --- | --- | --- | --- |
+| 6 | 8 | 1 | 7/8 = 0.875 |
+| 12 | 6 | 1 | × 5/6 = 0.729 |
+| 20 | 4 | 1 | × 3/4 = 0.547 |
+| 30 | 2 | 1 | × 1/2 = 0.273 |
 
-#### [day4#three-way] Naive, clustered, mixed: both honest intervals are many times wider than the naive one
+- A censored meter counts as at risk until it leaves, then drops out without a step.
+- The median is the first week the curve reaches 0.5: week 30.
+- A curve that never reaches 0.5 has no median yet: say so.
+
+#### [day4#km-curves] Half of the make B meters had a fault by week 56; half of make A by week 81
+
+*Lab 4.2, step 3*
+
+Figure: Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.
+
+#### [day4#reading-km] Read three things from a curve: the median, the share still working at a time, and how many are left
+
+*Lab 4.2, step 3*
+
+| Make | Median, weeks | Still working at 52 | at 78 | Still at risk at 78 |
+| --- | --- | --- | --- | --- |
+| A | 81 | 69% | 53% | 113 |
+| B | 56 | 53% | 34% | 52 |
+
+> **The right end is thin.** By week 100 only 15 meters of make A and 9 of make B are still at risk, so the last steps are large: report the curve up to where enough meters remain.
+
+#### [day4#hazard-idea] The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure
+
+*From Day 2*
+
+| Make | Faults | Meter-weeks at risk | Per 1,000 meter-weeks |
+| --- | --- | --- | --- |
+| A | 278 | 37,721 | 7.4 |
+| B | 232 | 19,417 | 11.9 |
+
+- Each meter adds the weeks it was followed, fault or not.
+- 11.9 ÷ 7.4 = 1.6: make B's crude rate ratio.
+- As a Poisson model: the fault flag with log weeks at risk as the offset.
+
+#### [day4#hazard-model] At equal site, make B faults 1.7 times as often per week at risk as make A
 
 *Lab 4.2, step 4*
 
-Figure: Programme districts against others, % difference with 95% intervals. Labs 4.1 and 4.2.
+```python
+cox = PHReg.from_formula(
+    "weeks ~ C(make) + C(site)", m,
+    status=m["event"].to_numpy(),
+    ties="efron").fit()
+# R: coxph(Surv(weeks, event) ~ make + site)
+```
 
-#### [day4#which-to-use] Clustered errors fix the uncertainty; a mixed model also estimates the districts
+| Make B against A | Ratio (95% interval) |
+| --- | --- |
+| Cox hazard ratio | 1.71 (1.44 to 2.04) |
+| Poisson, offset log weeks at risk | 1.65 (1.38 to 1.96) |
+| Logistic on "faulted by the reading" | 1.86, ignores time |
 
-*Choosing*
+#### [day4#proportional-hazards] A hazard ratio assumes the same ratio at every age: fit it by period and compare
 
-|  | Clustered errors | Random intercept |
+*Lab 4.2, stretch*
+
+| Make B against A, at equal site | Hazard ratio | 95% interval |
 | --- | --- | --- |
-| Assumes | districts independent; nothing within | district levels normal, residuals independent within |
-| Gives | honest standard errors for the same estimates | estimates, standard errors and each district's level |
-| Needs | enough clusters (30 is about the minimum) | enough clusters to estimate τ |
+| weeks 1 to 52, all 1,200 meters | 1.82 | 1.49 to 2.23 |
+| after week 52, 469 meters still at risk | 1.38 | 0.96 to 1.99 |
 
-#### [day4#check-pooling] Which district moves most?
+The intervals overlap: no clear sign that the ratio changes. If it did, report a ratio for each period.
+
+#### [day4#report-lifetimes] Report the curve with its follow-up, the hazard ratio, and what censoring assumes
+
+*Writing it up*
+
+- **The curve.** Medians and the share still working at a stated week, with the number still at risk.
+- **The ratio.** Hazard ratio with its interval, at equal site; never as "lasts 1.7 times shorter".
+- **The assumption.** Censoring must be unrelated to faults. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.
+
+#### [day4#check-censoring] What does this coding do to the curve?
 
 *Checkpoint*
 
-**Question:** In a random-intercept model, district A has 50 bills and a raw mean 0.12 above average; district B has 5,000 bills and the same raw mean. What do their estimated levels look like?
+**Question:** A study of 500 pumps codes a pump replaced "for suspected wear" as censored, like the pumps still running at the cutoff. What happens to the Kaplan-Meier curve?
 
-- A. Both shrink by the same share, as their raw means are equal
-- B. B shrinks more, because it has more bills to average
-- C. Neither moves: each district keeps its own mean
-- D. A moves noticeably towards the average; B stays almost at 0.12
+- A. It falls too fast, because pumps leave the study early
+- B. Nothing: Kaplan-Meier is built to handle censored units
+- C. Only its right end changes, where few pumps remain
+- D. It stays too high: pumps close to failure leave without a step
 
-#### [day4#lab-4-2] Partial pooling
+#### [day4#lab-4-2] Meters to their first fault
 
 Lab 4.2 · 25 min
 
-Fit a random-intercept model by district, plot each district's raw and shrunken effect against its size, and complete the table of naive, clustered and mixed-effects estimates.
+Follow 1,200 pilot smart meters of two makes to their first fault, show why the two quick medians are too short, build the Kaplan-Meier curve by hand, fit a Cox model and write two sentences for the asset manager.
 
-[D4_2_partial_pooling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb)
+[D4_2_time_to_event.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb)
 
-- [ ] Fit the random-intercept model (5 min)
-- [ ] District and household variance (4 min)
-- [ ] Raw against shrunken district effects (7 min)
-- [ ] The three-way table (5 min)
-- [ ] A short explanation of the table (4 min)
-- [ ] ✱ Stretch: Add a random slope for household size and compare
+- [ ] Who was followed, and for how long (4 min)
+- [ ] Two quick medians, both too short (5 min)
+- [ ] The Kaplan-Meier curve by hand (6 min)
+- [ ] A first hazard model (6 min)
+- [ ] Two sentences for the asset manager (4 min)
+- [ ] ✱ Stretch: Fit the hazard ratio on the first year and on the meters still at risk after it, and compare
 
 ### Session 3: Penalised regression
 
@@ -1680,7 +1750,7 @@ Remove the candidate columns a utility could not justify for supply planning, tu
 | --- | --- |
 | household_size:villa 0.020 (SE 0.004) | Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff |
 | five spline coefficients for temperature | A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C |
-| pressure_managed −0.109 | Programme districts used 10.3% less (5.0% to 15.4% less) |
+| pressure_managed −0.081, clustered SE 0.044 | Programme districts used 7.8% less (from 15.3% less to 0.5% more) |
 
 #### [day4#three-uses-again] The use decides which words you may write
 
@@ -1714,7 +1784,7 @@ Or a public dataset of your own, such as one from open.data.gov.sa, with the sam
 
 **Question:** Households with a smart meter display used less water than comparable households without one. They asked for the displays themselves. Which sentence fits the report?
 
-- A. Installing displays will cut demand across Sahil
+- A. Installing displays will cut demand in every district
 - B. The display coefficient is −0.07 on the log scale
 - C. Households with a display used about 7% less than comparable ones (with its interval); they chose it, so this is not the effect of installing one
 - D. Displays save water
@@ -1734,11 +1804,12 @@ Draft a one-page report of the consumption model from the supplied results, chec
 - [ ] Choose a capstone brief and write its estimand (5 min)
 - [ ] ✱ Stretch: Ask a neighbour to find one causal word in your report
 
-#### [day4#wrap-up] Three things to keep
+#### [day4#wrap-up] Four things to keep
 
 *Day 4 · wrap-up*
 
 - **Count the evidence.** A district-level predictor has 30 districts behind it, not 40,000 bills.
+- **Censored is not missing.** A meter still working went at least that long: keep it at risk.
 - **Purpose before penalty.** Minimise first; then trust only the selections that survive resampling.
 - **Five parts.** Question, use and estimand, model and checks, effects, limits.
 

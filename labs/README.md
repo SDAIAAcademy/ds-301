@@ -1,8 +1,8 @@
 # Regression and Generalised Linear Modelling: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-301 Regression and Generalised Linear Modelling (الانحدار والنماذج الخطية المُعمَّمة)**. Every lab works on **Sahil Water (شركة ساحل للمياه)**, a fictional utility with 40,000 households in 30 districts. Each lab starts from supplied files, so none depends on an earlier one, and each ends with a short verification note: what was checked against the generator's truth and what was not.
+Hands-on notebooks for the SDAIA Academy course **DS-301 Regression and Generalised Linear Modelling (الانحدار والنماذج الخطية المُعمَّمة)**. Every lab works on **a water utility (مرفق مياه)**, the case organisation: a fictional utility with 40,000 households in 30 districts. Each lab starts from supplied files, so none depends on an earlier one, and each ends with a short verification note: what was checked against the generator's truth and what was not.
 
-**Nothing calls or downloads a model.** A laptop processor or a Colab CPU runtime is enough. The optional hint-only tutor, Sadeed, is an instruction file, `tutor_instruction.md`, that you paste into an assistant your Academy has approved.
+**Nothing calls or downloads a model.** A laptop processor or a Colab CPU runtime is enough. The optional hint-only tutor is an instruction file, `tutor_instruction.md`, that you paste into an assistant your Academy has approved.
 
 ## Quick start
 
@@ -42,7 +42,7 @@ Run `00_setup_check.ipynb` once before Day 1. It imports the libraries, reads ev
 | 3 | The share of zeros | [`D3_3_share_of_zeros.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb) |
 | 3 | Separation and robust errors | [`D3_4_separation_hc.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb) |
 | 4 | Clustered standard errors | [`D4_1_clustered_errors.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb) |
-| 4 | Partial pooling | [`D4_2_partial_pooling.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb) |
+| 4 | Meters to their first fault | [`D4_2_time_to_event.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb) |
 | 4 | Ridge and lasso | [`D4_3_ridge_lasso.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb) |
 | 4 | A one-page model report | [`D4_4_model_report.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb) |
 
@@ -50,7 +50,7 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 **Assistant policy.** The supervised checks and each lab's first fit and interpretation are done without an assistant. In the other steps and the stretch items the tutor instruction may hint one step at a time; it never writes model code. The capstone is open to an assistant and is defended live.
 
-## The case study: Sahil Water
+## The case study: a water utility with 30 districts
 
 Synthetic and deterministic (seed 301), written by `prepare_data.py`. No real utility, household, district or person is described.
 
@@ -61,6 +61,7 @@ Synthetic and deterministic (seed 301), written by `prepare_data.py`. No real ut
 | Pipe segments | `data/segments.csv` | 1,200 segments: district, length in km, material, age, pressure, weeks in service |
 | Weekly leak reports | `data/leaks.csv` | one row per segment and week in service, with the week's count of leaks |
 | The previous analyst's summary | `data/handover/district_leaks.csv` | leaks per 100 km by district, as he sent it (Day 3) |
+| Smart meter pilot | `data/meters.csv` | 1,200 meters of makes A and B: coded meter id, make, indoor or kerbside box, week installed, weeks followed and status at the reading (fault, still working, or removed for an unrelated reason) (lab 4.2) |
 | Candidate predictors | `data/candidates.csv`, `data/candidates_key.json` | 2,000 households with 126 candidate columns and next August's log consumption (lab 4.3) |
 | Claims | `data/claims.json`, `data/claims_key.json` | the five claims of lab 1.1 and their key, written for this course |
 | Reference results | `data/reference/` | what each exercise returns in the solution run, for the safety nets (full and quick mode) |

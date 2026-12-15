@@ -4,7 +4,7 @@ You answer one planner's brief with a regression model, in a public GitHub repos
 
 ## The briefs
 
-Choose one in lab 4.4. The datasets are synthetic, generated with a fixed seed by `prepare_data.py`, and describe the fictional Sahil Water.
+Choose one in lab 4.4. The datasets are synthetic, generated with a fixed seed by `prepare_data.py`, and describe the case organisation, a fictional water utility.
 
 | Brief | Question from the planner | Data | Outcome |
 |---|---|---|---|

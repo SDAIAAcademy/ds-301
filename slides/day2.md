@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -236,7 +236,6 @@ Fit the late-payment model, turn the autopay coefficient into probability differ
 - Fit a Poisson model to counts
 - Use the log of the exposure as an offset
 - Read coefficients as rate ratios
-- Keep units still without the event as censored, read a Kaplan-Meier curve and a first hazard ratio
 
 #### [day2#leak-question] Which mains leak more often, per kilometre, and by how much?
 
@@ -293,53 +292,46 @@ log E[leaks] = log(km-years) + β₀ + β·x, so the β describe the rate per ki
 
 > **Pass the offset.** A prediction for a new main needs its exposure: `po.predict(new, offset=np.log(new["km_years"]))`.
 
-#### [day2#censored-meters] A meter still working at the cutoff is censored: neither a fault nor missing
+#### [day2#zero-leaks] 437 segments had no leak all year: they are counts of 0, not missing rows
 
-*Time to an event*
+*Lab 2.3, step 1*
 
-| Meter | Weeks followed | Status at the end |
+|  | All 1,200 segments | Zeros dropped |
 | --- | --- | --- |
-| M1 | 6 | fault |
-| M2 | 9 | still working |
-| M3 | 12 | fault |
-| M4 | 15 | still working |
-| M5 | 20 | fault |
-| M6 | 26 | still working |
-| M7 | 30 | fault |
-| M8 | 40 | still working |
+| asbestos cement against PVC | 1.62 | 1.44 |
+| age, per 10 years | 1.38 | 1.29 |
+| PVC, 10 years, 4 bar: leaks per km-year | 0.92 | 1.43 |
 
-Median weeks to the first fault:
+- 46% of PVC segments had no leak, 17% of asbestos cement.
+- Dropping them keeps only the mains that happened to leak.
+- Every ratio moves towards 1; the base rate rises by half.
 
-- **16** drop the working meters
-- **17.5** count the cutoff as a fault
-- **30** Kaplan-Meier, censoring kept
+#### [day2#ratios-multiply] Rate ratios multiply: 1.38 per 10 years is 1.90 over 20 years, not 1.76
 
-#### [day2#kaplan-meier] At each fault, keep the share of meters still at risk that did not fail
+*Lab 2.3, step 4*
 
-*The Kaplan-Meier curve*
+| Older by | Rate ratio | More leaks |
+| --- | --- | --- |
+| 1 year | exp(β) = 1.033 | 3.3% |
+| 10 years | exp(10β) = 1.38 | 38% |
+| 20 years | 1.38² = 1.90 | 90% |
+| 30 years | 1.38³ ≈ 2.6 | about 160% |
 
-| Week | At risk | Faults | Still working |
-| --- | --- | --- | --- |
-| 6 | 8 | 1 | 7/8 = 0.875 |
-| 12 | 6 | 1 | × 5/6 = 0.729 |
-| 20 | 4 | 1 | × 3/4 = 0.547 |
-| 30 | 2 | 1 | × 1/2 = 0.273 |
+- Choose the step the reader cares about: per decade, per bar.
+- Two bar more pressure: 1.32² = 1.74, at equal age and material.
+- 10 × exp(β) = 10.3 is not a rate ratio of anything.
 
-- A censored meter counts as at risk until it leaves, then drops out without a step.
-- The median is the first week the curve reaches 0.5: week 30.
-- A curve that never reaches 0.5 has no median yet: say so.
+#### [day2#other-exposures] Any count with an exposure is a rate, and the offset model fits them all
 
-#### [day2#hazard-model] Make B faults 1.5 times as often as make A per week at risk
+*The same offset elsewhere*
 
-*A first hazard model*
+| Count | Exposure | Rate reported |
+| --- | --- | --- |
+| leaks on a main | kilometres × years in service | leaks per km-year |
+| low-pressure complaints | customers × months | complaints per 1,000 customer-months |
+| first faults of meters | weeks each meter was followed | faults per 1,000 meter-weeks: a hazard |
 
-Figure: 400 synthetic pilot meters, installed in waves, read at one cutoff.
-
-| Model, B against A | Ratio |
-| --- | --- |
-| Cox hazard ratio | 1.51 (1.09 to 2.10) |
-| Poisson, offset log weeks at risk | 1.52 (1.10 to 2.11) |
-| Logistic on "faulted by the cutoff" | 1.72, no time |
+Day 4 returns to the last row: time to a fault, when most meters have not failed yet.
 
 #### [day2#check-offset] What does the offset do?
 
@@ -365,7 +357,7 @@ Turn weekly leak reports into a year's count per pipe segment, fit a Poisson mod
 - [ ] The Poisson model with an offset (6 min)
 - [ ] Rate ratios with intervals (6 min)
 - [ ] Expected leaks for two segments (4 min)
-- [ ] ✱ Stretch: Fit length as a predictor in place of the offset and read its coefficient; then follow each segment to its first leak of the year, keeping those without one as censored
+- [ ] ✱ Stretch: Fit log length as a predictor in place of the offset and read its coefficient
 
 ### Session 4: Overdispersion
 

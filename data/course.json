@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:17:49Z",
-    "version": "2027.2.0",
-    "commit": "21eba84"
+    "at": "2026-12-15T09:35:28Z",
+    "version": "2027.3.0",
+    "commit": "9d5f1f7"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-301",
     "code": "DS-301",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Regression and Generalised Linear Modelling",
     "tagline": "Fit linear, logistic and count models that answer a stated question, check them by simulating from the fit, and report effects with intervals people can read",
-    "description": "Participants build regression models that answer a stated question and defend what each term means. On synthetic data from Sahil Water, a fictional utility with 30 districts, they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors and random intercepts, and penalise many predictors. Results are reported as marginal effects with intervals.",
+    "description": "Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 300,
@@ -57,9 +57,9 @@
       },
       {
         "id": "LO2",
-        "text": "Apply logistic and count models, choosing between Poisson and negative binomial from a dispersion check, given late-payment flags and weekly leak reports with pipe length as exposure",
+        "text": "Apply logistic, count and first time-to-event models, choosing between Poisson and negative binomial from a dispersion check and keeping censored units in a survival curve, given late-payment flags, weekly leak reports with pipe length as exposure and meter lifetimes",
         "level": "Applied",
-        "evidence": "a notebook stating effects on the probability and count scales"
+        "evidence": "a notebook stating effects on the probability, count and hazard scales, with a Kaplan-Meier curve"
       },
       {
         "id": "LO3",
@@ -69,9 +69,9 @@
       },
       {
         "id": "LO4",
-        "text": "Analyse grouped data with clustered standard errors and a random-intercept model and explain how the intervals change, given readings nested in 30 districts of very different sizes",
+        "text": "Analyse grouped data with clustered standard errors and explain why the intervals of district-level and household-level terms change differently, given readings nested in 30 districts of very different sizes",
         "level": "Applied",
-        "evidence": "a table of naive, clustered and mixed-effects estimates with a short explanation"
+        "evidence": "a table of naive and clustered estimates term by term with a short explanation"
       },
       {
         "id": "LO5",
@@ -87,8 +87,8 @@
       }
     ],
     "case_study": {
-      "name": "Sahil Water",
-      "summary": "Sahil Water (شركة ساحل للمياه) is a fictional utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only."
+      "name": "A water utility with 30 districts",
+      "summary": "The case organisation is a fictional water utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only."
     },
     "days": [
       {
@@ -398,8 +398,7 @@
             "outcomes": [
               "Fit a Poisson model to counts",
               "Use the log of the exposure as an offset",
-              "Read coefficients as rate ratios",
-              "Keep units still without the event as censored, read a Kaplan-Meier curve and a first hazard ratio"
+              "Read coefficients as rate ratios"
             ],
             "lo": [
               "LO2"
@@ -433,7 +432,7 @@
                   "minutes": 4
                 }
               ],
-              "stretch": "Fit length as a predictor in place of the offset and read its coefficient; then follow each segment to its first leak of the year, keeping those without one as censored"
+              "stretch": "Fit log length as a predictor in place of the offset and read its coefficient"
             }
           },
           {
@@ -685,8 +684,8 @@
         "n": 4,
         "number": 4,
         "label": "Day 4",
-        "title": "Grouped data and many predictors",
-        "subtitle": "Districts of very different sizes, 120 candidate predictors, and a report people can read",
+        "title": "Clusters, lifetimes and many predictors",
+        "subtitle": "Districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report people can read",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day4.html",
         "md": "../slides/day4.md",
@@ -740,46 +739,46 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Partial pooling",
-            "summary": "A random intercept for each district pools what districts share, so small districts borrow strength and shrink",
+            "title": "Time to an event: censoring and survival curves",
+            "summary": "A meter still working at the reading is censored, not failed: a Kaplan-Meier curve keeps it, and a hazard model compares fault rates",
             "outcomes": [
-              "Fit a random-intercept model",
-              "Read the district variance and the share of variance between districts",
-              "Show how small districts shrink towards the average"
+              "Recognise censored units and explain why averaging only the finished lifetimes is biased",
+              "Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time",
+              "Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure"
             ],
             "lo": [
-              "LO4"
+              "LO2"
             ],
             "minutes": 50,
             "lab": {
               "id": "4.2",
-              "title": "Partial pooling",
-              "summary": "Fit a random-intercept model by district, plot each district's raw and shrunken effect against its size, and complete the table of naive, clustered and mixed-effects estimates.",
+              "title": "Meters to their first fault",
+              "summary": "Follow 1,200 pilot smart meters of two makes to their first fault, show why the two quick medians are too short, build the Kaplan-Meier curve by hand, fit a Cox model and write two sentences for the asset manager.",
               "minutes": 25,
-              "href": "../labs/D4_2_partial_pooling.ipynb",
+              "href": "../labs/D4_2_time_to_event.ipynb",
               "steps": [
                 {
-                  "text": "Fit the random-intercept model",
-                  "minutes": 5
-                },
-                {
-                  "text": "District and household variance",
+                  "text": "Who was followed, and for how long",
                   "minutes": 4
                 },
                 {
-                  "text": "Raw against shrunken district effects",
-                  "minutes": 7
-                },
-                {
-                  "text": "The three-way table",
+                  "text": "Two quick medians, both too short",
                   "minutes": 5
                 },
                 {
-                  "text": "A short explanation of the table",
+                  "text": "The Kaplan-Meier curve by hand",
+                  "minutes": 6
+                },
+                {
+                  "text": "A first hazard model",
+                  "minutes": 6
+                },
+                {
+                  "text": "Two sentences for the asset manager",
                   "minutes": 4
                 }
               ],
-              "stretch": "Add a random slope for household size and compare"
+              "stretch": "Fit the hazard ratio on the first year and on the meters still at risk after it, and compare"
             }
           },
           {
@@ -930,11 +929,11 @@
         ]
       },
       {
-        "slot": "Regression, mixed-effects and penalised models",
+        "slot": "Regression, survival and penalised models",
         "examples": [
           "statsmodels",
           "scikit-learn",
-          "R with lme4 and glmnet"
+          "R with survival and glmnet"
         ]
       },
       {
@@ -992,10 +991,6 @@
             "url": "https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html"
           },
           {
-            "title": "statsmodels: linear mixed effects models",
-            "url": "https://www.statsmodels.org/stable/mixed_linear.html"
-          },
-          {
             "title": "statsmodels: robust and cluster-robust covariance (get_robustcov_results)",
             "url": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html"
           },
@@ -1028,12 +1023,12 @@
             "url": "https://pypi.org/project/marginaleffects/"
           },
           {
-            "title": "lme4 on CRAN",
-            "url": "https://cran.r-project.org/package=lme4"
-          },
-          {
             "title": "glmnet on CRAN",
             "url": "https://cran.r-project.org/package=glmnet"
+          },
+          {
+            "title": "survival on CRAN",
+            "url": "https://cran.r-project.org/package=survival"
           }
         ]
       },

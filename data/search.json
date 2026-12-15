@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:17:49Z",
-    "version": "2027.2.0",
-    "commit": "21eba84"
+    "at": "2026-12-15T09:35:28Z",
+    "version": "2027.3.0",
+    "commit": "9d5f1f7"
   },
   "lang": "en",
   "dir": "ltr",
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 1,
       "title": "Every regression the planner receives answers one of three questions",
-      "text": "The case Every regression the planner receives answers one of three questions Describe How does consumption differ between tariff bands, among the households we bill? Predict How much will each district draw next August? Explain a cause Would a usage letter make households use less? Sahil Water. A fictional utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.",
+      "text": "The case Every regression the planner receives answers one of three questions Describe How does consumption differ between tariff bands, among the households we bill? Predict How much will each district draw next August? Explain a cause Would a usage letter make households use less? The case organisation. A fictional water utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.",
       "href": "../slides/day1.html#planner-folder"
     },
     {
@@ -87,7 +87,7 @@
       "n": 9,
       "session": 1,
       "title": "You can already fit a line, put an interval on its slope and spot confounding",
-      "text": "What you bring from DS-201 You can already fit a line, put an interval on its slope and spot confounding Least squares and the slope in the reader's units A slope interval, and a robust one when residuals fan out Adding a variable moves a slope when the two travel together New here Curves and interactions, families other than the normal, checks by simulation, grouped data and many predictors.",
+      "text": "What you bring from FN-103 and DS-201 You can already fit a line, put an interval on its slope and spot confounding Least squares as a projection of the outcome on the predictors (FN-103) The slope in the reader's units, with a robust interval when residuals fan out (DS-201) A confounder that moves a slope when the two travel together (DS-201) New here Curves and interactions, families other than the normal, checks by simulation, grouped data, time to an event and many predictors.",
       "href": "../slides/day1.html#recap-ds201"
     },
     {
@@ -177,7 +177,7 @@
       "n": 19,
       "session": 2,
       "title": "What does a perfect recovery prove?",
-      "text": "Checkpoint What does a perfect recovery prove? You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown? That Sahil's real bills follow a temperature spline That the temperature effect is causal That the real model's intervals will cover 95% That the code and the estimator work when the model is right",
+      "text": "Checkpoint What does a perfect recovery prove? You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown? That the utility's real bills follow a temperature spline That the temperature effect is causal That the real model's intervals will cover 95% That the code and the estimator work when the model is right",
       "href": "../slides/day1.html#check-fake-data"
     },
     {
@@ -564,7 +564,7 @@
       "n": 20,
       "session": 3,
       "title": "Counts and exposure",
-      "text": "Session 3 Counts and exposure Fit a Poisson model to counts Use the log of the exposure as an offset Read coefficients as rate ratios Keep units still without the event as censored, read a Kaplan-Meier curve and a first hazard ratio 03",
+      "text": "Session 3 Counts and exposure Fit a Poisson model to counts Use the log of the exposure as an offset Read coefficients as rate ratios 03",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -614,30 +614,30 @@
     },
     {
       "deck": "day2",
-      "id": "censored-meters",
+      "id": "zero-leaks",
       "n": 26,
       "session": 3,
-      "title": "A meter still working at the cutoff is censored: neither a fault nor missing",
-      "text": "Time to an event A meter still working at the cutoff is censored: neither a fault nor missing Meter Weeks followed Status at the end M1 6 fault M2 9 still working M3 12 fault M4 15 still working M5 20 fault M6 26 still working M7 30 fault M8 40 still working Median weeks to the first fault: 16 drop the working meters 17.5 count the cutoff as a fault 30 Kaplan-Meier, censoring kept",
-      "href": "../slides/day2.html#censored-meters"
+      "title": "437 segments had no leak all year: they are counts of 0, not missing rows",
+      "text": "Lab 2.3, step 1 437 segments had no leak all year: they are counts of 0, not missing rows All 1,200 segments Zeros dropped asbestos cement against PVC 1.62 1.44 age, per 10 years 1.38 1.29 PVC, 10 years, 4 bar: leaks per km-year 0.92 1.43 46% of PVC segments had no leak, 17% of asbestos cement. Dropping them keeps only the mains that happened to leak. Every ratio moves towards 1; the base rate rises by half.",
+      "href": "../slides/day2.html#zero-leaks"
     },
     {
       "deck": "day2",
-      "id": "kaplan-meier",
+      "id": "ratios-multiply",
       "n": 27,
       "session": 3,
-      "title": "At each fault, keep the share of meters still at risk that did not fail",
-      "text": "The Kaplan-Meier curve At each fault, keep the share of meters still at risk that did not fail Week At risk Faults Still working 6 8 1 7/8 = 0.875 12 6 1 × 5/6 = 0.729 20 4 1 × 3/4 = 0.547 30 2 1 × 1/2 = 0.273 A censored meter counts as at risk until it leaves, then drops out without a step. The median is the first week the curve reaches 0.5: week 30. A curve that never reaches 0.5 has no median yet: say so.",
-      "href": "../slides/day2.html#kaplan-meier"
+      "title": "Rate ratios multiply: 1.38 per 10 years is 1.90 over 20 years, not 1.76",
+      "text": "Lab 2.3, step 4 Rate ratios multiply: 1.38 per 10 years is 1.90 over 20 years, not 1.76 Older by Rate ratio More leaks 1 year exp(β) = 1.033 3.3% 10 years exp(10β) = 1.38 38% 20 years 1.38² = 1.90 90% 30 years 1.38³ ≈ 2.6 about 160% Choose the step the reader cares about: per decade, per bar. Two bar more pressure: 1.32² = 1.74, at equal age and material. 10 × exp(β) = 10.3 is not a rate ratio of anything.",
+      "href": "../slides/day2.html#ratios-multiply"
     },
     {
       "deck": "day2",
-      "id": "hazard-model",
+      "id": "other-exposures",
       "n": 28,
       "session": 3,
-      "title": "Make B faults 1.5 times as often as make A per week at risk",
-      "text": "A first hazard model Make B faults 1.5 times as often as make A per week at risk 0 0.25 0.5 0.75 1 0 13 26 39 52 weeks since installation share still without a fault make A make B 400 synthetic pilot meters, installed in waves, read at one cutoff. Model, B against A Ratio Cox hazard ratio 1.51 (1.09 to 2.10) Poisson, offset log weeks at risk 1.52 (1.10 to 2.11) Logistic on \"faulted by the cutoff\" 1.72, no time",
-      "href": "../slides/day2.html#hazard-model"
+      "title": "Any count with an exposure is a rate, and the offset model fits them all",
+      "text": "The same offset elsewhere Any count with an exposure is a rate, and the offset model fits them all Count Exposure Rate reported leaks on a main kilometres × years in service leaks per km-year low-pressure complaints customers × months complaints per 1,000 customer-months first faults of meters weeks each meter was followed faults per 1,000 meter-weeks: a hazard Day 4 returns to the last row: time to a fault, when most meters have not failed yet.",
+      "href": "../slides/day2.html#other-exposures"
     },
     {
       "deck": "day2",
@@ -654,7 +654,7 @@
       "n": 30,
       "session": 3,
       "title": "Leaks with an exposure",
-      "text": "Lab 2.3 · 25 min Leaks with an exposure Turn weekly leak reports into a year's count per pipe segment, fit a Poisson model with log kilometre-years as an offset, and read material, age and pressure as rate ratios. D2_3_poisson_offset.ipynb Weekly reports into one count per segment 5 min Exposure: kilometres times years in service 4 min The Poisson model with an offset 6 min Rate ratios with intervals 6 min Expected leaks for two segments 4 min ✱ Stretch: Fit length as a predictor in place of the offset and read its coefficient; then follow each segment to its first leak of the year, keeping those without one as censored",
+      "text": "Lab 2.3 · 25 min Leaks with an exposure Turn weekly leak reports into a year's count per pipe segment, fit a Poisson model with log kilometre-years as an offset, and read material, age and pressure as rate ratios. D2_3_poisson_offset.ipynb Weekly reports into one count per segment 5 min Exposure: kilometres times years in service 4 min The Poisson model with an offset 6 min Rate ratios with intervals 6 min Expected leaks for two segments 4 min ✱ Stretch: Fit log length as a predictor in place of the offset and read its coefficient",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -959,8 +959,8 @@
       "id": "zeros-plot",
       "n": 24,
       "session": 3,
-      "title": "No Poisson replicate has as many zero-leak segments as Sahil; the negative binomial does",
-      "text": "Lab 3.3, steps 2 to 4 No Poisson replicate has as many zero-leak segments as Sahil; the negative binomial does 0 50 100 150 22% 26% 30% 34% 38% 42% share of segments with no leak replicate years Poisson negative binomial observed 36.4% Share of segments with no leak in 1,000 replicate years from each fit. Lab 3.3.",
+      "title": "No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does",
+      "text": "Lab 3.3, steps 2 to 4 No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does 0 50 100 150 22% 26% 30% 34% 38% 42% share of segments with no leak replicate years Poisson negative binomial observed 36.4% Share of segments with no leak in 1,000 replicate years from each fit. Lab 3.3.",
       "href": "../slides/day3.html#zeros-plot"
     },
     {
@@ -1085,8 +1085,8 @@
       "id": "next",
       "n": 38,
       "session": 4,
-      "title": "Day 4: Grouped data and many predictors",
-      "text": "Next Day 4: Grouped data and many predictors Households grouped in districts of very different sizes, 120 candidate predictors, and a report the planner can read. Tomorrow you also choose your capstone brief.",
+      "title": "Day 4: Clusters, lifetimes and many predictors",
+      "text": "Next Day 4: Clusters, lifetimes and many predictors Households grouped in districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report the planner can read. Tomorrow you also choose your capstone brief.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1094,8 +1094,8 @@
       "id": "title",
       "n": 1,
       "session": 0,
-      "title": "Grouped data and many predictors",
-      "text": "SDAIA Academy · Regression and Generalised Linear Modelling Grouped data and many predictors Day 4: Districts of very different sizes, 120 candidate predictors, and a report people can read Data Science Track4 teaching days + capstone day4 sessions · 4 labsDS-301",
+      "title": "Clusters, lifetimes and many predictors",
+      "text": "SDAIA Academy · Regression and Generalised Linear Modelling Clusters, lifetimes and many predictors Day 4: Districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report people can read Data Science Track4 teaching days + capstone day4 sessions · 4 labsDS-301",
       "href": "../slides/day4.html#title"
     },
     {
@@ -1103,8 +1103,8 @@
       "id": "agenda",
       "n": 2,
       "session": 0,
-      "title": "Grouped data and many predictors",
-      "text": "Today Grouped data and many predictors Session 1 · Clustered data Households in one district share more than the model knows, so a district-level effect has far fewer independent pieces of evidence than rows Session 2 · Partial pooling A random intercept for each district pools what districts share, so small districts borrow strength and shrink Session 3 · Penalised regression With many correlated predictors, a penalty trades a little bias for stability; which predictors it keeps is itself uncertain Session 4 · Reporting a model A model report says what was asked, what was fitted, how it was checked and what the numbers do not mean",
+      "title": "Clusters, lifetimes and many predictors",
+      "text": "Today Clusters, lifetimes and many predictors Session 1 · Clustered data Households in one district share more than the model knows, so a district-level effect has far fewer independent pieces of evidence than rows Session 2 · Time to an event: censoring and survival curves A meter still working at the reading is censored, not failed: a Kaplan-Meier curve keeps it, and a hazard model compares fault rates Session 3 · Penalised regression With many correlated predictors, a penalty trades a little bias for stability; which predictors it keeps is itself uncertain Session 4 · Reporting a model A model report says what was asked, what was fitted, how it was checked and what the numbers do not mean",
       "href": "../slides/day4.html#agenda"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 7,
       "session": 1,
       "title": "Households in one district share pressure, network and neighbourhood",
-      "text": "Why the rows are not independent Households in one district share pressure, network and neighbourhood Each district has its own level of consumption the model does not know. Every household in it carries the same deviation. 9,423 bills from D17 repeat one district's deviation 9,423 times. Design effect With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ = 0.06, about 80.",
+      "text": "Why the rows are not independent Households in one district share pressure, network and neighbourhood Each district has its own level of consumption the model does not know. Every household in it carries the same deviation. 9,423 bills from D17 repeat one district's deviation 9,423 times. Design effect With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.",
       "href": "../slides/day4.html#shared-district"
     },
     {
@@ -1202,86 +1202,122 @@
       "id": "s2",
       "n": 13,
       "session": 2,
-      "title": "Partial pooling",
-      "text": "Session 2 Partial pooling Fit a random-intercept model Read the district variance and the share of variance between districts Show how small districts shrink towards the average 02",
+      "title": "Time to an event: censoring and survival curves",
+      "text": "Session 2 Time to an event: censoring and survival curves Recognise censored units and explain why averaging only the finished lifetimes is biased Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure 02",
       "href": "../slides/day4.html#s2"
     },
     {
       "deck": "day4",
-      "id": "three-choices",
+      "id": "meter-question",
       "n": 14,
       "session": 2,
-      "title": "Ignore districts, give each its own mean, or let them share: partial pooling",
-      "text": "The idea Ignore districts, give each its own mean, or let them share: partial pooling Complete pooling One mean for all. Districts differ, so it is wrong for most of them. No pooling Each district its own mean. D13's rests on 40 bills: noisy. Partial pooling Each district its own level, drawn from a distribution of district levels whose spread is estimated.",
-      "href": "../slides/day4.html#three-choices"
+      "title": "How long does a smart meter last before its first fault, and does make B fail sooner?",
+      "text": "The asset manager's question How long does a smart meter last before its first fault, and does make B fail sooner? A pilot installed 1,200 meters of makes A and B, in indoor and kerbside boxes. They went in over 78 weeks; every meter was read once, at the end of week 104. The next order is 20,000 meters of one make. 510 had a first fault 626 still working at the reading 64 removed while working, for other reasons",
+      "href": "../slides/day4.html#meter-question"
     },
     {
       "deck": "day4",
-      "id": "random-intercept",
+      "id": "censored-meters",
       "n": 15,
       "session": 2,
-      "title": "A random intercept gives each district its own level, drawn from a normal distribution",
-      "text": "Lab 4.2, step 1 A random intercept gives each district its own level, drawn from a normal distribution mix = smf.mixedlm(FORMULA, data=b, groups=b[\"district\"]).fit() # R: lmer(log_m3 ~ tariff_band * household_size + bs(temperature_c, 5) # + pressure_managed + (1 | district), data = b) Two variances: between districts (τ²) and between bills within one (σ²). The programme's standard error now counts districts, as clustering did.",
-      "href": "../slides/day4.html#random-intercept"
+      "title": "A meter still working at the cutoff is censored: neither a fault nor missing",
+      "text": "Lab 4.2, step 1 A meter still working at the cutoff is censored: neither a fault nor missing Meter Weeks followed Status at the end M1 6 fault M2 9 still working M3 12 fault M4 15 still working M5 20 fault M6 26 still working M7 30 fault M8 40 still working Median weeks to the first fault: 16 drop the working meters 17.5 count the cutoff as a fault 30 Kaplan-Meier, censoring kept",
+      "href": "../slides/day4.html#censored-meters"
     },
     {
       "deck": "day4",
-      "id": "variances",
+      "id": "finished-only-bias",
       "n": 16,
       "session": 2,
-      "title": "Only 6% of the variance is between districts, and it still changes everything for the programme",
-      "text": "Lab 4.2, step 2 Only 6% of the variance is between districts, and it still changes everything for the programme 0.079 SD between districts, log scale (about ±8%) 0.301 SD between bills within a district 6.4% share of variance between districts",
-      "href": "../slides/day4.html#variances"
+      "title": "Averaging only the finished lifetimes is biased: a late install can only finish early",
+      "text": "Lab 4.2, step 2 Averaging only the finished lifetimes is biased: a late install can only finish early Installed in Longest possible follow-up Median week of the faults seen weeks 1 to 26 103 46 weeks 27 to 52 77 34 weeks 53 to 78 51 23 A fault is only recorded if it comes before the reading. So every finished lifetime is shorter than its meter's follow-up. Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.",
+      "href": "../slides/day4.html#finished-only-bias"
     },
     {
       "deck": "day4",
-      "id": "shrinkage",
+      "id": "kaplan-meier",
       "n": 17,
       "session": 2,
-      "title": "Small districts move towards the average; large ones stay where their data put them",
-      "text": "Lab 4.2, step 3 Small districts move towards the average; large ones stay where their data put them -0.2 -0.1 0 0.1 0.2 30 100 300 1,000 3,000 10,000 bills in the district (log scale) district effect, log scale D13 D30 raw district mean random intercept Raw district means and random-intercept estimates against bills per district. Lab 4.2.",
-      "href": "../slides/day4.html#shrinkage"
+      "title": "At each fault, keep the share of meters still at risk that did not fail",
+      "text": "Lab 4.2, step 3 At each fault, keep the share of meters still at risk that did not fail Week At risk Faults Still working 6 8 1 7/8 = 0.875 12 6 1 × 5/6 = 0.729 20 4 1 × 3/4 = 0.547 30 2 1 × 1/2 = 0.273 A censored meter counts as at risk until it leaves, then drops out without a step. The median is the first week the curve reaches 0.5: week 30. A curve that never reaches 0.5 has no median yet: say so.",
+      "href": "../slides/day4.html#kaplan-meier"
     },
     {
       "deck": "day4",
-      "id": "three-way",
+      "id": "km-curves",
       "n": 18,
       "session": 2,
-      "title": "Naive, clustered, mixed: both honest intervals are many times wider than the naive one",
-      "text": "Lab 4.2, step 4 Naive, clustered, mixed: both honest intervals are many times wider than the naive one -18 -15 -12 -9 -6 -3 0 naive clustered by district random intercept difference in monthly consumption, % -7.8% (-8.3 to -7.2) -7.8% (-15.3 to 0.5) -10.3% (-15.4 to -5.0) Programme districts against others, % difference with 95% intervals. Labs 4.1 and 4.2.",
-      "href": "../slides/day4.html#three-way"
+      "title": "Half of the make B meters had a fault by week 56; half of make A by week 81",
+      "text": "Lab 4.2, step 3 Half of the make B meters had a fault by week 56; half of make A by week 81 0 0.25 0.5 0.75 1 0 26 52 78 104 weeks since installation share still without a fault 81 56 make A make B Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.",
+      "href": "../slides/day4.html#km-curves"
     },
     {
       "deck": "day4",
-      "id": "which-to-use",
+      "id": "reading-km",
       "n": 19,
       "session": 2,
-      "title": "Clustered errors fix the uncertainty; a mixed model also estimates the districts",
-      "text": "Choosing Clustered errors fix the uncertainty; a mixed model also estimates the districts Clustered errors Random intercept Assumes districts independent; nothing within district levels normal, residuals independent within Gives honest standard errors for the same estimates estimates, standard errors and each district's level Needs enough clusters (30 is about the minimum) enough clusters to estimate τ",
-      "href": "../slides/day4.html#which-to-use"
+      "title": "Read three things from a curve: the median, the share still working at a time, and how many are left",
+      "text": "Lab 4.2, step 3 Read three things from a curve: the median, the share still working at a time, and how many are left Make Median, weeks Still working at 52 at 78 Still at risk at 78 A 81 69% 53% 113 B 56 53% 34% 52 The right end is thin. By week 100 only 15 meters of make A and 9 of make B are still at risk, so the last steps are large: report the curve up to where enough meters remain.",
+      "href": "../slides/day4.html#reading-km"
     },
     {
       "deck": "day4",
-      "id": "check-pooling",
+      "id": "hazard-idea",
       "n": 20,
       "session": 2,
-      "title": "Which district moves most?",
-      "text": "Checkpoint Which district moves most? In a random-intercept model, district A has 50 bills and a raw mean 0.12 above average; district B has 5,000 bills and the same raw mean. What do their estimated levels look like? Both shrink by the same share, as their raw means are equal B shrinks more, because it has more bills to average Neither moves: each district keeps its own mean A moves noticeably towards the average; B stays almost at 0.12",
-      "href": "../slides/day4.html#check-pooling"
+      "title": "The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure",
+      "text": "From Day 2 The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure Make Faults Meter-weeks at risk Per 1,000 meter-weeks A 278 37,721 7.4 B 232 19,417 11.9 Each meter adds the weeks it was followed, fault or not. 11.9 ÷ 7.4 = 1.6: make B's crude rate ratio. As a Poisson model: the fault flag with log weeks at risk as the offset.",
+      "href": "../slides/day4.html#hazard-idea"
+    },
+    {
+      "deck": "day4",
+      "id": "hazard-model",
+      "n": 21,
+      "session": 2,
+      "title": "At equal site, make B faults 1.7 times as often per week at risk as make A",
+      "text": "Lab 4.2, step 4 At equal site, make B faults 1.7 times as often per week at risk as make A cox = PHReg.from_formula( \"weeks ~ C(make) + C(site)\", m, status=m[\"event\"].to_numpy(), ties=\"efron\").fit() # R: coxph(Surv(weeks, event) ~ make + site) Make B against A Ratio (95% interval) Cox hazard ratio 1.71 (1.44 to 2.04) Poisson, offset log weeks at risk 1.65 (1.38 to 1.96) Logistic on \"faulted by the reading\" 1.86, ignores time",
+      "href": "../slides/day4.html#hazard-model"
+    },
+    {
+      "deck": "day4",
+      "id": "proportional-hazards",
+      "n": 22,
+      "session": 2,
+      "title": "A hazard ratio assumes the same ratio at every age: fit it by period and compare",
+      "text": "Lab 4.2, stretch A hazard ratio assumes the same ratio at every age: fit it by period and compare Make B against A, at equal site Hazard ratio 95% interval weeks 1 to 52, all 1,200 meters 1.82 1.49 to 2.23 after week 52, 469 meters still at risk 1.38 0.96 to 1.99 The intervals overlap: no clear sign that the ratio changes. If it did, report a ratio for each period.",
+      "href": "../slides/day4.html#proportional-hazards"
+    },
+    {
+      "deck": "day4",
+      "id": "report-lifetimes",
+      "n": 23,
+      "session": 2,
+      "title": "Report the curve with its follow-up, the hazard ratio, and what censoring assumes",
+      "text": "Writing it up Report the curve with its follow-up, the hazard ratio, and what censoring assumes The curve Medians and the share still working at a stated week, with the number still at risk. The ratio Hazard ratio with its interval, at equal site; never as \"lasts 1.7 times shorter\". The assumption Censoring must be unrelated to faults. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.",
+      "href": "../slides/day4.html#report-lifetimes"
+    },
+    {
+      "deck": "day4",
+      "id": "check-censoring",
+      "n": 24,
+      "session": 2,
+      "title": "What does this coding do to the curve?",
+      "text": "Checkpoint What does this coding do to the curve? A study of 500 pumps codes a pump replaced \"for suspected wear\" as censored, like the pumps still running at the cutoff. What happens to the Kaplan-Meier curve? It falls too fast, because pumps leave the study early Nothing: Kaplan-Meier is built to handle censored units Only its right end changes, where few pumps remain It stays too high: pumps close to failure leave without a step",
+      "href": "../slides/day4.html#check-censoring"
     },
     {
       "deck": "day4",
       "id": "lab-4-2",
-      "n": 21,
+      "n": 25,
       "session": 2,
-      "title": "Partial pooling",
-      "text": "Lab 4.2 · 25 min Partial pooling Fit a random-intercept model by district, plot each district's raw and shrunken effect against its size, and complete the table of naive, clustered and mixed-effects estimates. D4_2_partial_pooling.ipynb Fit the random-intercept model 5 min District and household variance 4 min Raw against shrunken district effects 7 min The three-way table 5 min A short explanation of the table 4 min ✱ Stretch: Add a random slope for household size and compare",
+      "title": "Meters to their first fault",
+      "text": "Lab 4.2 · 25 min Meters to their first fault Follow 1,200 pilot smart meters of two makes to their first fault, show why the two quick medians are too short, build the Kaplan-Meier curve by hand, fit a Cox model and write two sentences for the asset manager. D4_2_time_to_event.ipynb Who was followed, and for how long 4 min Two quick medians, both too short 5 min The Kaplan-Meier curve by hand 6 min A first hazard model 6 min Two sentences for the asset manager 4 min ✱ Stretch: Fit the hazard ratio on the first year and on the meters still at risk after it, and compare",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
       "deck": "day4",
       "id": "s3",
-      "n": 22,
+      "n": 26,
       "session": 3,
       "title": "Penalised regression",
       "text": "Session 3 Penalised regression Screen candidate predictors for necessity before modelling Tune ridge and lasso penalties by cross-validation Measure how stable the lasso's selection is 03",
@@ -1290,7 +1326,7 @@
     {
       "deck": "day4",
       "id": "candidates",
-      "n": 23,
+      "n": 27,
       "session": 3,
       "title": "Billing exported 126 candidate columns to predict August consumption",
       "text": "The case Billing exported 126 candidate columns to predict August consumption Useful-looking 12 months of past consumption, property details, appliance answers, area climate. Noise 38 survey questions, app logins, bill queries. Nobody asked for A member's chronic condition, nationality, income band, employer, phone brand, marital status.",
@@ -1299,7 +1335,7 @@
     {
       "deck": "day4",
       "id": "minimisation",
-      "n": 24,
+      "n": 28,
       "session": 3,
       "title": "Remove what the purpose cannot justify, before you check whether it predicts",
       "text": "Lab 4.3, step 1 Remove what the purpose cannot justify, before you check whether it predicts The PDPL limits personal data to the minimum needed for the purpose (Article 11). Health data is sensitive data under the Law. A supply forecast needs none of the six columns. What goes wrong. \"Let the lasso decide.\" A penalty chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.",
@@ -1308,7 +1344,7 @@
     {
       "deck": "day4",
       "id": "ridge",
-      "n": 25,
+      "n": 29,
       "session": 3,
       "title": "Ridge shrinks every coefficient a little and keeps them all",
       "text": "Lab 4.3, step 2 Ridge shrinks every coefficient a little and keeps them all Least squares plus a penalty on the sum of squared coefficients. Correlated predictors share the weight between them. Standardise first, so one penalty treats all alike. 120 nonzero coefficients at the cross-validated penalty, 34.6",
@@ -1317,7 +1353,7 @@
     {
       "deck": "day4",
       "id": "lasso",
-      "n": 26,
+      "n": 30,
       "session": 3,
       "title": "The lasso sets coefficients to zero: one fit selects 27 of 120 predictors",
       "text": "Lab 4.3, step 3 The lasso sets coefficients to zero: one fit selects 27 of 120 predictors A penalty on the sum of absolute coefficients. Cross-validation picks the penalty that predicts best. That penalty is chosen for prediction, not to find the true predictors. Correlated groups The twelve lag months are correlated at about 0.9. The lasso picks some of a group and drops the rest, almost at random.",
@@ -1326,7 +1362,7 @@
     {
       "deck": "day4",
       "id": "selection",
-      "n": 27,
+      "n": 31,
       "session": 3,
       "title": "Over 100 bootstrap samples, eight predictors are selected every time; the rest come and go",
       "text": "Lab 4.3, step 4 Over 100 bootstrap samples, eight predictors are selected every time; the rest come and go 0% 25% 50% 75% 100% 1 10 20 30 40 predictors, most often selected first share of samples selected every time selected sometimes Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent. Lab 4.3.",
@@ -1335,7 +1371,7 @@
     {
       "deck": "day4",
       "id": "report-stable",
-      "n": 28,
+      "n": 32,
       "session": 3,
       "title": "Report the stable set for prediction; report no selected predictor as a \"driver\"",
       "text": "Lab 4.3, step 5 Report the stable set for prediction; report no selected predictor as a \"driver\" Defensible \"Eight predictors were selected in every bootstrap sample; the forecast uses the lasso's predictions.\" Not defensible \"The lasso shows that October consumption and dishwashers drive August demand.\" Estimating after selecting. Least squares on the data that chose the predictors overstates them; select on one half and estimate on the other (the stretch item).",
@@ -1344,7 +1380,7 @@
     {
       "deck": "day4",
       "id": "check-lasso",
-      "n": 29,
+      "n": 33,
       "session": 3,
       "title": "What do you tell the planner?",
       "text": "Checkpoint What do you tell the planner? A lasso with a cross-validated penalty selected 25 of 90 predictors. Over 100 bootstrap samples, 6 are selected every time and 40 are selected between 20% and 80% of the time. What can you say? The 25 selected predictors are the drivers of demand The 6 are a stable core; the others' selection depends on the sample and should not be reported as findings The model is useless and should be dropped Lower the penalty until all 40 are always selected",
@@ -1353,7 +1389,7 @@
     {
       "deck": "day4",
       "id": "lab-4-3",
-      "n": 30,
+      "n": 34,
       "session": 3,
       "title": "Ridge and lasso",
       "text": "Lab 4.3 · 25 min Ridge and lasso Remove the candidate columns a utility could not justify for supply planning, tune ridge and lasso on the remaining 120 predictors, plot the coefficient paths and count how often each predictor is selected over bootstrap samples. D4_3_ridge_lasso.ipynb Remove the columns that fail data minimisation 4 min Ridge path and cross-validated penalty 5 min Lasso path and cross-validated penalty 5 min Selection frequency over bootstrap samples 7 min Which selections to trust 4 min ✱ Stretch: Fit ordinary least squares on half the data after selecting on the other half",
@@ -1362,7 +1398,7 @@
     {
       "deck": "day4",
       "id": "s4",
-      "n": 31,
+      "n": 35,
       "session": 4,
       "title": "Reporting a model",
       "text": "Session 4 Reporting a model Write predictions and effects in the units of the reader Separate descriptive, predictive and causal statements State the limits of a model in a report 04",
@@ -1371,7 +1407,7 @@
     {
       "deck": "day4",
       "id": "report-parts",
-      "n": 32,
+      "n": 36,
       "session": 4,
       "title": "A model report has five parts, and the capstone README has the same five",
       "text": "The report A model report has five parts, and the capstone README has the same five Question in the reader's words → Use and estimand descriptive, predictive or causal → Model and checks what failed, what changed → Effects in the reader's units, with intervals → Limits what it does not mean",
@@ -1380,16 +1416,16 @@
     {
       "deck": "day4",
       "id": "readers-units",
-      "n": 33,
+      "n": 37,
       "session": 4,
       "title": "Write m³ and percentages, never coefficients on a log scale",
-      "text": "Lab 4.4, step 3 Write m³ and percentages, never coefficients on a log scale Not for the planner For the planner household_size:villa 0.020 (SE 0.004) Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff five spline coefficients for temperature A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C pressure_managed −0.109 Programme districts used 10.3% less (5.0% to 15.4% less)",
+      "text": "Lab 4.4, step 3 Write m³ and percentages, never coefficients on a log scale Not for the planner For the planner household_size:villa 0.020 (SE 0.004) Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff five spline coefficients for temperature A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C pressure_managed −0.081, clustered SE 0.044 Programme districts used 7.8% less (from 15.3% less to 0.5% more)",
       "href": "../slides/day4.html#readers-units"
     },
     {
       "deck": "day4",
       "id": "three-uses-again",
-      "n": 34,
+      "n": 38,
       "session": 4,
       "title": "The use decides which words you may write",
       "text": "Lab 4.4, steps 1 and 4 The use decides which words you may write Descriptive \"used\", \"differed\", \"at equal size and band\": the consumption report. Predictive \"forecast\", \"expected\", \"with this error\": the August forecast. Causal \"reduces\", \"the effect of\": only with a randomised or well-argued comparison, as in brief C2.",
@@ -1398,7 +1434,7 @@
     {
       "deck": "day4",
       "id": "limits",
-      "n": 35,
+      "n": 39,
       "session": 4,
       "title": "Limits say what the numbers are not, what the intervals leave out, and where not to use the model",
       "text": "Lab 4.4, step 4 Limits say what the numbers are not, what the intervals leave out, and where not to use the model The programme figure compares districts that chose to join; it is not the saving from joining. Intervals cover sampling and district variation in 2026, not a change of tariff. Temperatures above 43 °C and a new district without history are outside the data.",
@@ -1407,7 +1443,7 @@
     {
       "deck": "day4",
       "id": "briefs",
-      "n": 36,
+      "n": 40,
       "session": 4,
       "title": "Three briefs from the planner; each hides a problem your diagnostics should find",
       "text": "Lab 4.4, step 5 Three briefs from the planner; each hides a problem your diagnostics should find C1 · Pressure complaints Complaints per 1,000 customers, 30 districts × 12 months. Counts with an exposure. C2 · Kit offer 6,000 households, letter or text chosen at random. A binary outcome. C3 · Villa peak Peak-month m³ against garden, pool, timer and heat. A positive outcome. Or a public dataset of your own, such as one from open.data.gov.sa, with the same five parts.",
@@ -1416,16 +1452,16 @@
     {
       "deck": "day4",
       "id": "check-report",
-      "n": 37,
+      "n": 41,
       "session": 4,
       "title": "Which sentence can go in the report?",
-      "text": "Checkpoint Which sentence can go in the report? Households with a smart meter display used less water than comparable households without one. They asked for the displays themselves. Which sentence fits the report? Installing displays will cut demand across Sahil The display coefficient is −0.07 on the log scale Households with a display used about 7% less than comparable ones (with its interval); they chose it, so this is not the effect of installing one Displays save water",
+      "text": "Checkpoint Which sentence can go in the report? Households with a smart meter display used less water than comparable households without one. They asked for the displays themselves. Which sentence fits the report? Installing displays will cut demand in every district The display coefficient is −0.07 on the log scale Households with a display used about 7% less than comparable ones (with its interval); they chose it, so this is not the effect of installing one Displays save water",
       "href": "../slides/day4.html#check-report"
     },
     {
       "deck": "day4",
       "id": "lab-4-4",
-      "n": 38,
+      "n": 42,
       "session": 4,
       "title": "A one-page model report",
       "text": "Lab 4.4 · 25 min A one-page model report Draft a one-page report of the consumption model from the supplied results, check it for numbers, intervals and limits, then choose a capstone brief and write its estimand and use. D4_4_model_report.ipynb The question, the use and the estimand 5 min Model, family and diagnostics 5 min Effects with intervals in the reader's units 6 min Limits, and what the coefficients are not 4 min Choose a capstone brief and write its estimand 5 min ✱ Stretch: Ask a neighbour to find one causal word in your report",
@@ -1434,16 +1470,16 @@
     {
       "deck": "day4",
       "id": "wrap-up",
-      "n": 39,
+      "n": 43,
       "session": 4,
-      "title": "Three things to keep",
-      "text": "Day 4 · wrap-up Three things to keep Count the evidence A district-level predictor has 30 districts behind it, not 40,000 bills. Purpose before penalty Minimise first; then trust only the selections that survive resampling. Five parts Question, use and estimand, model and checks, effects, limits.",
+      "title": "Four things to keep",
+      "text": "Day 4 · wrap-up Four things to keep Count the evidence A district-level predictor has 30 districts behind it, not 40,000 bills. Censored is not missing A meter still working went at least that long: keep it at risk. Purpose before penalty Minimise first; then trust only the selections that survive resampling. Five parts Question, use and estimand, model and checks, effects, limits.",
       "href": "../slides/day4.html#wrap-up"
     },
     {
       "deck": "day4",
       "id": "next",
-      "n": 40,
+      "n": 44,
       "session": 4,
       "title": "Capstone day: build and defend your model",
       "text": "Next Capstone day: build and defend your model A repository that reruns from the raw data, a README with the five parts, an eight-minute defence and four minutes of questions in which the assessor changes one term or the family.",

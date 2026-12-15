@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -254,7 +254,7 @@ Fit the previous analyst's district model of leaks per 100 km, find the three mo
 - **Share with no leak.** 36.4% of segments. The network engineer plans inspection crews with it.
 - **Largest count.** 75 leaks on one segment. The worst main sets the repair budget.
 
-#### [day3#zeros-plot] No Poisson replicate has as many zero-leak segments as Sahil; the negative binomial does
+#### [day3#zeros-plot] No Poisson replicate has as many zero-leak segments as were observed; the negative binomial does
 
 *Lab 3.3, steps 2 to 4*
 
@@ -411,8 +411,8 @@ Repair the previous analyst's logistic fit, which a notice flag separates, then 
 - **Trace before you delete.** Errors are corrected; real units stay and are reported both ways.
 - **Log with numbers.** Problem, evidence, fix: the diagnostics section of your capstone.
 
-#### [day3#next] Day 4: Grouped data and many predictors
+#### [day3#next] Day 4: Clusters, lifetimes and many predictors
 
 *Next*
 
-Households grouped in districts of very different sizes, 120 candidate predictors, and a report the planner can read. Tomorrow you also choose your capstone brief.
+Households grouped in districts of very different sizes, meters followed to their first fault, 120 candidate predictors, and a report the planner can read. Tomorrow you also choose your capstone brief.

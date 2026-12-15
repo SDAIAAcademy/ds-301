@@ -6,7 +6,7 @@
     "code": "DS-301",
     "title": "Regression and Generalised Linear Modelling",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -44,7 +44,7 @@
       "type": "single",
       "prompt": "You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?",
       "options": [
-        "That Sahil's real bills follow a temperature spline",
+        "That the utility's real bills follow a temperature spline",
         "That the temperature effect is causal",
         "That the real model's intervals will cover 95%",
         "That the code and the estimator work when the model is right"
@@ -488,31 +488,31 @@
       "timer": 30
     },
     {
-      "id": "check-pooling-q1",
+      "id": "check-censoring-q1",
       "type": "single",
-      "prompt": "In a random-intercept model, district A has 50 bills and a raw mean 0.12 above average; district B has 5,000 bills and the same raw mean. What do their estimated levels look like?",
+      "prompt": "A study of 500 pumps codes a pump replaced \"for suspected wear\" as censored, like the pumps still running at the cutoff. What happens to the Kaplan-Meier curve?",
       "options": [
-        "Both shrink by the same share, as their raw means are equal",
-        "B shrinks more, because it has more bills to average",
-        "Neither moves: each district keeps its own mean",
-        "A moves noticeably towards the average; B stays almost at 0.12"
+        "It falls too fast, because pumps leave the study early",
+        "Nothing: Kaplan-Meier is built to handle censored units",
+        "Only its right end changes, where few pumps remain",
+        "It stays too high: pumps close to failure leave without a step"
       ],
       "correct": [
         3
       ],
-      "explanation": "The shrinkage factor τ²/(τ² + σ²/n) is close to 1 for large n; a mean from 50 bills is less reliable, so it borrows more from the other districts.",
+      "explanation": "Censoring is fair only when leaving is unrelated to failing. Worn pumps removed as censored take their coming failures out of the data.",
       "misconceptions": [
-        "Thinks shrinkage depends on the size of the deviation, not on how much data supports it",
-        "Has the direction of shrinkage backwards",
-        "Confuses partial pooling with no pooling",
+        "Has the direction backwards: removing likely failures from the risk set hides faults",
+        "Thinks the method protects against any censoring, whatever its reason",
+        "Forgets that censoring changes who stays at risk, and so every later step",
         ""
       ],
       "lo": [
-        "LO4"
+        "LO2"
       ],
       "day": 4,
       "session": 2,
-      "slide": "check-pooling",
+      "slide": "check-censoring",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -552,7 +552,7 @@
       "type": "single",
       "prompt": "Households with a smart meter display used less water than comparable households without one. They asked for the displays themselves. Which sentence fits the report?",
       "options": [
-        "Installing displays will cut demand across Sahil",
+        "Installing displays will cut demand in every district",
         "The display coefficient is −0.07 on the log scale",
         "Households with a display used about 7% less than comparable ones (with its interval); they chose it, so this is not the effect of installing one",
         "Displays save water"
@@ -582,10 +582,10 @@
       "type": "single",
       "prompt": "A city report fits monthly consumption on tariff band, household size and temperature for all billed households and writes: \"The social tariff makes families use 9% less water.\" Which sentence does the analysis support?",
       "options": [
-        "Households on the social tariff used about 9% less water than comparable households on other tariffs in the data",
+        "Households on the social tariff used about 9% less than comparable households on other tariffs",
         "Moving a family to the social tariff would cut its use by about 9%",
-        "The social tariff caused a 9% saving once size and temperature were controlled",
-        "Nothing, because regression on observational data supports no statement"
+        "The social tariff caused a 9% saving, since household size and temperature were held constant in the model",
+        "Nothing, because a regression on observational data supports no statement of any kind"
       ],
       "correct": [
         0
@@ -613,10 +613,10 @@
       "type": "single",
       "prompt": "The planner asks: \"How much more water does a household with one more person use, in our villa districts?\" Which is the estimand?",
       "options": [
-        "The coefficient of household size in a model of log consumption",
-        "The R squared of a model that includes household size",
-        "The average difference in monthly cubic metres between villa households and the same households with one more person",
-        "The p-value of household size in a model fitted to all bands"
+        "The coefficient of household size in a model of log consumption fitted to all billed households",
+        "The R squared of a model of monthly consumption that includes household size as a predictor",
+        "The mean extra cubic metres a month that one more person adds to a villa household",
+        "The p-value of household size in a model of monthly consumption fitted to all bands"
       ],
       "correct": [
         2
@@ -640,14 +640,45 @@
       "timer": 75
     },
     {
+      "id": "q-uses-03",
+      "type": "single",
+      "prompt": "A water utility's planning team has a regression of monthly consumption on 40,000 bills. Villa households used 46% more water than standard households of the same size in the same month. The finance director wants the board paper to promise a saving. Moving 2,000 villas to the standard tariff would cut their demand by 46%. Households did not choose their band at random; it follows the type of property. The planning use of the bills was approved as a secondary use under the Personal Data Protection Law (PDPL). Which sentence should the board paper use?",
+      "options": [
+        "Villas used about 46% more than comparable standard homes; it is not a tariff forecast",
+        "Moving 2,000 villas to the standard tariff would cut their monthly demand by about 46%",
+        "Villa households used about 46% more, so the tariff explains 46% of the variation in demand",
+        "No figure can be given, because the bills were collected for billing and not for planning"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The comparison is descriptive: villas differ from standard homes in many ways the band stands for, so 46% is not what a tariff change would do. The secondary use was approved, so the figure can be reported as a comparison.",
+      "misconceptions": [
+        "",
+        "Reads a descriptive difference between groups as the effect of changing the group",
+        "Confuses the size of a difference with the share of variance explained",
+        "Thinks an approved secondary use still forbids reporting the result"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "one-coefficient-three-readings",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-fake-01",
       "type": "single",
       "prompt": "You simulate 200 data sets from a known model, fit each, and find that 81% of the 95% intervals for one coefficient contain its planted value. What does that tell you?",
       "options": [
-        "The planted value is probably wrong",
-        "The intervals are too narrow for this design, so the standard errors or the model are wrong for it",
-        "The estimates are biased, so the model should be refitted on real data",
-        "Nothing: 81% is within the normal noise of 200 repeats"
+        "The planted value is probably wrong, since the fitted estimates disagree with it",
+        "The intervals are too narrow for this design: the standard errors or the model are wrong",
+        "The estimates are biased, so the model should be refitted on real data before it is used again",
+        "Nothing: 81% is within the normal noise of a coverage count over 200 repeats"
       ],
       "correct": [
         1
@@ -698,6 +729,37 @@
       "timer": 75
     },
     {
+      "id": "q-fake-03",
+      "type": "single",
+      "prompt": "You plant a household-size coefficient of 0.090 in fake bills where villas also have larger households. Fitted without the tariff band, the model returns 0.121, with no warning. What does this show?",
+      "options": [
+        "The simulation code has a bug, because a correct fit always returns the planted value exactly",
+        "Household size has a stronger effect on consumption than the 0.090 that was planted",
+        "The size coefficient is only noisy, so it needs a wider interval and nothing else",
+        "Leaving out a predictor linked to both size and consumption biases the size coefficient"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The band is related to household size and to consumption, so without it the size coefficient absorbs part of the band's effect: 0.121 instead of 0.090. Fake data show this because the truth is known.",
+      "misconceptions": [
+        "Expects every fit to return the planted value exactly, even with a predictor missing",
+        "Trusts the fitted number over the value that was planted",
+        "Treats a systematic bias as random noise",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "omitted-band",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
       "id": "q-spline-01",
       "type": "single",
       "prompt": "A model of log monthly consumption has a residual standard deviation of 0.30. For one household type it predicts 3.00 on the log scale. What is the best estimate of that type's mean consumption?",
@@ -733,10 +795,10 @@
       "type": "single",
       "prompt": "A spline fit on 40,000 bills gives a 95% band of 37.3 to 38.4 cubic metres at 40 °C for four-person standard households. A customer of that type disputes a bill of 46 cubic metres. What does the band say about the bill?",
       "options": [
-        "Nothing direct: the band is for the mean of such households, and single bills spread far wider",
-        "The bill is almost certainly a meter error, since it lies outside the band",
-        "The bill should be cut to 38.4 cubic metres",
-        "The model is wrong, since a real bill falls outside its band"
+        "Nothing direct: it bounds the mean of such households, not one household's bill",
+        "The bill is almost certainly a meter error, since it lies well outside the 95% band",
+        "The bill should be cut to 38.4 cubic metres, the upper end of the band",
+        "The model is wrong for this household type, since a real bill falls outside its band"
       ],
       "correct": [
         0
@@ -791,6 +853,68 @@
       "timer": 75
     },
     {
+      "id": "q-spline-03",
+      "type": "single",
+      "prompt": "Spline predictions for a typical standard household, monthly consumption:\n24 °C: 18.6 cubic metres;\n28 °C: 19.2 cubic metres;\n34 °C: 24.0 cubic metres;\n40 °C: 34.8 cubic metres.\nA straight-line model of the same bills adds 0.9 cubic metres for every degree, at any temperature. A month warms from 34 °C to 40 °C. How does the straight line compare with the spline for this rise?",
+      "options": [
+        "The line overstates the rise by about 5 cubic metres, since the spline is flat above 28 °C",
+        "The line understates the rise by half: 5.4 cubic metres against 10.8 on the spline",
+        "The two agree within 1 cubic metre, because both models were fitted to the same bills",
+        "No comparison is possible, because a spline has no single slope to compare with"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The spline rises 34.8 − 24.0 = 10.8 cubic metres; the line gives 6 × 0.9 = 5.4. The straight term averages flat and steep months, so it is too low where the curve is steep.",
+      "misconceptions": [
+        "Reads the flat part of the curve below 28 °C as if it applied above it",
+        "",
+        "Assumes two models of the same data must give the same differences",
+        "Thinks a curve cannot be compared with a line over a stated range"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "straight-line-misses",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-spline-04",
+      "type": "single",
+      "prompt": "A spline in temperature was fitted to months between 18 °C and 43 °C. The planner asks for the consumption forecast at 47 °C for a heatwave scenario. The spline's last section rises by 8% per degree. A colleague suggests extending it: 1.08 to the fourth power is about 1.36. What should you tell the planner?",
+      "options": [
+        "Report 36% above the 43 °C forecast, by extending the last section of the spline",
+        "Report the 43 °C forecast for 47 °C as well, since consumption levels off at high temperatures",
+        "The data stop at 43 °C; any figure at 47 °C is an assumption, so present it as a scenario",
+        "Refit with a more flexible spline, which makes the forecast at 47 °C reliable"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Nothing in the data says how consumption behaves above 43 °C. Extending the last slope, holding it flat or adding flexibility are all assumptions; present the figure as a scenario with its assumption stated.",
+      "misconceptions": [
+        "Treats the fitted curve as valid beyond the range of the data",
+        "Invents a levelling off that the data cannot show",
+        "",
+        "Thinks a more flexible fit inside the data improves a forecast outside it"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "temp-curve",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-ame-01",
       "type": "single",
       "prompt": "In log_m3 ~ tariff_band * household_size, the household_size coefficient is 0.096 and tariff_band[T.social]:household_size is -0.022. What is the social band's slope for household size on the log scale?",
@@ -826,10 +950,10 @@
       "type": "single",
       "prompt": "On the log scale, one more person goes with 7.6% more consumption on the social band and 12.1% more on the villa band. In cubic metres a month, the villa effect turns out more than three times the social one. Why?",
       "options": [
-        "The percentages were computed wrongly",
-        "The interval for villas is wider",
-        "Villas have fewer households in the data",
-        "The same percentage applies to a higher base: villas use far more water to begin with"
+        "The percentages were computed wrongly, since the two scales must agree in ratio",
+        "The interval for the villa band is wider, so its effect in cubic metres is larger",
+        "Villas have fewer households in the data, so each one carries more weight in the fit",
+        "The same percentage applies to a much higher base: villas use far more water"
       ],
       "correct": [
         3
@@ -853,14 +977,45 @@
       "timer": 75
     },
     {
+      "id": "q-ame-03",
+      "type": "single",
+      "prompt": "The planner asks how much more water a household uses with one more member, averaged over all bills. Your model has a tariff-band-by-household-size interaction. Its average marginal effects of one more member are 1.6 cubic metres a month for social bills. They are 2.3 for standard bills and 5.0 for villa bills. Social bills are 30% of all bills, standard 50% and villa 20%. What should you report?",
+      "options": [
+        "About 2.3 cubic metres a month: the size effect of the standard band, the reference level",
+        "About 2.6 cubic metres a month: each band's effect weighted by its share of the bills",
+        "About 3.0 cubic metres a month: the simple average of the three band effects",
+        "About 5.0 cubic metres a month: the largest band effect, since villas drive summer demand"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Averaged over the bills: 0.3 × 1.6 + 0.5 × 2.3 + 0.2 × 5.0 = 0.48 + 1.15 + 1.00 = 2.63, about 2.6 cubic metres a month.",
+      "misconceptions": [
+        "Reads the coefficient of the reference band as the effect for everyone",
+        "",
+        "Averages the bands equally although they hold different shares of the bills",
+        "Reports the largest group effect in place of the average the planner asked for"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "ame-recipe",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-family-01",
       "type": "single",
       "prompt": "For each district and month, a utility records the number of meter faults and the number of meters installed. Which model fits the question \"how does the fault rate differ by meter age?\"",
       "options": [
-        "A linear model of the number of faults",
-        "A logistic model of whether the district had any fault",
+        "A linear model of the number of faults, with meter age as a predictor",
+        "A logistic model of whether the district had at least one meter fault in the month",
         "A Poisson or negative binomial model of faults with log meters as an offset",
-        "A linear model of faults divided by meters, without weights"
+        "A linear model of faults divided by meters installed, with no weights"
       ],
       "correct": [
         2
@@ -911,6 +1066,37 @@
       "timer": 75
     },
     {
+      "id": "q-family-03",
+      "type": "single",
+      "prompt": "The billing manager wants one number: the average difference in the late-payment rate between bills on autopay and bills without it, at equal bill size. In every bill-size group the late rate lies between 18% and 32%. A colleague fits a straight line to the 0 or 1 late flag. What is the best judgement of this choice?",
+      "options": [
+        "Acceptable for this one average difference, since every rate stays well inside 0 and 1",
+        "Wrong, because a straight line on a 0 or 1 outcome gives a biased average difference",
+        "Acceptable for any use, including the predicted chance of a late bill for each single bill",
+        "Wrong, because a late flag must be modelled as a count with an exposure term"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A linear probability model can describe one average difference when the rates stay away from 0 and 1, as here (18% to 32%). It is not suitable for the probabilities of single bills.",
+      "misconceptions": [
+        "",
+        "Overgeneralises the weakness of the straight line at the bounds to every use",
+        "Extends a model that is fine for an average difference to single predicted probabilities",
+        "Picks a count family for a yes-or-no outcome"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "when-lpm-ok",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
       "id": "q-logit-01",
       "type": "single",
       "prompt": "In a logistic model of late payment, the odds ratio for each past late payment is 1.6. A household has a 20% probability of a late bill. About what is the probability for the same household with one more past late payment?",
@@ -946,10 +1132,10 @@
       "type": "single",
       "prompt": "Bills on autopay were late 40 points less often than comparable bills without it, in a logistic model of observational data. Which sentence may go in the collections report?",
       "options": [
-        "Comparable households on autopay paid late about 40 points less often than those without it",
-        "Enrolling households in autopay will cut their late payment by 40 points",
-        "Autopay reduces late payment by 90%, as its odds ratio is 0.1",
-        "Autopay causes on-time payment for most households"
+        "Comparable households on autopay paid late 40 points less often than those without",
+        "Enrolling more households in autopay will cut their late payments by about 40 points",
+        "Autopay reduces late payment by 90%, because its odds ratio in the model is 0.1",
+        "Autopay causes on-time payment for most households, after adjusting for the bill"
       ],
       "correct": [
         0
@@ -972,6 +1158,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 75
+    },
+    {
+      "id": "q-logit-03",
+      "type": "single",
+      "prompt": "A logistic model of late payment gives autopay an odds ratio of 0.10, at equal bill size and band. Without autopay, three household profiles have predicted chances of a late bill of 3%, 30% and 80%. The billing manager asks which profile's chance falls most, in percentage points, with autopay. What is the best answer?",
+      "options": [
+        "Each profile falls by the same 90%, since one odds ratio applies to all three",
+        "The 3% profile falls most, as its chance drops to almost zero with autopay",
+        "The 30% profile falls most, by about 26 points, as the curve is steepest near 50%",
+        "The 80% profile falls most, by about 51 points, from 80% to about 29%"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Odds 0.8/0.2 = 4.0 become 0.40, a chance of 0.40/1.40 = 29%: a fall of 51 points. The 30% profile: odds 0.43 become 0.043, a chance of 4%, 26 points. The 3% profile falls about 3 points.",
+      "misconceptions": [
+        "Reads the odds ratio as the same relative change in the probability for everyone",
+        "Confuses the largest relative fall with the largest fall in percentage points",
+        "Applies the slope at 50% to a large shift without computing each profile",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "profiles-curve",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "q-count-01",
@@ -1005,45 +1222,76 @@
       "timer": 75
     },
     {
-      "id": "q-censor-01",
+      "id": "q-count-03",
       "type": "single",
-      "prompt": "Sahil Water follows 60 new pressure valves to the end of the year. 18 have failed and 42 still work, most of them installed in the last months. An analyst reports the median of the 18 failure times as the median time to failure. What is wrong with it?",
+      "prompt": "Poisson model of leaks, with log kilometre-years as the offset:\nAge, per 10 years: rate ratio 1.30;\nPressure, per bar: rate ratio 1.20;\nMain X: 15 years old; 4 bar; 2.0 expected leaks a year;\nMain Y: 35 years old; 5 bar; same material and length as main X.\nHow many leaks a year does the model expect for main Y?",
       "options": [
-        "Nothing: only valves that failed have a time to failure",
-        "The 42 working valves should be entered as failing at the cutoff",
-        "A time is the wrong summary; report that 30% have failed",
-        "It leaves out 42 valves known to last at least to the cutoff"
+        "About 3.4 leaks a year: twenty more years at 1.30 per decade, and pressure left out",
+        "About 3.6 leaks a year: 30% twice plus 20%, added together, applied to 2.0",
+        "About 4.1 leaks a year: 1.30 squared times 1.20, applied to the 2.0 of main X",
+        "About 6.2 leaks a year: 1.30 times two decades, times 1.20, applied to 2.0"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "A valve still working at the cutoff is censored: it survived at least that long. Dropping it keeps only the early failures, so the median comes out too short; Kaplan-Meier keeps it at risk until it leaves.",
+      "explanation": "Ratios multiply: 1.30 × 1.30 = 1.69 for twenty years, times 1.20 for one more bar gives 2.03. So 2.0 × 2.03 ≈ 4.1 expected leaks a year.",
       "misconceptions": [
-        "Treats censored units as carrying no information about the time to the event",
-        "Treats the end of observation as if the event happened then",
-        "Ignores that the valves were followed for different lengths of time, which a share cannot handle",
-        ""
+        "Forgets that the second main also has a higher pressure",
+        "Adds percentage changes that should multiply on the rate scale",
+        "",
+        "Multiplies the ratio by the number of decades instead of raising it to that power"
       ],
       "lo": [
         "LO2"
       ],
       "day": 2,
       "session": 3,
-      "slide": "censored-meters",
+      "slide": "ratios-multiply",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-count-05",
+      "type": "single",
+      "prompt": "The network engineer can renew one main this year; each renewal costs SAR 2.4 million. Main E is asbestos cement, 3 km long, with a model rate of 1.5 leaks per kilometre-year. Main F is ductile iron, 8 km long, with a model rate of 0.8 leaks per kilometre-year. Both are in service all year, and each leak costs about SAR 40,000 to repair. The engineer wants to prevent as many leaks as possible next year. Which main should be renewed, and why?",
+      "options": [
+        "Main F, because it is expected to have 6.4 leaks a year against 4.5",
+        "Main F, because it is longer, whatever its leak rate per kilometre",
+        "Main E, because its leak rate per kilometre-year is almost twice that of main F",
+        "Main E, because asbestos cement is the worst material in the leak model"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Expected leaks are rate times exposure: E 1.5 × 3 = 4.5 a year (about SAR 180,000 of repairs), F 0.8 × 8 = 6.4 a year (about SAR 256,000). To prevent the most leaks, renew F.",
+      "misconceptions": [
+        "",
+        "Picks the right main for a reason that ignores the rate",
+        "Ranks by rate when the decision depends on the expected count",
+        "Ranks by material alone, ignoring length and the rates the model gives"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "expected-counts",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
-      "timer": 75
+      "timer": 150
     },
     {
       "id": "q-count-02",
       "type": "single",
       "prompt": "A Poisson model of complaints per district-month has a Pearson dispersion of 4.0. A colleague reports a rate ratio for pressure management of 1.40 with a 95% interval of 1.20 to 1.63. What do you tell them?",
       "options": [
-        "The interval is about right, since dispersion affects only the fit",
-        "The estimate is biased upward by a factor of 4",
-        "Use a linear model instead, because counts with dispersion are not Poisson",
-        "The interval is too narrow; refit with a negative binomial or scale the errors, which roughly doubles its width on the log scale"
+        "The interval is about right, since dispersion affects only the fit and not the errors",
+        "The rate ratio is biased upward by the dispersion factor and should be shrunk",
+        "Use a linear model instead, because counts with this much dispersion are not Poisson",
+        "Too narrow: with dispersion 4 the standard error should be about twice as large"
       ],
       "correct": [
         3
@@ -1068,14 +1316,46 @@
       "timer": 75
     },
     {
+      "id": "q-count-04",
+      "type": "single",
+      "prompt": "Poisson model of low-pressure complaints per district-month:\nPearson chi-square: 1,080 on 360 degrees of freedom;\nRate ratio for pressure management: 1.35;\nStandard error of its log: 0.050.\nThe dispersion is the Pearson chi-square divided by its degrees of freedom. A quasi-Poisson correction multiplies each standard error by the square root of the dispersion. What is the corrected 95% interval for the rate ratio?",
+      "options": [
+        "1.01 to 1.81: the standard error times 3, the dispersion itself",
+        "1.14 to 1.60: the standard error times the square root of 3",
+        "1.22 to 1.49: the Poisson interval, since the rate ratio does not change",
+        "1.28 to 1.43: the standard error divided by the square root of 3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Dispersion 1,080/360 = 3.0, so the standard error becomes 0.050 × 1.73 = 0.087. The interval is exp(ln 1.35 ± 1.96 × 0.087) = exp(0.300 ± 0.170), from 1.14 to 1.60.",
+      "misconceptions": [
+        "Multiplies the standard error by the dispersion in place of its square root",
+        "",
+        "Keeps the Poisson interval although the counts vary three times as much as it allows",
+        "Applies the correction in the wrong direction and makes the interval narrower"
+      ],
+      "lo": [
+        "LO2",
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "intervals-widen",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-binned-01",
       "type": "single",
       "prompt": "You plot the raw residuals of a logistic model of late payment against the bill and see two curved bands. What does this tell you about the model?",
       "options": [
-        "The model needs a quadratic term in the bill",
-        "Nothing yet: raw residuals of a yes-or-no outcome always form two bands, so bin and average them first",
-        "The model is overdispersed",
-        "The bill should be removed from the model"
+        "The model needs a quadratic term in the bill, because both of the bands are clearly curved",
+        "Nothing yet: a yes-or-no outcome always gives two bands, so bin and average first",
+        "The model is overdispersed, so a quasi-binomial family should be used instead",
+        "The bill should be removed from the model, since its residuals are not random"
       ],
       "correct": [
         1
@@ -1103,10 +1383,10 @@
       "type": "single",
       "prompt": "Binned residuals of a logistic model by fitted probability show 1 of 20 bins outside the band. Against tenure in months, 6 of 20 bins sit outside, all negative for the shortest tenures. What do you conclude?",
       "options": [
-        "The model fits, since the plot by fitted probability is the standard check",
-        "The model is fine, since 6 of 20 is within what chance gives",
-        "Tenure's effect is not straight on the log odds scale; try a curved term for it and check again",
-        "Remove tenure because its residuals are biased"
+        "The model fits, since the plot by fitted probability is the standard check of a logistic model",
+        "The model is fine, since 6 of 20 bins outside the band is within what chance gives",
+        "Tenure's effect is not straight on the log odds scale; try a curved term and check again",
+        "Remove tenure from the model, because its binned residuals show that it is biased"
       ],
       "correct": [
         2
@@ -1130,14 +1410,45 @@
       "timer": 75
     },
     {
+      "id": "q-binned-03",
+      "type": "single",
+      "prompt": "Binned residuals of a late-payment model, by bill size:\nBin A: 400 bills; mean fitted chance 0.20; observed late share 0.25;\nBin B: 100 bills; mean fitted chance 0.20; observed late share 0.26;\nBin C: 900 bills; mean fitted chance 0.50; observed late share 0.54;\nBin D: 1,600 bills; mean fitted chance 0.10; observed late share 0.12.\nEach band is ±2 × √(p(1 − p)/n), with p the mean fitted chance and n the bills in the bin. Which bins fall outside their band?",
+      "options": [
+        "Bins A, C and D, whose gaps of 5, 4 and 2 points exceed their bands",
+        "Only bin B, which has the largest gap of 6 points between fitted and observed",
+        "Only bins A and B, the two bins with gaps of 5 points or more",
+        "No bin, since every gap is below 10 points, which is small for a probability"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bands: A 2 × √(0.16/400) = 0.040, gap 0.05; B 2 × √(0.16/100) = 0.080, gap 0.06; C 2 × √(0.25/900) = 0.033, gap 0.04; D 2 × √(0.09/1600) = 0.015, gap 0.02. A, C and D are outside; B is not.",
+      "misconceptions": [
+        "",
+        "Judges a gap by its size without the band, which is wide for a small bin",
+        "Uses one fixed cut-off for every bin whatever its number of bills",
+        "Judges the gaps against an arbitrary threshold instead of their standard errors"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "binned-plot",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-influence-01",
       "type": "single",
       "prompt": "In a regression on 30 districts, district A has leverage 0.70 and a small residual; district B has leverage 0.08 and a residual five times larger than any other. Which statement is right?",
       "options": [
-        "A is unusual in its predictors, B in its outcome; either can move the fit, which Cook's distance measures",
-        "Only B can be influential, because influence comes from residuals",
-        "Only A can be influential, because influence comes from leverage",
-        "Both should be deleted before refitting"
+        "A is unusual in its predictors, B in its outcome; either can move the fit",
+        "Only B can be influential, because influence comes from large residuals alone",
+        "Only A can be influential, because influence comes from high leverage alone",
+        "Both should be deleted before refitting, since both are flagged as unusual"
       ],
       "correct": [
         0
@@ -1165,10 +1476,10 @@
       "type": "single",
       "prompt": "Two districts with very high Cook's distance turn out to have their main lengths keyed in tens of kilometres. A third influential district is a real new development. What is the right repair?",
       "options": [
-        "Delete all three and report the fit on 27 districts",
-        "Keep all three as they are, since deleting data is never allowed",
-        "Correct the two lengths from the source table, keep the new district, and report the fit with and without it",
-        "Replace the outcome with its logarithm so that none is influential"
+        "Delete all three districts and report the fit on the remaining 27 districts",
+        "Keep all three districts as they are, since deleting or editing recorded data is never allowed",
+        "Fix the two lengths at source; keep the new district and show the fit with and without it",
+        "Replace the outcome with its logarithm, so that none of the three remains influential"
       ],
       "correct": [
         2
@@ -1191,6 +1502,38 @@
       "pool": "practice",
       "weight": 1,
       "timer": 75
+    },
+    {
+      "id": "q-influence-03",
+      "type": "multi",
+      "prompt": "A regression of leaks per 100 km on mean main age uses 30 district averages. Two districts have Cook's distances of 0.9 and 1.4; every other district is below 0.1. Without the two, the age slope changes sign. The 1,200 segment records behind the averages are also available. The network engineer asks which slope to trust. Which TWO steps should come before any decision about the two districts? (Choose TWO.)",
+      "options": [
+        "Check each district's records for entry errors, such as metres keyed as kilometres, before refitting",
+        "Drop both districts and report the new slope, since a Cook's distance near 1 marks bad data",
+        "Refit on the segment-level counts with an exposure, so that no single average can dominate",
+        "Keep all 30 districts and report the slope as it is, since every district is real data"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "High influence is a reason to look, not to delete: first find out whether a district's figures are an error or a real, unusual district. A model of the 1,200 segments uses far more information than 30 averages.",
+      "misconceptions": [
+        "",
+        "Treats a high Cook's distance as proof of an error and deletes without checking",
+        "",
+        "Refuses to examine influential points, so an entry error can reverse the finding"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "dont-just-drop",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     },
     {
       "id": "q-ppc-01",
@@ -1224,14 +1567,45 @@
       "timer": 75
     },
     {
+      "id": "q-ppc-02",
+      "type": "single",
+      "prompt": "Simulation check of a Poisson model of leaks per segment, 1,000 replicate years:\nSegments with zero leaks in the data: 512 of 1,500;\nZero-leak segments in the replicates: 5th percentile 318, 95th percentile 361;\nMean leaks per segment in the data: 2.10;\nMean leaks per segment in the replicates: 5th percentile 2.04, 95th percentile 2.16.\nWhat do these results best support?",
+      "options": [
+        "The model fits, because the mean in the data lies inside the replicates' range",
+        "The model fits, because 512 zero-leak segments are only about 1.5 times the replicates",
+        "A zero-inflated model is needed, because the zeros must come from a separate process",
+        "The Poisson model has too few zeros; check a negative binomial with the same statistic"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The model was fitted to match the mean, so that check says little. The 512 zeros are far above every replicate (at most 361), so the counts vary more than a Poisson allows; the simpler fix to test next is a negative binomial.",
+      "misconceptions": [
+        "Checks a statistic the model was fitted to match",
+        "Treats a value far outside all replicates as a small difference",
+        "Jumps to a more complex model before the simpler repair has failed the check",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "zero-inflation",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-separation-01",
       "type": "single",
       "prompt": "A logistic model gives a flag a coefficient of 25 with a standard error of 5,000. A cross-table shows that every row with the flag has the outcome. The flag is recorded before the outcome and is legitimate. What do you do?",
       "options": [
-        "Report an odds ratio of exp(25)",
-        "Use a penalised fit, such as Firth's method or a small ridge penalty, and say so",
-        "Use HC3 standard errors",
-        "Remove the rows with the flag"
+        "Report the odds ratio of exp(25), since the flag predicts the outcome without error",
+        "Fit with a penalty, such as Firth's method or a small ridge penalty, and say so",
+        "Keep the fit and use HC3 standard errors, which are robust to the problem",
+        "Remove the rows with the flag and refit the model on the remaining rows"
       ],
       "correct": [
         1
@@ -1280,6 +1654,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 75
+    },
+    {
+      "id": "q-hc-02",
+      "type": "single",
+      "prompt": "The residuals of a consumption model in cubic metres spread about four times wider at large fitted values than at small ones. What do heteroskedasticity-consistent (HC3) standard errors change here?",
+      "options": [
+        "They give standard errors that allow for the changing spread; the estimates stay the same",
+        "They shrink the large residuals, so the fitted line follows the bulk of the data",
+        "They move the coefficients towards their values on the log scale and so remove the funnel",
+        "They make prediction intervals for single households right at every fitted value"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "HC3 standard errors change only the uncertainty of the same coefficients. The spread itself, and the intervals for single households, still need a model of the variance, such as the log scale.",
+      "misconceptions": [
+        "",
+        "Confuses robust standard errors with a robust fitting method",
+        "Thinks a change of standard errors changes the model's scale",
+        "Expects corrected standard errors of the coefficients to fix intervals for single cases"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "hc3",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
     },
     {
       "id": "q-cluster-01",
@@ -1344,93 +1749,159 @@
       "timer": 75
     },
     {
-      "id": "q-pool-01",
+      "id": "q-cluster-03",
       "type": "single",
-      "prompt": "A random-intercept model reports a district SD of 0.08 and a residual SD of 0.30 on the log scale. About what share of the variance lies between districts?",
+      "prompt": "Household water survey with one district-level predictor:\nHouseholds: 6,000 in 40 districts, 150 in each;\nIntraclass correlation of the residuals: 0.02;\nNaive standard error of the programme coefficient: 0.010;\nDesign effect on the variance: 1 + (m − 1) × ρ, with m households per district.\nAbout what standard error should you expect after clustering by district?",
       "options": [
-        "27%",
-        "8%",
-        "About 7%",
-        "0.3%"
+        "About 0.010, since an intraclass correlation of 0.02 is too small to matter",
+        "About 0.013, using the 40 districts as m in the design effect",
+        "About 0.020, the naive value times the square root of the design effect",
+        "About 0.040, the naive value times the design effect of about 4"
       ],
       "correct": [
         2
       ],
-      "explanation": "0.08² / (0.08² + 0.30²) = 0.0064 / 0.0964, about 7%.",
+      "explanation": "The design effect is 1 + 149 × 0.02 = 3.98 on the variance. The standard error grows by √3.98 ≈ 2.0, from 0.010 to about 0.020.",
       "misconceptions": [
-        "Divides the SDs instead of the variances",
-        "Reads the district SD as the share",
+        "Judges the correlation alone and forgets that 150 households share it",
+        "Uses the number of districts where the formula needs the households per district",
         "",
-        "Multiplies the variances instead of dividing"
+        "Applies a factor for the variance to the standard error"
       ],
       "lo": [
         "LO4"
       ],
       "day": 4,
-      "session": 2,
-      "slide": "variances",
-      "level": "understand",
+      "session": 1,
+      "slide": "shared-district",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
-      "timer": 75
+      "timer": 120
     },
     {
-      "id": "q-pool-02",
+      "id": "q-censor-01",
       "type": "single",
-      "prompt": "In a random-intercept model, a district with 30 bills has a raw mean far above average; its estimated level is about two thirds of that distance from the average. A colleague says the model is \"hiding a problem district\". What do you answer?",
+      "prompt": "A water utility follows 60 new pressure valves to the end of the year. 18 have failed and 42 still work, most of them installed in the last months. An analyst reports the median of the 18 failure times as the median time to failure. What is wrong with it?",
       "options": [
-        "The colleague is right; use the raw mean for that district",
-        "The shrinkage reflects how little 30 bills say about the district; its estimate borrows strength from the other districts, and more data would move it back if the difference is real",
-        "The district should be removed as an outlier",
-        "The model should use a larger district SD so that nothing shrinks"
+        "Nothing: only valves that failed have a time to failure",
+        "The 42 working valves should be entered as failing at the cutoff",
+        "A time is the wrong summary; report that 30% have failed",
+        "It leaves out 42 valves known to last at least to the cutoff"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "Shrinkage is weighted by how reliable each district's own mean is; it is a better estimate of the district's level, not a cover-up.",
+      "explanation": "A valve still working at the cutoff is censored: it survived at least that long. Dropping it keeps only the early failures, so the median comes out too short; Kaplan-Meier keeps it at risk until it leaves.",
       "misconceptions": [
-        "Trusts a noisy mean over a pooled estimate",
-        "",
-        "Treats a small district as an outlier",
-        "Wants to choose the variance to get a preferred answer"
+        "Treats censored units as carrying no information about the time to the event",
+        "Treats the end of observation as if the event happened then",
+        "Ignores that the valves were followed for different lengths of time, which a share cannot handle",
+        ""
       ],
       "lo": [
-        "LO4"
+        "LO2"
       ],
       "day": 4,
       "session": 2,
-      "slide": "shrinkage",
+      "slide": "finished-only-bias",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 75
     },
     {
-      "id": "q-pool-03",
-      "type": "tf",
-      "prompt": "Clustered standard errors and a random-intercept model can both give honest uncertainty for a district-level predictor, but only the random-intercept model also estimates each district's level.",
+      "id": "q-censor-02",
+      "type": "single",
+      "prompt": "Ten new pumps were followed from installation to a common cutoff:\nPump 1: failed in week 2;\nPumps 2 and 3: removed in week 3, still running, for reasons unrelated to wear;\nPump 4: removed in week 4, still running, for the same kind of reason;\nPump 5: failed in week 6;\nPump 6: failed in week 9;\nPumps 7 to 10: still running at the cutoff, in week 20.\nWhat is the Kaplan-Meier estimate of the share still running after week 9?",
       "options": [
-        "True",
-        "False"
+        "0.40: the three removed pumps are counted as failures",
+        "0.57: the three removed pumps are left out of the count",
+        "0.60: each failure step uses the pumps still at risk",
+        "0.70: three failures out of all ten pumps installed"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "Clustering corrects the standard errors of the same estimates; the mixed model estimates a level for each district as well.",
+      "explanation": "Week 2: 10 at risk, 9/10 = 0.90. Week 6: 6 at risk after three left, 0.90 × 5/6 = 0.75. Week 9: 5 at risk, 0.75 × 4/5 = 0.60.",
       "misconceptions": [
+        "Treats leaving for an unrelated reason as a failure",
+        "Drops the censored pumps, which keeps only the early failures and the long runners",
         "",
-        "Believes the two methods answer the same questions"
+        "Divides by all ten pumps, as if the removed ones had been followed to week 9"
       ],
       "lo": [
-        "LO4"
+        "LO2"
       ],
       "day": 4,
       "session": 2,
-      "slide": "which-to-use",
-      "level": "understand",
+      "slide": "kaplan-meier",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
-      "timer": 75
+      "timer": 120
+    },
+    {
+      "id": "q-censor-03",
+      "type": "single",
+      "prompt": "The asset manager must choose between two valve makes for 5,000 new valves. A pilot followed 300 valves of each make for up to 70 weeks. Make P has a Kaplan-Meier median of 48 weeks. Make Q has not reached its median: 62% were still working at week 70, with 40 valves still at risk. The Cox hazard ratio of Q against P is 0.55 (95% interval 0.42 to 0.72). The field team removed 90 Q valves and 10 P valves 'for suspected wear' and coded them as censored. Which conclusion is best supported?",
+      "options": [
+        "Choose make Q now: the hazard ratio of 0.55 and its interval clearly favour it",
+        "Choose make P: its median is known, while make Q's median cannot be estimated at all",
+        "Choose neither yet: a pilot cannot compare makes until every valve has failed",
+        "Treat the wear removals as possible failures and refit before choosing make Q"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Censoring is fair only when leaving is unrelated to failing. Valves pulled for suspected wear were likely close to failing, and Q has nine times as many, so Q's curve and hazard ratio are too favourable until the removals are checked or recoded.",
+      "misconceptions": [
+        "Trusts the estimates without asking why units were censored",
+        "Reads a median not yet reached as worse than a median that was reached",
+        "Thinks censored data cannot compare groups until every unit has the event",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "report-lifetimes",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 150
+    },
+    {
+      "id": "q-censor-04",
+      "type": "single",
+      "prompt": "A pilot follows two meter makes, installed over the same months in similar sites. Make C had 120 first faults in 40,000 meter-weeks at risk. Make D had 90 first faults in 20,000 meter-weeks at risk. Most meters of both makes were still working at the reading. What is the ratio of make D's fault rate per meter-week to make C's?",
+      "options": [
+        "0.75: make D had 90 faults against 120 for make C",
+        "1.5: 4.5 faults per 1,000 meter-weeks against 3.0",
+        "2.0: make D was followed for half as many meter-weeks",
+        "None yet: a rate needs every meter to have had its fault"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rates per meter-week keep every censored meter in the denominator: make D 90/20,000 = 4.5 per 1,000, make C 120/40,000 = 3.0 per 1,000, a ratio of 1.5.",
+      "misconceptions": [
+        "Compares counts without their exposure",
+        "",
+        "Takes the ratio of the exposures for the ratio of the rates",
+        "Thinks censored units block any estimate of a rate"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "hazard-idea",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "q-lasso-01",
@@ -1500,10 +1971,10 @@
       "type": "single",
       "prompt": "A lasso selects October consumption in 60% of 100 bootstrap samples. October is correlated at 0.9 with September and November, which are selected 45% and 50% of the time. What should the report say?",
       "options": [
-        "October consumption is a key driver of demand",
-        "September and November should be removed so October is always selected",
-        "The autumn months carry similar information and the lasso picks among them unstably; none is reported as a finding",
-        "October is significant at the 60% level"
+        "October consumption is a key driver of demand, since the lasso selected it most often of the three",
+        "September and November should be removed, so that October is always selected",
+        "The autumn months are interchangeable here; the lasso's pick among them is not a finding",
+        "October is significant at the 60% level, and September and November are not"
       ],
       "correct": [
         2
@@ -1527,14 +1998,46 @@
       "timer": 75
     },
     {
+      "id": "q-lasso-04",
+      "type": "multi",
+      "prompt": "A lasso for next August's consumption selects 27 of 120 candidate predictors in one fit. Over 100 bootstrap samples, 8 predictors are selected every time and 19 others in 20% to 70% of samples. Many of the 19 are monthly lags correlated at about 0.9. The planner wants a short list of 'drivers' to target with a campaign. Which TWO statements belong in your reply? (Choose TWO.)",
+      "options": [
+        "The 8 predictors selected in every sample form a stable set that is useful for the forecast",
+        "None of the selected predictors is shown to change consumption if a campaign moves it",
+        "The 27 predictors of the single fit are the drivers, ranked by the size of their coefficients",
+        "The 19 unstable predictors have no relation to consumption and can be ignored from now on"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Stability supports a forecasting set, not causes: a lasso picks predictors that help predict. The unstable ones are often correlated with each other, so the lasso picks among them almost at random; that is not proof of no relation.",
+      "misconceptions": [
+        "",
+        "",
+        "Reads one lasso fit's selection and coefficient sizes as causal importance",
+        "Treats unstable selection among correlated predictors as evidence of no relation"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "report-stable",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
       "id": "q-report-01",
       "type": "single",
       "prompt": "A log-consumption model gives programme districts a coefficient of −0.109 with a 95% interval of −0.167 to −0.051. How should the planning report state it?",
       "options": [
-        "Programme districts: −0.109 (−0.167 to −0.051)",
-        "Programme districts used 10.9% less water, which the programme saved",
-        "Households in programme districts used about 10% less (5% to 15% less) than comparable households elsewhere",
-        "The programme reduces consumption by 0.109 m³"
+        "Programme districts: coefficient −0.109, with a 95% interval of −0.167 to −0.051",
+        "Programme districts used 10.9% less water, a saving that the programme itself produced",
+        "Programme households used about 10% less (5% to 15%) than comparable households elsewhere",
+        "The programme reduces consumption by 0.109 m³ per household a month, from 0.051 to 0.167 m³"
       ],
       "correct": [
         2
@@ -1556,6 +2059,37 @@
       "pool": "practice",
       "weight": 1,
       "timer": 75
+    },
+    {
+      "id": "q-report-02",
+      "type": "single",
+      "prompt": "The planning committee will set next summer's supply from a model of log monthly consumption on 40,000 bills in 30 districts. Programme districts used 6.5% less than other districts at equal household size, band and temperature. With standard errors clustered by district, the 95% interval runs from 12.9% less to 0.3% more. The naive interval is from 7.0% to 6.0% less. Districts chose whether to join the programme. The committee chair has room for one sentence and asks for 'the savings the programme delivers'. Which sentence should you give?",
+      "options": [
+        "The programme delivers savings of 6.5%, so extending it to every district would save as much",
+        "Programme districts used 6.5% less (12.9% less to 0.3% more); this is not a measured saving",
+        "Programme districts used 6.5% less, a precise figure from 40,000 bills (7.0% to 6.0% less)",
+        "The programme coefficient is −0.067 on the log scale, with a clustered standard error of 0.036"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The programme varies only between 30 districts, so the clustered interval is the honest one, and it includes no difference. Districts chose to join, so the figure describes them and is not the saving from joining.",
+      "misconceptions": [
+        "Turns a comparison of districts that chose the programme into a promise about all districts",
+        "",
+        "Reports the naive interval, which counts 40,000 bills as independent evidence",
+        "Gives the reader coefficients on the log scale instead of percentages"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "readers-units",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 150
     },
     {
       "id": "q-capstone-01",

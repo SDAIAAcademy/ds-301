@@ -1,6 +1,6 @@
-"""Helpers for the DS-301 labs: the data of Sahil Water, effects with intervals, checks and safety nets.
+"""Helpers for the DS-301 labs: the data of the case organisation (a water utility), effects with intervals, checks and safety nets.
 
-    import sahil as U
+    import water as U
 
 NumPy, pandas, patsy and statsmodels. Nothing calls or downloads a model.
 
@@ -111,7 +111,7 @@ def stored(lab: str, name: str, mode: str | None = None):
     return _unjson(store[name])
 
 
-# ---------------------------------------------------------------- the data of Sahil Water
+# ---------------------------------------------------------------- the data of the utility
 
 def districts() -> pd.DataFrame:
     """30 districts: households, coastal, temperature offset, pressure management."""
@@ -155,6 +155,15 @@ def segment_totals() -> pd.DataFrame:
 def district_leaks() -> pd.DataFrame:
     """The previous analyst's district summary of 2026, as he sent it."""
     return pd.read_csv(DATA / "handover" / "district_leaks.csv")
+
+
+def meters() -> pd.DataFrame:
+    """1,200 pilot smart meters: make, site, installation week, weeks followed and status at the end.
+
+    status is 'fault' (the first fault, in week `weeks` after installation), 'working' (still working
+    at the cutoff) or 'removed' (taken out for a reason unrelated to faults, still working).
+    """
+    return pd.read_csv(DATA / "meters.csv")
 
 
 def candidates() -> pd.DataFrame:

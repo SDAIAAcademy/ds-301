@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-301/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Fit linear, logistic and count models that answer a stated question, check them by simulating from the fit, and report effects with intervals people can read
 
-Participants build regression models that answer a stated question and defend what each term means. On synthetic data from Sahil Water, a fictional utility with 30 districts, they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors and random intercepts, and penalise many predictors. Results are reported as marginal effects with intervals.
+Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
@@ -23,7 +23,7 @@ Participants build regression models that answer a stated question and defend wh
 
 ## The case study
 
-**Sahil Water.** Sahil Water (شركة ساحل للمياه) is a fictional utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only.
+**A water utility with 30 districts.** The case organisation is a fictional water utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only.
 
 ## The course
 
@@ -71,7 +71,6 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day2.md
   - Fit a Poisson model to counts
   - Use the log of the exposure as an offset
   - Read coefficients as rate ratios
-  - Keep units still without the event as censored, read a Kaplan-Meier curve and a first hazard ratio
   - [Lab 2.3: Leaks with an exposure (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_3_poisson_offset.ipynb)
 - **Session 4: Overdispersion**
   - Measure dispersion from a fitted Poisson model
@@ -104,7 +103,7 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day3.md
   - Use heteroskedasticity-consistent standard errors on a funnel
   - [Lab 3.4: Separation and robust errors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb)
 
-### Day 4: Grouped data and many predictors
+### Day 4: Clusters, lifetimes and many predictors
 
 Slides: https://sdaiaacademy.github.io/ds-301/slides/day4.md
 
@@ -113,11 +112,11 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day4.md
   - Compute standard errors clustered by district
   - Explain why clustering widens some intervals and not others
   - [Lab 4.1: Clustered standard errors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb)
-- **Session 2: Partial pooling**
-  - Fit a random-intercept model
-  - Read the district variance and the share of variance between districts
-  - Show how small districts shrink towards the average
-  - [Lab 4.2: Partial pooling (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_partial_pooling.ipynb)
+- **Session 2: Time to an event: censoring and survival curves**
+  - Recognise censored units and explain why averaging only the finished lifetimes is biased
+  - Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time
+  - Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure
+  - [Lab 4.2: Meters to their first fault (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb)
 - **Session 3: Penalised regression**
   - Screen candidate predictors for necessity before modelling
   - Tune ridge and lasso penalties by cross-validation
@@ -150,16 +149,16 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 ## Outcomes
 
 - **LO1** Implement linear models with interactions and splines and report average marginal effects with intervals, given household consumption with tariff band, household size and temperature (Applied) Evidence: effect plots and an interval table matching the reference
-- **LO2** Apply logistic and count models, choosing between Poisson and negative binomial from a dispersion check, given late-payment flags and weekly leak reports with pipe length as exposure (Applied) Evidence: a notebook stating effects on the probability and count scales
+- **LO2** Apply logistic, count and first time-to-event models, choosing between Poisson and negative binomial from a dispersion check and keeping censored units in a survival curve, given late-payment flags, weekly leak reports with pipe length as exposure and meter lifetimes (Applied) Evidence: a notebook stating effects on the probability, count and hazard scales, with a Kaplan-Meier curve
 - **LO3** Diagnose misfit with residuals, influence measures and simulation from the fitted model, then correct the model, given a model with five seeded problems such as overdispersion and separation (Performance) Evidence: a diagnosis log naming at least four problems, and the corrected model
-- **LO4** Analyse grouped data with clustered standard errors and a random-intercept model and explain how the intervals change, given readings nested in 30 districts of very different sizes (Applied) Evidence: a table of naive, clustered and mixed-effects estimates with a short explanation
+- **LO4** Analyse grouped data with clustered standard errors and explain why the intervals of district-level and household-level terms change differently, given readings nested in 30 districts of very different sizes (Applied) Evidence: a table of naive and clustered estimates term by term with a short explanation
 - **LO5** Apply ridge and lasso with cross-validated tuning and measure the stability of the selected predictors, given 120 correlated candidate predictors (Applied) Evidence: a coefficient path, the chosen penalty and a bootstrap selection-frequency table
 - **LO6** Build and defend a regression model for a planner's question, justifying terms, family, uncertainty and whether the use is descriptive, predictive or causal, given a supplied dataset and a written brief (Performance) Evidence: a report and notebook defended live
 
 ## Tools
 
 - **Analysis language and notebooks:** Python with Jupyter or marimo, R with Quarto
-- **Regression, mixed-effects and penalised models:** statsmodels, scikit-learn, R with lme4 and glmnet
+- **Regression, survival and penalised models:** statsmodels, scikit-learn, R with survival and glmnet
 - **Marginal effects:** marginaleffects for R and Python, course-provided functions
 
 ## Prerequisites
@@ -187,7 +186,6 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 - [statsmodels: generalized linear models](https://www.statsmodels.org/stable/glm.html)
 - [statsmodels: survival and duration analysis](https://www.statsmodels.org/stable/duration.html)
 - [statsmodels: NegativeBinomial](https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html)
-- [statsmodels: linear mixed effects models](https://www.statsmodels.org/stable/mixed_linear.html)
 - [statsmodels: robust and cluster-robust covariance (get_robustcov_results)](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html)
 - [statsmodels: OLSInfluence (leverage, Cook's distance, DFBETA)](https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.OLSInfluence.html)
 - [patsy: spline regression](https://patsy.readthedocs.io/en/latest/spline-regression.html)
@@ -196,8 +194,8 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 - [scikit-learn: lasso_path](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.lasso_path.html)
 - [marginaleffects (R and Python)](https://marginaleffects.com/)
 - [marginaleffects on PyPI](https://pypi.org/project/marginaleffects/)
-- [lme4 on CRAN](https://cran.r-project.org/package=lme4)
 - [glmnet on CRAN](https://cran.r-project.org/package=glmnet)
+- [survival on CRAN](https://cran.r-project.org/package=survival)
 
 ### Tools
 
@@ -211,4 +209,4 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 
 SDAIA Academy · Data Science Track · Regression and Generalised Linear Modelling
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 21eba84
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 9d5f1f7

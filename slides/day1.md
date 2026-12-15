@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -50,7 +50,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Predict.** How much will each district draw next August?
 - **Explain a cause.** Would a usage letter make households use less?
 
-> **Sahil Water.** A fictional utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.
+> **The case organisation.** A fictional water utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.
 
 #### [day1#one-coefficient-three-readings] A coefficient means what the question and the design let it mean
 
@@ -96,13 +96,13 @@ A good fit supports none of them on its own.
 
 #### [day1#recap-ds201] You can already fit a line, put an interval on its slope and spot confounding
 
-*What you bring from DS-201*
+*What you bring from FN-103 and DS-201*
 
-- Least squares and the slope in the reader's units
-- A slope interval, and a robust one when residuals fan out
-- Adding a variable moves a slope when the two travel together
+- Least squares as a projection of the outcome on the predictors (FN-103)
+- The slope in the reader's units, with a robust interval when residuals fan out (DS-201)
+- A confounder that moves a slope when the two travel together (DS-201)
 
-- **New here.** Curves and interactions, families other than the normal, checks by simulation, grouped data and many predictors.
+- **New here.** Curves and interactions, families other than the normal, checks by simulation, grouped data, time to an event and many predictors.
 
 #### [day1#check-three-uses] Which use does this evidence support?
 
@@ -216,7 +216,7 @@ Figure: 200 estimates of the size coefficient; the planted value in coral.
 
 **Question:** You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?
 
-- A. That Sahil's real bills follow a temperature spline
+- A. That the utility's real bills follow a temperature spline
 - B. That the temperature effect is causal
 - C. That the real model's intervals will cover 95%
 - D. That the code and the estimator work when the model is right
