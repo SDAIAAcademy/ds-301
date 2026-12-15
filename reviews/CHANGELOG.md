@@ -12,7 +12,7 @@
 - Practice questions: 20 exam-style items across all 16 sessions (`q-uses-03`, `q-fake-03`, `q-spline-03`, `q-spline-04`, `q-ame-03`, `q-family-03`, `q-logit-03`, `q-count-03`, `q-count-04`, `q-count-05`, `q-binned-03`, `q-influence-03`, `q-ppc-02`, `q-hc-02`, `q-cluster-03`, `q-censor-02`, `q-censor-03`, `q-censor-04`, `q-lasso-04`, `q-report-02`), two of them "choose TWO". Removed `q-pool-01` to `q-pool-03`; `q-censor-01` now links to Day 4.
 - Tools and sources: "Regression, survival and penalised models" (R survival in place of lme4); removed the statsmodels mixed-effects page and lme4, added survival on CRAN.
 - Changed: the case organisation is described rather than named (a water utility with 30 districts); the lab helper module is now `labs/water.py` and the tutor instruction has no name.
-- Review: the options of 17 earlier practice items were rebalanced so that the key is the longest option in 9 of 47 single-answer items instead of 24; `q-uses-03` and `q-family-03` reworded; the notes of the calibration plot and of `check-separation` point to AE-201 (calibration; hunting leakage) instead of DS-204, now part of AE-201; the clustered-errors notes no longer read the bootstrap check as showing errors that are too small.
+- Review: the options of 15 earlier practice items were rebalanced so that the key is the longest option in 9 of 47 single-answer items instead of 24; `q-uses-03` and `q-family-03` reworded; the notes of the calibration plot and of `check-separation` point to AE-201 (calibration; hunting leakage) instead of DS-204, now part of AE-201; the clustered-errors notes no longer read the bootstrap check as showing errors that are too small.
 
 ## 2027.2.0 (2026-11-24)
 
