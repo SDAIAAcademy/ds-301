@@ -10,16 +10,30 @@
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="recap-ds201" data-lo="LO1" data-label="What this course assumes">
+  <div class="kicker">Before we start</div>
+  <h2>What this course assumes you know</h2>
+  <ul class="bullets">
+    <li class="frag">A regression <dfn>coefficient</dfn> is the difference in the outcome per unit of its predictor, the other predictors held equal.</li>
+    <li class="frag"><dfn>Least squares</dfn> picks the coefficients that make the sum of squared <dfn data-term="residual">residuals</dfn>, observed minus fitted values, smallest.</li>
+    <li class="frag">An estimate's <dfn>sampling distribution</dfn> is how it would vary over repeated samples; its spread is the <dfn data-term="standard error|SE">standard error</dfn> (SE).</li>
+    <li class="frag">A <dfn data-term="confidence interval|95% interval">95% confidence interval</dfn> comes from a method that holds the true value in 95% of repeated samples.</li>
+    <li class="frag">A <dfn>confounder</dfn> moves with both a predictor and the outcome; leaving it out shifts that predictor's coefficient.</li>
+  </ul>
+  <p class="xsmall muted">Refreshers: pre-work notebook P0; FN-103; DS-201.</p>
+  <aside class="notes"><p>A refresher, not a lesson: one line per idea, nothing refitted. Before each press, ask the room to finish the sentence: "a coefficient is...", "a residual is...", "a standard error is the spread of...", "95% of what?", "a confounder does what to a slope?". Then show the line.</p><p>Press 1: the coefficient, read in the outcome's units. Press 2: least squares and residuals; Day 1 session 3 and all of Day 3 plot residuals. Press 3: sampling distribution and standard error; session 2 checks both by simulation. Press 4: the interval as a property of the method, which session 2 tests as coverage. Press 5: the confounder; session 2 plants one and watches it move a slope.</p><p>The recap line is all the room needs. Anyone who stalls on a line works through P0 tonight; depth is in FN-103 and DS-201.</p></aside>
+</section>
+
 <section class="slide" id="planner-folder" data-lo="LO6" data-label="The planner's folder">
   <div class="kicker">The case</div>
   <h2>Every regression the planner receives answers one of three questions</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Describe</h4><p class="small mb0">How does consumption differ between tariff bands, among the households we bill?</p></div>
-    <div class="card c-cyan"><h4>Predict</h4><p class="small mb0">How much will each district draw next August?</p></div>
-    <div class="card c-coral"><h4>Explain a cause</h4><p class="small mb0">Would a usage letter make households use less?</p></div>
+    <div class="card c-teal frag"><h4>Describe</h4><p class="small mb0">How does consumption differ between tariff bands, among the households we bill?</p></div>
+    <div class="card c-cyan frag"><h4>Predict</h4><p class="small mb0">How much will each district draw next August?</p></div>
+    <div class="card c-coral frag"><h4>Explain a cause</h4><p class="small mb0">Would a usage letter make households use less?</p></div>
   </div>
-  <div class="callout note mt"><b>The case organisation.</b> A fictional water utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.</div>
-  <aside class="notes"><p>Ask the room to name one regression they produced this year and say which of the three it was. Most will say "predict" or "describe"; many will admit a report read it as cause. That gap is the session.</p><p>The data: bills.csv, segments.csv, leaks.csv and two files from the analyst who left. His models carry the five problems of Day 3.</p></aside>
+  <div class="callout note mt frag"><b>The case organisation.</b> A fictional water utility: 40,000 households in 30 districts, one month's bill each, 1,200 pipe segments with weekly leak reports. All synthetic, seed 301.</div>
+  <aside class="notes"><p>Before the first press, ask the room to name one regression they produced this year. Presses 1 to 3 show the three questions: describe, predict, explain a cause. Ask which of the three their regression was. Most will say "predict" or "describe"; many will admit a report read it as cause. That gap is the session. Press 4: the case organisation.</p><p>The data: bills.csv, segments.csv, leaks.csv and two files from the analyst who left. His models carry the five problems of Day 3.</p></aside>
 </section>
 
 <section class="slide" id="one-coefficient-three-readings" data-lo="LO6" data-label="One coefficient">
@@ -28,62 +42,48 @@
   <table class="t">
     <tr><th>Reading of the social-tariff coefficient</th><th>Use</th><th>Holds when</th></tr>
     <tr><td>Social-tariff households use less than others billed this month</td><td>descriptive</td><td>the bills are the population you describe</td></tr>
-    <tr><td>Knowing the band improves next month's forecast</td><td>predictive</td><td>checked on bills the model did not see</td></tr>
-    <tr class="hl"><td>The social tariff makes families use less</td><td>causal</td><td>the compared households are alike apart from the tariff</td></tr>
+    <tr class="frag"><td>Knowing the band improves next month's forecast</td><td>predictive</td><td>checked on bills the model did not see</td></tr>
+    <tr class="hl frag"><td>The social tariff makes families use less</td><td>causal</td><td>the compared households are alike apart from the tariff</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> The third row is written from data that support only the first. Social-tariff households differ in income, size and housing.</div>
-  <aside class="notes"><p>This is the course's responsible-use rule in one slide: no coefficient is presented as a tariff's effect on poorer households. The band is an eligibility category tied to income; a comparison across bands describes, it does not explain.</p><p>Point to DS-303 for designs that support the causal row.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> The third row is written from data that support only the first. Social-tariff households differ in income, size and housing.</div>
+  <aside class="notes"><p>The descriptive row shows first. Press 1: the predictive reading. Press 2: the causal reading; before the last press ask the room which of the three rows the bills can support. Press 3: what goes wrong.</p><p>This is the course's responsible-use rule in one slide: no coefficient is presented as a tariff's effect on poorer households. The band is an eligibility category tied to income; a comparison across bands describes, it does not explain. Designs that support the causal row are in DS-303.</p></aside>
 </section>
 
 <section class="slide" id="estimand-first" data-lo="LO6" data-label="Estimand first">
   <div class="kicker">Before any model</div>
-  <h2>Write the estimand first: the quantity, in whom, compared with what</h2>
+  <h2>Write the <dfn>estimand</dfn> first: the quantity, in whom, compared with what</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Question</b>How much more water does one more person mean?</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Estimand</b>Average difference in m³ a month, billed households, by band</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Model</b>Log consumption with size, band, a temperature spline</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Model</b>Consumption on size, band and a curve in temperature</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Estimate</b>A number with an interval, in the estimand's units</div>
   </div>
-  <div class="callout tip mt frag" data-frag="d"><b>Takeaway.</b> The estimand decides the model and what its output must be turned into. Lab 1.4 answers exactly this one.</div>
-  <aside class="notes"><p>Press once per step. At step 2, stress three parts: the population (billed households this month), the outcome with its unit (m³ a month), the comparison (one more person, within band). At step 4: a log-scale coefficient is not yet an estimate of this estimand; it has to be turned into m³.</p></aside>
+  <div class="callout tip mt frag" data-frag="d"><b>Takeaway.</b> The estimand decides the model and what its output must be turned into.</div>
+  <aside class="notes"><p>Press once per step. At step 2, stress three parts: the population (billed households this month), the outcome with its unit (m³ a month), the comparison (one more person, within band). At step 4: a log-scale coefficient is not yet an estimate of this estimand; it has to be turned into m³. Lab 1.4 answers exactly this estimand.</p></aside>
 </section>
 
 <section class="slide" id="what-each-use-needs" data-lo="LO6" data-label="What each use needs">
   <div class="kicker">The evidence each use needs</div>
   <h2>Each use asks something different of the data</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Descriptive</h4><p class="small mb0">A fair sample of the stated population. Adjusting for a variable changes the comparison, not its meaning.</p></div>
-    <div class="card c-cyan"><h4>Predictive</h4><p class="small mb0">Predictions checked on cases the model did not see. Coefficients need no reading at all.</p></div>
-    <div class="card c-coral"><h4>Causal</h4><p class="small mb0">A design that makes compared groups alike apart from the action: random assignment, or strong stated assumptions.</p></div>
+    <div class="card c-teal frag"><h4>Descriptive</h4><p class="small mb0">A fair sample of the stated population. Adjusting for a variable changes the comparison, not its meaning.</p></div>
+    <div class="card c-cyan frag"><h4>Predictive</h4><p class="small mb0">Predictions checked on cases the model did not see. Coefficients need no reading at all.</p></div>
+    <div class="card c-coral frag"><h4>Causal</h4><p class="small mb0">A design that makes compared groups alike apart from the action: random assignment, or strong stated assumptions.</p></div>
   </div>
-  <p class="lead mt">A good fit supports none of them on its own.</p>
-  <aside class="notes"><p>Common confusion: "we controlled for size and temperature, so it is causal now." Adjustment narrows the comparison; it does not create a design. Ask the room what would have to be true for the social-tariff coefficient to be causal: households would have to be on the tariff for reasons unrelated to how they use water. They are not.</p></aside>
+  <p class="lead mt frag">A good fit supports none of them on its own.</p>
+  <aside class="notes"><p>Presses 1 to 3 show what each use needs: a fair sample, checked predictions, a design. Before the last press, ask: "does a good fit support any of them?" Press 4: none on its own.</p><p>Common confusion: "we controlled for size and temperature, so it is causal now." Adjustment narrows the comparison; it does not create a design. Ask the room what would have to be true for the social-tariff coefficient to be causal: households would have to be on the tariff for reasons unrelated to how they use water. They are not.</p></aside>
 </section>
 
 <section class="slide" id="secondary-use" data-lo="LO6" data-label="Secondary use">
   <div class="kicker">The national rules</div>
-  <h2>A planning model built on billing data is a secondary use of that data</h2>
+  <h2>May the utility build planning models from its billing data?</h2>
   <ul class="bullets">
-    <li>The General Rules for Secondary Use of Data define it as using data <b>for purposes other than those of collection</b>.</li>
-    <li>The Personal Data Protection Law asks that personal data be <b>limited to the minimum necessary</b> for the purpose.</li>
-    <li>So every model of this course states its purpose, and lab 4.3 removes the columns that purpose cannot justify.</li>
-    <li>Households appear as pseudonymised keys; results are reported by band or district only.</li>
+    <li class="frag">Planning with billing data is a <dfn>secondary use</dfn>: in the General Rules for Secondary Use of Data, use <b>for purposes other than those of collection</b>.</li>
+    <li class="frag">The Personal Data Protection Law (PDPL) asks for <dfn>data minimisation</dfn>: personal data <b>limited to the minimum necessary</b> for the purpose.</li>
+    <li class="frag">So every model here states its purpose; lab 4.3 drops the columns it cannot justify.</li>
+    <li class="frag">Households appear as pseudonymised keys; results are reported by band or district only.</li>
   </ul>
-  <aside class="notes"><p>Sources: General Rules for Secondary Use of Data, section "First: Definitions", item 1; Personal Data Protection Law, Article 11, paragraph 3. Both are on sdaia.gov.sa; addresses are in the README. Do not paraphrase beyond these two points: we quote what we read.</p></aside>
-</section>
-
-<section class="slide" id="recap-ds201" data-lo="LO1" data-label="From FN-103 and DS-201">
-  <div class="kicker">What you bring from FN-103 and DS-201</div>
-  <h2>You can already fit a line, put an interval on its slope and spot confounding</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Least squares as a projection of the outcome on the predictors (FN-103)</li>
-      <li>The slope in the reader's units, with a robust interval when residuals fan out (DS-201)</li>
-      <li>A confounder that moves a slope when the two travel together (DS-201)</li>
-    </ul>
-    <div class="card c-purple"><h4>New here</h4><p class="small mb0">Curves and interactions, families other than the normal, checks by simulation, grouped data, time to an event and many predictors.</p></div>
-  </div>
-  <aside class="notes"><p>One slide of recap, and nothing of it is refitted from scratch. FN-103 showed least squares as the projection of the outcome on the column space of the predictors; DS-201 fitted a slope, read it in units with a robust interval and watched a confounder move it. Participants who want a refresher work through the pre-work notebook P0 before Day 1.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading and take two answers before the first press. Press 1: secondary use, in the rule's own words. Press 2: data minimisation. Press 3: what the course does about both. Press 4: how households appear in the data.</p><p>Sources: General Rules for Secondary Use of Data, section "First: Definitions", item 1; Personal Data Protection Law, Article 11, paragraph 3. Both are on sdaia.gov.sa; addresses are in the README. Do not paraphrase beyond these two points: we quote what we read.</p></aside>
 </section>
 
 <section class="slide" id="check-three-uses" data-lo="LO6">
@@ -116,16 +116,16 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A fit always returns numbers, with intervals, whatever the code does.</li>
-      <li>Fake data reverse it: <b>you choose the coefficients</b>, generate outcomes, fit, and compare.</li>
-      <li>A miss means the code, the model or the design is wrong.</li>
+      <li class="frag"><dfn>Fake data</dfn> reverse it: outcomes simulated from coefficients <b>you choose</b>, then fitted and compared.</li>
+      <li class="frag">A miss means the code, the model or the design is wrong.</li>
     </ul>
-    <div class="card c-teal"><h4>In lab 1.2</h4><p class="small mb0">The 40,000 real households keep their size, band and temperature; only their consumption is invented from a model you write.</p></div>
+    <div class="card c-teal frag"><h4>In the lab</h4><p class="small mb0">The 40,000 real households keep size, band and temperature; only consumption is simulated, from a model you write.</p></div>
   </div>
-  <aside class="notes"><p>The habit comes from Gelman, Hill and Vehtari's workflow (Regression and Other Stories): simulate from the model before fitting it to data. Ask: when did your last model's code get checked against a known answer? Usually never.</p></aside>
+  <aside class="notes"><p>Ask first: when did your last model's code get checked against a known answer? Usually never. Press 1: fake data, the way to get a known answer. Press 2: what a miss tells you. Press 3: how lab 1.2 builds them from the real households.</p><p>The habit comes from Gelman, Hill and Vehtari's workflow (Regression and Other Stories): simulate from the model before fitting it to data.</p></aside>
 </section>
 
 <section class="slide" id="simulator-code" data-lo="LO1" data-label="The simulator">
-  <div class="kicker">Lab 1.2, step 1</div>
+  <div class="kicker">Simulating outcomes</div>
   <h2>A simulator is the model written forwards</h2>
   <pre class="code" data-file="D1_2_fake_data.ipynb"><code class="language-python">TRUE = {"Intercept": 2.00, "household_size": 0.095, "social": -0.45,
         "villa": 0.40, "temperature_c": 0.030, "sigma": 0.30}
@@ -136,11 +136,11 @@ def simulate(X, p, gen):
     mean = (p["Intercept"] + p["household_size"] * X.household_size
             + shift + p["temperature_c"] * X.temperature_c)
     return mean + gen.normal(0, p["sigma"], len(X))</code></pre>
-  <aside class="notes"><p>Read it line by line: the mean on the log scale, then normal noise. Every assumption of the fitted model is visible here, which is the point. The social shift is deliberately strong in this fake world so that step 4 shows a clear bias.</p></aside>
+  <aside class="notes"><p>Lab 1.2, step 1. Read it line by line: the mean on the log scale, then normal noise. Every assumption of the fitted model is visible here, which is the point. The social shift is deliberately strong in this fake world so that step 4 shows a clear bias.</p></aside>
 </section>
 
 <section class="slide" id="recovery" data-lo="LO1" data-label="Recovery">
-  <div class="kicker">Lab 1.2, step 2</div>
+  <div class="kicker">Getting the planted values back</div>
   <h2>One fit gives back what you planted, to within its standard error</h2>
   <table class="t">
     <tr><th>Term</th><th class="num">Planted</th><th class="num">Estimate</th></tr>
@@ -148,15 +148,15 @@ def simulate(X, p, gen):
     <tr><td>social band</td><td class="num">-0.450</td><td class="num">-0.4474</td></tr>
     <tr><td>villa band</td><td class="num">0.400</td><td class="num">0.3918</td></tr>
     <tr><td>temperature, per degree</td><td class="num">0.030</td><td class="num">0.0299</td></tr>
-    <tr><td>sigma</td><td class="num">0.300</td><td class="num">0.3023</td></tr>
+    <tr><td>residual SD, σ</td><td class="num">0.300</td><td class="num">0.3023</td></tr>
   </table>
-  <p class="caption">Solution run of lab 1.2, full mode, 40,000 simulated households.</p>
-  <aside class="notes"><p>Not equal: one data set is one draw. The size estimate is 0.0943 with a standard error of 0.0008, so a miss of 0.0007 is ordinary. The question for the next slide: are the intervals honest over many draws?</p></aside>
+  <p class="caption">One fit to 40,000 simulated households (lab 1.2, full mode).</p>
+  <aside class="notes"><p>Lab 1.2, step 2. A reference table: no presses. σ is the residual standard deviation on the log scale. Not equal: one data set is one draw. The size estimate is 0.0943 with a standard error of 0.0008, so a miss of 0.0007 is ordinary. The question for the next slide: are the intervals honest over many draws?</p></aside>
 </section>
 
 <section class="slide" id="coverage" data-lo="LO1" data-label="Coverage">
-  <div class="kicker">Lab 1.2, step 3</div>
-  <h2>Over 200 fake data sets, 94% of the intervals hold the planted value</h2>
+  <div class="kicker">Honest intervals</div>
+  <h2>Over 200 fake data sets, how often does the 95% interval hold the planted value?</h2>
   <div class="cols cols-32">
     <div class="figure">
 <!--FIG:coverage-->
@@ -209,44 +209,44 @@ def simulate(X, p, gen):
       <div class="caption">200 estimates of the size coefficient; the planted value in coral.</div>
     </div>
     <ul class="bullets">
-      <li>The spread of the 200 estimates, 0.00083, matches one fit's standard error, 0.00079.</li>
-      <li>94% is within simulation noise of 95%.</li>
-      <li>Coverage is a claim you can test, not a property you trust.</li>
+      <li class="frag">The spread of the 200 estimates, 0.00083, matches one fit's standard error, 0.00079.</li>
+      <li class="frag">The share of intervals holding the true value is their <dfn>coverage</dfn>: 94%, within simulation noise of 95%.</li>
+      <li class="frag">Coverage is a claim you can test, not a property you trust.</li>
     </ul>
   </div>
-  <aside class="notes"><p>With 200 repeats, coverage has a simulation error of about 1.5 points, so 94% is fine; 85% would not be. The stretch item makes the error spread grow with size: the classical interval then covers less, and HC3 restores it. Day 3 returns to that funnel.</p></aside>
+  <aside class="notes"><p>Lab 1.2, step 3. Ask the heading's question and take guesses before any press. Press 1: the spread of the estimates matches the standard error, so one fit's SE is honest. Press 2: the answer, 94%, and its name, coverage. Press 3: the habit.</p><p>With 200 repeats, coverage has a simulation error of about 1.5 points, so 94% is fine; 85% would not be. The stretch item makes the error spread grow with size: the classical interval then covers less, and HC3 restores it. Day 3 returns to that funnel.</p></aside>
 </section>
 
 <section class="slide" id="omitted-band" data-lo="LO1" data-label="A term left out">
-  <div class="kicker">Lab 1.2, step 4</div>
-  <h2>Leave out the band and the size coefficient drifts, with no warning</h2>
+  <div class="kicker">A term left out</div>
+  <h2>Leave out the band: what happens to the size coefficient?</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">0.095</div><div class="lbl">planted</div></div>
-    <div class="stat"><div class="big">0.0943</div><div class="lbl">with the band</div></div>
-    <div class="stat"><div class="big">0.0761</div><div class="lbl">without the band</div></div>
+    <div class="stat frag"><div class="big">0.0943</div><div class="lbl">with the band</div></div>
+    <div class="stat frag"><div class="big">0.0761</div><div class="lbl">without the band</div></div>
   </div>
-  <div class="callout warn mt"><b>Why.</b> Social-tariff households are larger (5.5 people against 4.2 on standard) and, in this fake world, use much less. Without the band, size absorbs part of the band's shift.</div>
-  <aside class="notes"><p>The short model's interval is narrow and excludes the truth. Nothing in its summary tells you. This is the DS-201 confounding lesson with one twist: here you know the answer, so you can see it. Ask what other term in a real consumption model could play the band's role: district, housing type.</p></aside>
+  <div class="callout warn mt frag"><b>Why.</b> The band is a confounder: social-tariff households are larger (5.5 people against 4.2 on standard) and here use much less. Size absorbs the band's shift; nothing in the fit warns you.</div>
+  <aside class="notes"><p>Lab 1.2, step 4. Ask for a prediction first: up, down, or unchanged? Press 1: with the band, the planted value comes back. Press 2: without it, 0.0761. Press 3: why, and that no warning appears.</p><p>The short model's interval is narrow and excludes the truth. Nothing in its summary tells you. This is confounding from the opening recap with one twist: here you know the answer, so you can see it. Ask what other term in a real consumption model could play the band's role: district, housing type.</p></aside>
 </section>
 
 <section class="slide" id="fake-data-limits" data-lo="LO1" data-label="What fake data prove">
   <div class="kicker">The limit</div>
   <h2>Fake data test the method, never the world</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>They show</h4><p class="small mb0">The code is right; the estimator recovers what it should; intervals cover; a term left out biases what you expect.</p></div>
-    <div class="card c-coral"><h4>They cannot show</h4><p class="small mb0">That the real bills follow your model. That comes from checking the fit against the data: Day 3.</p></div>
+    <div class="card c-teal frag"><h4>They show</h4><p class="small mb0">The code is right; the estimator recovers what it should; intervals cover; a term left out biases what you expect.</p></div>
+    <div class="card c-coral frag"><h4>They cannot show</h4><p class="small mb0">That the real bills follow your model. That comes from checking the fit against the data: Day 3.</p></div>
   </div>
-  <div class="callout tip mt"><b>Habit.</b> Before any new model in the capstone, simulate from it once and fit it.</div>
-  <aside class="notes"><p>Tie forward: Day 3 session 3 simulates from the fitted model to check it against the data. Same tool, the other direction.</p></aside>
+  <div class="callout tip mt frag"><b>Habit.</b> Before any new model in the capstone, simulate from it once and fit it.</div>
+  <aside class="notes"><p>Ask what fake data can and cannot tell you, then press. Press 1: what they show. Press 2: what they cannot. Press 3: the habit for the capstone.</p><p>Tie forward: Day 3 session 3 simulates from the fitted model to check it against the data. Same tool, the other direction.</p></aside>
 </section>
 
 <section class="slide" id="check-fake-data" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
   <h2>What does a perfect recovery prove?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">You simulate bills from a model with a temperature spline, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?</p>
+    <p class="lead">You simulate bills from a model with a curved temperature term, fit the same model and recover every coefficient within its interval; coverage over 200 repeats is 95%. What have you shown?</p>
     <div class="opts">
-      <div class="opt" data-why="Confuses recovering a planted model with the real data following it">That the utility's real bills follow a temperature spline</div>
+      <div class="opt" data-why="Confuses recovering a planted model with the real data following it">That the utility's real bills follow that temperature curve</div>
       <div class="opt" data-why="Reads coverage as a property of the effect, not of the interval method">That the temperature effect is causal</div>
       <div class="opt" data-why="Assumes the real data share the fake data's noise; real residuals may fan out or cluster">That the real model's intervals will cover 95%</div>
       <div class="opt" data-ok>That the code and the estimator work when the model is right</div>
@@ -267,20 +267,21 @@ def simulate(X, p, gen):
 <section class="slide" id="log-scale" data-lo="LO1" data-label="Why the log">
   <div class="kicker">Transformations</div>
   <h2>On the log scale, a coefficient is a percentage change</h2>
-  <div class="cols cols-2">
+  <div class="callout recap"><b>Recap.</b> A <dfn>log transform</dfn> replaces a positive value by its logarithm, so equal ratios become equal steps; it suits right-skewed values.</div>
+  <div class="cols cols-2 mt">
     <ul class="bullets">
-      <li>Consumption is skewed, and a hot month adds a share, not a fixed amount.</li>
-      <li>A coefficient b on log consumption means about <b>100 × (e<sup>b</sup> − 1)%</b> per unit.</li>
-      <li>The straight temperature term in lab 1.3: 3.0% more per degree, at every temperature.</li>
+      <li class="frag">Consumption is skewed, and a hot month adds a share, not a fixed amount.</li>
+      <li class="frag">A coefficient b on log consumption means about <b>100 × (e<sup>b</sup> − 1)%</b> per unit.</li>
+      <li class="frag">The straight temperature term: 3.0% more per degree, at every temperature.</li>
     </ul>
-    <div class="card c-teal"><h4>Rule of thumb</h4><p class="small mb0">For b below 0.1, the percentage is close to 100 × b. For 0.40 it is 49%, not 40%.</p></div>
+    <div class="card c-teal frag"><h4>Rule of thumb</h4><p class="small mb0">For b below 0.1, the percentage is close to 100 × b. For 0.40 it is 49%, not 40%.</p></div>
   </div>
-  <aside class="notes"><p>Do the villa band shift from the generator aloud: 0.40 on the log scale is e to the 0.40, 1.49, so 49% more. "40%" is a common slip. Every percentage on today's slides is computed this way.</p></aside>
+  <aside class="notes"><p>The recap line shows first: one line, no teaching; depth on transformations is in DS-203. Press 1: why consumption goes on the log scale. Press 2: how to read a coefficient there; ask the room what 0.40 means before press 4. Press 3: the straight temperature term of lab 1.3. Press 4: the rule of thumb.</p><p>Do the villa band shift from the generator aloud: 0.40 on the log scale is e to the 0.40, 1.49, so 49% more. "40%" is a common slip. Every percentage on today's slides is computed this way.</p></aside>
 </section>
 
 <section class="slide" id="straight-line-misses" data-lo="LO1" data-label="What a line misses">
-  <div class="kicker">Lab 1.3, step 2</div>
-  <h2>A straight temperature term is too high in mild months and too low in hot ones</h2>
+  <div class="kicker">What a straight line misses</div>
+  <h2>Where does a straight temperature term go wrong?</h2>
   <div class="figure">
 <!--FIG:resid_pattern-->
 <svg viewBox="0 0 720 400" role="img" aria-label="Mean residual by two-degree temperature bin: the straight-line model is too low at both ends and too high in the middle, by up to 0.26 on the log scale; the spline&#x27;s residuals stay near zero">
@@ -344,9 +345,11 @@ def simulate(X, p, gen):
 <text x="506.2" y="302.9" text-anchor="start" font-size="15" fill="var(--teal)">spline, 5 df</text>
 </svg>
 <!--/FIG:resid_pattern-->
-    <div class="caption">Mean residual in each two-degree bin, 40,000 bills. Lab 1.3 solution run.</div>
+    <div class="caption">Mean residual in each two-degree bin, 40,000 bills.</div>
   </div>
-  <aside class="notes"><p>The line's residuals run from +0.13 in the coolest bin through -0.10 in the middle to +0.26 in the hottest: a U. On the log scale 0.26 is about 30% too little water predicted for the hottest months, which is when supply runs short. The spline's residuals sit within 0.03 of zero everywhere.</p></aside>
+  <p class="lead frag">Too low in the coolest and hottest months, too high in mild ones: a U.</p>
+  <div class="callout tip frag"><b>The fix.</b> Let the term bend: a <dfn>spline</dfn>, a smooth curve made of polynomial pieces (teal).</div>
+  <aside class="notes"><p>Lab 1.3, step 2. Point at the coral line only and ask where the straight term predicts too little. Press 1: the U. Press 2: the fix and its name; now point at the teal line.</p><p>The line's residuals run from +0.13 in the coolest bin through -0.10 in the middle to +0.26 in the hottest: a U. On the log scale 0.26 is about 30% too little water predicted for the hottest months, which is when supply runs short. The spline's residuals sit within 0.03 of zero everywhere.</p></aside>
 </section>
 
 <section class="slide" id="what-a-spline-is" data-lo="LO1" data-label="Splines">
@@ -354,19 +357,19 @@ def simulate(X, p, gen):
   <h2>A spline lets the data choose the curve; you choose only how flexible</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Polynomial pieces joined smoothly at knots.</li>
-      <li><code>bs(temperature_c, df=5)</code>: five columns; the model weights them.</li>
-      <li>Its coefficients mean nothing alone: read the curve.</li>
+      <li>The pieces meet smoothly at points called knots.</li>
+      <li class="frag" data-frag="b"><code>bs(temperature_c, df=5)</code>: five degrees of freedom, five columns; the model weights them.</li>
+      <li class="frag">Its coefficients mean nothing alone: read the curve.</li>
     </ul>
-    <pre class="code"><code class="language-python">smf.ols("log_m3 ~ household_size + tariff_band"
+    <pre class="code frag" data-frag="b"><code class="language-python">smf.ols("log_m3 ~ household_size + tariff_band"
         " + bs(temperature_c, df=5)", data=b).fit()</code></pre>
   </div>
-  <div class="callout note mt"><b>Outside the data.</b> A spline says nothing beyond 16 to 42 °C. Predictions there need a stated reason.</div>
-  <aside class="notes"><p>AIC fell from about 23,570 to about 21,070, but the residual plot is the better argument for planners. More degrees of freedom bend more; cross-validation can pick. In the stretch, 3, 5 and 8 degrees of freedom give nearly the same held-out error; any of them beats the line. In R the same term is splines::bs or mgcv::s.</p></aside>
+  <div class="callout note mt frag"><b>Outside the data.</b> A spline says nothing beyond 16 to 42 °C. Predictions there need a stated reason.</div>
+  <aside class="notes"><p>The knots show first. Press 1: the term in the formula, with its degrees of freedom: more bend more. Press 2: how to read it. Press 3: ask "what does the spline say at 45 °C?" before showing the limit.</p><p>AIC fell from about 23,570 to about 21,070, but the residual plot is the better argument for planners. More degrees of freedom bend more; cross-validation can pick. In the stretch, 3, 5 and 8 degrees of freedom give nearly the same held-out error; any of them beats the line. In R the same term is splines::bs or mgcv::s.</p></aside>
 </section>
 
 <section class="slide" id="temp-curve" data-lo="LO1" data-label="The curve and its band">
-  <div class="kicker">Lab 1.3, step 4</div>
+  <div class="kicker">The fitted curve</div>
   <h2>Consumption is flat until about 28 °C, then doubles by 40 °C</h2>
   <div class="cols cols-32">
     <div class="figure">
@@ -404,7 +407,7 @@ def simulate(X, p, gen):
 <text x="94.2" y="123.1" text-anchor="start" font-size="15" fill="var(--coral)">straight temperature term</text>
 </svg>
 <!--/FIG:temp_curve-->
-      <div class="caption">Four people, standard tariff: mean m³ a month. Lab 1.3.</div>
+      <div class="caption">Four people, standard tariff: mean m³ a month.</div>
     </div>
     <table class="t small">
       <tr><th>°C</th><th class="num">m³</th><th class="num">95% band</th></tr>
@@ -413,29 +416,29 @@ def simulate(X, p, gen):
       <tr class="hl"><td>40</td><td class="num">37.9</td><td class="num">37.3 to 38.4</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The band comes from 1,000 draws of the coefficients (U.predict_band). It widens at 40 °C because fewer bills are that hot. The coral dashed line is the straight model on the same scale: it says too much in mild months and far too little in the hottest. That difference is a supply plan.</p></aside>
+  <aside class="notes"><p>Lab 1.3, step 4. A figure with its reference table: no presses. The band comes from 1,000 draws of the coefficients (U.predict_band). It widens at 40 °C because fewer bills are that hot. The coral dashed line is the straight model on the same scale: it says too much in mild months and far too little in the hottest. That difference is a supply plan.</p></aside>
 </section>
 
 <section class="slide" id="band-is-for-mean" data-lo="LO1" data-label="Which interval">
   <div class="kicker">Reading the band</div>
   <h2>The band is for the mean, not for one household</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Interval for the mean</h4><p class="small mb0">Where the average household of this kind sits: 37.3 to 38.4 m³ at 40 °C. Narrow, because 40,000 bills pin it down.</p></div>
-    <div class="card c-coral"><h4>Interval for one household</h4><p class="small mb0">Where one such household's bill may fall: many times wider, since σ is about 0.31 on the log scale.</p></div>
+    <div class="card c-teal frag"><h4>Interval for the mean</h4><p class="small mb0">Where the average household of this kind sits: 37.3 to 38.4 m³ at 40 °C. Narrow, because 40,000 bills pin it down.</p></div>
+    <div class="card c-coral frag"><h4>Interval for one household</h4><p class="small mb0">Where one such household's bill may fall: many times wider, since σ is about 0.31 on the log scale.</p></div>
   </div>
-  <aside class="notes"><p>Supply planning adds households up: the mean band. A single customer's complaint about a high bill: the household interval. Ask the room which interval a planner sizing a reservoir needs (the mean, summed) and which a call-centre agent needs (the household). People report the narrow band when they mean the wide one.</p></aside>
+  <aside class="notes"><p>Press 1: the interval for the mean. Before press 2 ask how wide the interval for a single household would be. Press 2: many times wider.</p><p>Supply planning adds households up: the mean band. A single customer's complaint about a high bill: the household interval. Ask the room which interval a planner sizing a reservoir needs (the mean, summed) and which a call-centre agent needs (the household). People report the narrow band when they mean the wide one.</p></aside>
 </section>
 
 <section class="slide" id="median-vs-mean" data-lo="LO1" data-label="Back-transforming">
-  <div class="kicker">Lab 1.3, step 5</div>
-  <h2>exp(prediction) is the median; the mean is about 5% higher</h2>
+  <div class="kicker">Back to cubic metres</div>
+  <h2>Back on the m³ scale, is exp(prediction) the median bill or the mean bill?</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">19.7 m³</div><div class="lbl">exp(prediction) at 30 °C</div></div>
-    <div class="stat"><div class="big">20.7 m³</div><div class="lbl">exp(prediction + σ²/2)</div></div>
-    <div class="stat"><div class="big">20.4 m³</div><div class="lbl">observed mean, 435 such bills</div></div>
+    <div class="stat frag"><div class="big">20.4 m³</div><div class="lbl">observed mean, 435 such bills</div></div>
+    <div class="stat frag"><div class="big">20.7 m³</div><div class="lbl">exp(prediction + σ²/2)</div></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A plan that sums exp(prediction) over households runs about 5% short, every month.</div>
-  <aside class="notes"><p>The observed median of the same 435 bills is 19.5: exp(prediction) is the median, as the theory says. The mean back-transform assumes normal errors on the log scale; with skewed residuals use the smearing estimate (the mean of exp(residuals)) instead.</p></aside>
+  <div class="callout warn mt frag"><b>The median.</b> The mean is about 5% higher: a plan that sums exp(prediction) runs 5% short every month.</div>
+  <aside class="notes"><p>Lab 1.3, step 5. Ask the heading's question and take a vote. Press 1: the observed mean is higher than exp(prediction). Press 2: adding σ²/2 before exp lands near it. Press 3: the answer and what it costs a plan.</p><p>The observed median of the same 435 bills is 19.5: exp(prediction) is the median, as the theory says. The mean back-transform assumes normal errors on the log scale; with skewed residuals use the smearing estimate (the mean of exp(residuals)) instead.</p></aside>
 </section>
 
 <section class="slide" id="skewed-predictor" data-lo="LO1" data-label="A skewed predictor">
@@ -447,12 +450,12 @@ def simulate(X, p, gen):
       <div class="stat"><div class="big">2.7</div><div class="lbl">skewness: a long right tail</div></div>
     </div>
     <ul class="bullets">
-      <li>Twice the floor area goes with a share more water, not a fixed amount.</li>
-      <li>A straight term lets the few largest premises set the slope.</li>
-      <li>Log consumption on log area: AIC 336, against 626 with area as it is.</li>
+      <li class="frag">Twice the floor area goes with a share more water, not a fixed amount.</li>
+      <li class="frag">A straight term lets the few largest premises set the slope.</li>
+      <li class="frag">The <dfn data-term="Akaike information criterion|AIC">Akaike information criterion</dfn> (AIC), a fit score charging for each parameter, lower better: 336 on log area, 626 on area as it is.</li>
     </ul>
   </div>
-  <aside class="notes"><p>A parallel example, not a lab: the utility's commercial accounts, synthetic, from labs/_tools/parallel_examples.py. The log needs a positive predictor; a column with zeros needs a stated reason for any shift added before the log. Ask the room for other columns that would go the same way: incomes, lengths, counts of customers.</p></aside>
+  <aside class="notes"><p>The two numbers show the skew first: ask how such a predictor should enter the model. Press 1: a share, not an amount. Press 2: what a straight term does with a long tail. Press 3: the comparison, and the name of the score used for it all course: AIC is −2 × the log-likelihood plus twice the number of parameters, comparable only between models of the same outcome on the same rows.</p><p>A parallel example, not a lab: the utility's commercial accounts, synthetic, from labs/_tools/parallel_examples.py. The log needs a positive predictor; a column with zeros needs a stated reason for any shift added before the log. Ask the room for other columns that would go the same way: incomes, lengths, counts of customers.</p></aside>
 </section>
 
 <section class="slide" id="log-predictor-reading" data-lo="LO1" data-label="Reading a log predictor">
@@ -461,11 +464,11 @@ def simulate(X, p, gen):
   <table class="t small">
     <tr><th>Model</th><th class="num">Coefficient</th><th>10% more area</th><th>Twice the area</th></tr>
     <tr><td>m³ on area</td><td class="num">0.097</td><td colspan="2">0.10 m³ per extra m², at any size</td></tr>
-    <tr class="hl"><td>log m³ on log area</td><td class="num">0.599</td><td>1.1^0.599: 5.9% more</td><td>2^0.599: 51% more</td></tr>
-    <tr><td>m³ on log area</td><td class="num">20.3</td><td>20.3 × ln 1.1: 1.9 m³</td><td>20.3 × ln 2: 14.1 m³</td></tr>
+    <tr class="hl frag"><td>log m³ on log area</td><td class="num">0.599</td><td>1.1^0.599: 5.9% more</td><td>2^0.599: 51% more</td></tr>
+    <tr class="frag"><td>m³ on log area</td><td class="num">20.3</td><td>20.3 × ln 1.1: 1.9 m³</td><td>20.3 × ln 2: 14.1 m³</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Reading 0.599 as "60% more per doubling". With logs on both sides the coefficient is an elasticity: about 0.6% more water per 1% more area.</div>
-  <aside class="notes"><p>The log-log coefficient is 0.599 (0.565 to 0.632). For small changes b × 10% is close (6.0% against 5.9%); for a doubling it is not. With a level outcome the coefficient is in m³ per unit of log area: divide by 100 for 1% more area (0.20 m³). The same reading works on the log odds scale: a doubled predictor multiplies the odds by 2 to the power b.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Reading 0.599 as "60% more per doubling". With logs on both sides it is an <dfn>elasticity</dfn>: the percentage change in the outcome per 1% more predictor, here about 0.6%.</div>
+  <aside class="notes"><p>The level model shows first. Press 1: logs on both sides; ask the room what twice the area means before reading the last column. Press 2: a level outcome on a log predictor. Press 3: the common misreading, and the name for the log-log coefficient.</p><p>The log-log coefficient is 0.599 (0.565 to 0.632). For small changes b × 10% is close (6.0% against 5.9%); for a doubling it is not. With a level outcome the coefficient is in m³ per unit of log area: divide by 100 for 1% more area (0.20 m³). The same reading works on the log odds scale: a doubled predictor multiplies the odds by 2 to the power b.</p></aside>
 </section>
 
 <section class="slide" id="check-spline" data-lo="LO1">
@@ -479,9 +482,9 @@ def simulate(X, p, gen):
       <div class="opt" data-why="Confuses the band, which is about uncertainty, with the level of the prediction">The interval for the mean was too narrow</div>
       <div class="opt" data-why="Assumes a log model cannot predict totals at all; it can, after the right back-transform">Log models cannot be used for volumes</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The mean of the log is below the log of the mean, so exp(prediction) underestimates the mean. Add σ²/2 before exp, or use smearing.</div>
+    <div class="callout tip why"><b>Why.</b> The mean of the log is below the log of the mean, so exp(prediction) underestimates the mean. Add σ²/2 before exp.</div>
   </div>
-  <aside class="notes"><p>Answer: A. The gap is about σ²/2, 5% here. If many pick B, show the residual plot of the spline again: no pattern left in temperature.</p></aside>
+  <aside class="notes"><p>Answer: A. The gap is about σ²/2, 5% here; with skewed residuals, the smearing estimate is the other repair. If many pick B, show the residual plot of the spline again: no pattern left in temperature.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
@@ -493,20 +496,20 @@ def simulate(X, p, gen):
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="interaction-meaning" data-lo="LO1" data-label="Interactions">
-  <div class="kicker">Lab 1.4, steps 1 and 2</div>
-  <h2>An interaction gives each band its own slope for household size</h2>
+  <div class="kicker">Different slopes by band</div>
+  <h2>An <dfn>interaction</dfn> gives each band its own slope for household size</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">"log_m3 ~ tariff_band * household_size
           + bs(temperature_c, df=5)"</code></pre>
     <table class="t small">
       <tr><th>Band</th><th class="num">Slope, log scale</th><th class="num">Per person</th></tr>
       <tr><td>standard</td><td class="num">0.0956</td><td class="num">10.0%</td></tr>
-      <tr><td>social</td><td class="num">0.0956 − 0.0219</td><td class="num">7.6%</td></tr>
-      <tr><td>villa</td><td class="num">0.0956 + 0.0187</td><td class="num">12.1%</td></tr>
+      <tr class="frag"><td>social</td><td class="num">0.0956 − 0.0219</td><td class="num">7.6%</td></tr>
+      <tr class="frag"><td>villa</td><td class="num">0.0956 + 0.0187</td><td class="num">12.1%</td></tr>
     </table>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Reading −0.0219 as "the effect of size on social households". It is the difference between the social and the standard slopes.</div>
-  <aside class="notes"><p>The star expands to both main terms and their product. The reference band is standard, so its slope is the main term; the others add their interaction term. Ask: what does the social main effect mean now? The social-standard difference for a household of size zero, which does not exist. Main effects in an interaction model rarely mean anything alone.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Reading −0.0219 as "the effect of size on social households". It is the difference between the social and the standard slopes.</div>
+  <aside class="notes"><p>Lab 1.4, steps 1 and 2. The formula and the standard band's slope show first. Ask how the social slope is built from the printout before press 1. Press 1: social, the main slope plus its interaction term. Press 2: villa. Press 3: the misreading.</p><p>The star expands to both main terms and their product. The reference band is standard, so its slope is the main term; the others add their interaction term. Ask: what does the social main effect mean now? The social-standard difference for a household of size zero, which does not exist. Main effects in an interaction model rarely mean anything alone.</p></aside>
 </section>
 
 <section class="slide" id="percent-not-answer" data-lo="LO1" data-label="Percent or cubic metres">
@@ -514,14 +517,14 @@ def simulate(X, p, gen):
   <h2>A percentage per person is not what the planner asked</h2>
   <ul class="bullets">
     <li>12.1% of a villa's bill is many more cubic metres than 7.6% of a small flat's.</li>
-    <li>The effect in m³ depends on each household's level: its band, size and month.</li>
-    <li>So compute it for every household, then average: an <b>average marginal effect</b>.</li>
+    <li class="frag">The effect in m³ depends on each household's level: its band, size and month.</li>
+    <li class="frag">So compute it for every household, then average: an <dfn>average marginal effect</dfn>.</li>
   </ul>
-  <aside class="notes"><p>This is the general lesson of the course: coefficients are on the model's scale; questions are on the reader's scale. Day 2 does the same for probabilities and counts.</p></aside>
+  <aside class="notes"><p>Ask: "the planner asked in cubic metres; what do we do with 12.1%?" Press 1: the effect in m³ depends on the household. Press 2: compute it for each and average, and the name.</p><p>This is the general lesson of the course: coefficients are on the model's scale; questions are on the reader's scale. Day 2 does the same for probabilities and counts.</p></aside>
 </section>
 
 <section class="slide" id="ame-recipe" data-lo="LO1" data-label="Average marginal effect">
-  <div class="kicker">Lab 1.4, step 3</div>
+  <div class="kicker">The recipe</div>
   <h2>An average marginal effect: predict, add one, predict again, average</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Predict</b>each bill as it is, in m³</div>
@@ -530,27 +533,27 @@ def simulate(X, p, gen):
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Average</b>over the bills of each band</div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>On the m³ scale.</b> Each prediction is exp(prediction + σ²/2), the mean back-transform of session 3.</div>
-  <aside class="notes"><p>The average is over the households actually billed, so the result describes them, with their own mix of sizes and months. A marginal effect "at the mean" plugs in one average household instead and can differ; say which you report.</p></aside>
+  <aside class="notes"><p>Lab 1.4, step 3. Press once per step; at step 2 ask what "one more person" does to a household of 8. The last press adds the back-transform.</p><p>The average is over the households actually billed, so the result describes them, with their own mix of sizes and months. A marginal effect "at the mean" plugs in one average household instead and can differ; say which you report.</p></aside>
 </section>
 
 <section class="slide" id="interval-by-simulation" data-lo="LO1" data-label="Intervals by simulation">
-  <div class="kicker">Lab 1.4, step 4</div>
+  <div class="kicker">Intervals by simulation</div>
   <h2>The interval comes from redoing the average under 1,000 plausible coefficient vectors</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Draw coefficient vectors from their estimated sampling distribution.</li>
-      <li>Recompute the average marginal effect for each draw.</li>
-      <li>The 2.5th and 97.5th percentiles are the 95% interval.</li>
+      <li class="frag">Draw coefficient vectors from their estimated sampling distribution.</li>
+      <li class="frag">Recompute the average marginal effect for each draw.</li>
+      <li class="frag">The 2.5th and 97.5th percentiles are the 95% interval.</li>
     </ul>
     <pre class="code"><code class="language-python">U.contrast(f, b, "household_size",
            low=lambda x: x, high=lambda x: x + 1,
            scale="m3", by="tariff_band")</code></pre>
   </div>
-  <aside class="notes"><p>This is the course-provided function. The same idea is behind the delta method that marginaleffects uses by default; the stretch item compares them on the log scale, where both give the band slopes. In R: marginaleffects::avg_comparisons.</p></aside>
+  <aside class="notes"><p>Lab 1.4, step 4. The call shows first; one press per step of what it does inside. Before press 3, ask which percentiles make a 95% interval.</p><p>This is the course-provided function. The same idea is behind the delta method that marginaleffects uses by default; the stretch item compares them on the log scale, where both give the band slopes. In R: marginaleffects::avg_comparisons.</p></aside>
 </section>
 
 <section class="slide" id="ame-bands" data-lo="LO1" data-label="Effects by band">
-  <div class="kicker">Lab 1.4, step 5</div>
+  <div class="kicker">Effects by band</div>
   <h2>One more person goes with 1.6 m³ more on social and 5.0 m³ more on villa</h2>
   <div class="figure">
 <!--FIG:ame_bands-->
@@ -580,25 +583,25 @@ def simulate(X, p, gen):
 <text x="528.5" y="165.0" font-size="14" fill="var(--muted)">5.0 (4.8 to 5.2)</text>
 </svg>
 <!--/FIG:ame_bands-->
-    <div class="caption">Average marginal effect of household size by band, m³ a month, with 95% intervals. Lab 1.4, 40,000 bills.</div>
+    <div class="caption">Average marginal effect of one more person by band, m³ a month, 95% intervals.</div>
   </div>
-  <aside class="notes"><p>Social 1.59 (1.52 to 1.67), standard 2.33 (2.27 to 2.39), villa 5.03 (4.84 to 5.20). This table, matched to the reference within 0.05, is the evidence of LO1. The ratio villa to social is above three, while the percentages differ by less than two to one.</p></aside>
+  <aside class="notes"><p>Lab 1.4, step 5, on 40,000 bills. A result to read, no presses. Social 1.59 (1.52 to 1.67), standard 2.33 (2.27 to 2.39), villa 5.03 (4.84 to 5.20). This table, matched to the reference within 0.05, is the evidence of LO1. The ratio villa to social is above three, while the percentages differ by less than two to one.</p></aside>
 </section>
 
 <section class="slide" id="describe-not-cause" data-lo="LO1 LO6" data-label="Writing it">
   <div class="kicker">The sentence</div>
   <h2>Write the effect as a comparison of households, not as what a tariff does</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Supported</h4><p class="small mb0">"Among billed villa households, one more person goes with about 5.0 m³ more a month (95% interval 4.8 to 5.2)."</p></div>
-    <div class="card c-coral"><h4>Not supported</h4><p class="small mb0">"The social tariff halves the water each extra person uses."</p></div>
+    <div class="card c-teal frag"><h4>Supported</h4><p class="small mb0">"Among billed villa households, one more person goes with about 5.0 m³ more a month (95% interval 4.8 to 5.2)."</p></div>
+    <div class="card c-coral frag"><h4>Not supported</h4><p class="small mb0">"The social tariff halves the water each extra person uses."</p></div>
   </div>
-  <div class="callout warn mt"><b>The course rule.</b> Bands are tied to income and housing. No coefficient is presented as a tariff's effect on poorer households.</div>
-  <aside class="notes"><p>Return to claim 1 of lab 1.1. The second card turns a difference between groups of households into a claim about what the tariff does to families. Ask the room to rewrite it: "Social-tariff households with one more person use about 1.6 m³ more a month; villa households about 5.0."</p></aside>
+  <div class="callout warn mt frag"><b>The course rule.</b> Bands are tied to income and housing. No coefficient is presented as a tariff's effect on poorer households.</div>
+  <aside class="notes"><p>Ask the room to write the villa sentence for the planner before press 1. Press 1: a supported sentence. Press 2: one that is not; ask what is wrong with it before press 3. Press 3: the course rule.</p><p>Return to claim 1 of lab 1.1. The second card turns a difference between groups of households into a claim about what the tariff does to families. Ask the room to rewrite it: "Social-tariff households with one more person use about 1.6 m³ more a month; villa households about 5.0."</p></aside>
 </section>
 
 <section class="slide" id="check-interaction" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
-  <h2>What is the villa effect of one more person?</h2>
+  <h2>How many m³ go with one more person in a villa?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">In a model of log consumption with a band-by-size interaction, the size coefficient is 0.096 and the villa-by-size term is 0.019. The planner asks how many more cubic metres a month go with one more person in villa households. What do you report?</p>
     <div class="opts">
@@ -620,16 +623,16 @@ def simulate(X, p, gen):
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Question first</h4><p class="small mb0">Name the use and write the estimand before choosing terms.</p></div>
-    <div class="card c-coral"><h4>Fake data first</h4><p class="small mb0">Recover a planted model before trusting a fit on real data.</p></div>
-    <div class="card c-purple"><h4>Answer on the reader's scale</h4><p class="small mb0">Turn coefficients into m³ with an interval, averaged over the households asked about.</p></div>
+    <div class="card c-teal frag"><h4>Question first</h4><p class="small mb0">Name the use and write the estimand before choosing terms.</p></div>
+    <div class="card c-coral frag"><h4>Fake data first</h4><p class="small mb0">Recover a planted model before trusting a fit on real data.</p></div>
+    <div class="card c-purple frag"><h4>Answer on the reader's scale</h4><p class="small mb0">Turn coefficients into m³ with an interval, averaged over the households asked about.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for one sentence of today's AME table written for the planner. Collect two aloud and check them for causal words.</p></aside>
+  <aside class="notes"><p>Ask the room for the day's three lessons before pressing; each press shows one.</p><p>Ask each participant for one sentence of today's AME table written for the planner. Collect two aloud and check them for causal words.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 2: Generalised linear models</h2>
-  <p class="lead">Late payment as a probability, leak reports as counts with pipe length as exposure. Finish any lab of today at home; each starts from the supplied files.</p>
-  <aside class="notes"><p>Nothing to install. Those who skipped the pre-work should run P0 tonight: it is about two hours on simple regression.</p></aside>
+  <h2 data-noterm>Day 2: Generalised linear models</h2>
+  <p class="lead">Late payment as a probability, leak reports as counts on pipes of different lengths.</p>
+  <aside class="notes"><p>Finish any lab of today at home; each starts from the supplied files. Nothing to install. Those who skipped the pre-work should run P0 tonight: it is about two hours on simple regression.</p></aside>
 </section>
