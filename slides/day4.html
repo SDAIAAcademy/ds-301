@@ -121,13 +121,13 @@
 
 <section class="slide" id="interval-changes" data-lo="LO4" data-label="The interval">
   <div class="kicker">The honest interval</div>
-  <h2>From "certainly about 8% less" to "somewhere between 15% less and no difference"</h2>
+  <h2>The programme's interval, naive and clustered by district</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Naive</h4><p class="small mb0">−8.3% to −7.2%. A planner would budget on it.</p></div>
     <div class="card c-teal frag"><h4>Clustered by district</h4><p class="small mb0">−15.3% to +0.5%. A planner would ask for more districts or a trial.</p></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Reporting the naive interval for a district-level policy is the most common error in utility analyses: the precision of 40,000 rows for a question that 30 districts answer.</div>
-  <aside class="notes"><p>Lab 4.1, step 3. Ask what a planner would do with the naive interval. Press 1: the clustered one. Press 2: the common error.</p><p>The generator's true programme value is −6% (−0.06 on the log scale): outside the naive interval, inside the clustered one.</p></aside>
+  <aside class="notes"><p>Lab 4.1, step 3. The naive interval shows first; ask how wide the clustered one will be. Press 1: from "certainly about 8% less" to "somewhere between 15% less and no difference". Press 2: the common error.</p><p>The generator's true programme value is −6% (−0.06 on the log scale): outside the naive interval, inside the clustered one.</p></aside>
 </section>
 
 <section class="slide" id="check-cluster" data-lo="LO4">
@@ -199,7 +199,7 @@
 
 <section class="slide" id="finished-only-bias" data-lo="LO2" data-label="Finished lifetimes">
   <div class="kicker">Finished lifetimes only</div>
-  <h2>Averaging only the finished lifetimes is biased: a late install can only finish early</h2>
+  <h2>Why do the latest installs show the shortest lifetimes?</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Installed in</th><th class="num">Longest possible follow-up</th><th class="num">Median week of the faults seen</th></tr>
@@ -209,11 +209,11 @@
     </table>
     <ul class="bullets">
       <li class="frag" data-frag="b">A fault is only recorded if it comes before the reading.</li>
-      <li class="frag" data-frag="b">So every finished lifetime is shorter than its meter's follow-up.</li>
+      <li class="frag" data-frag="b">So every finished lifetime is shorter than its meter's follow-up: averaging only them is biased.</li>
       <li class="frag">Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 4.2, step 2. Ask why the latest installs show the shortest lifetimes. Press 1: the reason. Press 2: the size of the error for make A.</p><p>The three cohorts are the same meters, built the same way; only the length of follow-up differs, and the median of the faults seen falls with it. That is the bias, and it does not shrink with more meters: a larger pilot read at the same cutoff gives the same wrong answer more precisely. The same trap appears in any "average time to" question with an open end: time to churn, time to repay, time to a repeat fault.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 2. Ask the heading's question. Press 1: the reason; a late install can only finish early. Press 2: the size of the error for make A.</p><p>The three cohorts are the same meters, built the same way; only the length of follow-up differs, and the median of the faults seen falls with it. That is the bias, and it does not shrink with more meters: a larger pilot read at the same cutoff gives the same wrong answer more precisely. The same trap appears in any "average time to" question with an open end: time to churn, time to repay, time to a repeat fault.</p></aside>
 </section>
 
 <section class="slide" id="kaplan-meier" data-lo="LO2" data-label="Kaplan-Meier">
@@ -229,11 +229,11 @@
     </table>
     <ul class="bullets">
       <li class="frag" data-frag="b">A censored meter counts as at risk until it leaves, then drops out without a step.</li>
-      <li class="frag">These steps make the <dfn data-term="Kaplan-Meier curve|Kaplan-Meier">Kaplan-Meier curve</dfn>; its median is the first week it reaches 0.5: week 30.</li>
+      <li class="frag">These steps make the <dfn data-term="Kaplan-Meier curve|Kaplan-Meier">Kaplan-Meier curve</dfn>, an estimate of the share still working at each week: the <dfn>survival curve</dfn>. Its median is the first week it reaches 0.5: week 30.</li>
       <li class="frag">A curve that never reaches 0.5 has no median yet: say so.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 4.2, step 3. Press 1: the second row with the rule for censored meters. Press 2: the last two rows. Press 3: the curve's name and its median. Press 4: when there is no median. Work the second row aloud: M2 left at week 9 still working, so at week 12 six meters are at risk, not seven. The lab's km_table does exactly this for 1,200 meters and checks the result against statsmodels (SurvfuncRight); in R the same table comes from survival::survfit.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 3. Press 1: the second row with the rule for censored meters. Press 2: the last two rows. Press 3: the curve's name, what it estimates, and its median. Press 4: when there is no median. Work the second row aloud: M2 left at week 9 still working, so at week 12 six meters are at risk, not seven. The lab's km_table does exactly this for 1,200 meters and checks the result against statsmodels (SurvfuncRight); in R the same table comes from survival::survfit.</p></aside>
 </section>
 
 <section class="slide" id="km-curves" data-lo="LO2" data-label="Two curves">
@@ -408,14 +408,14 @@
   <h2><dfn>Ridge</dfn> shrinks every coefficient a little and keeps them all</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Least squares plus a <dfn>penalty</dfn>: a cost on the sum of squared coefficients.</li>
+      <li>Least squares plus a penalty, a cost on the sum of squared coefficients (L2). A penalty on a fit is <dfn>regularisation</dfn>.</li>
       <li class="frag">Correlated predictors share the weight between them.</li>
       <li class="frag">Standardise first, so one penalty treats all alike.</li>
     </ul>
     <div class="stat frag"><div class="big">120</div><div class="lbl">nonzero coefficients at the penalty that predicts best, 34.6</div></div>
   </div>
   <div class="callout recap mt"><b>Recap.</b> <dfn>Cross-validation</dfn> fits on part of the data and scores on the held-out rest, to choose a setting such as the penalty.</div>
-  <aside class="notes"><p>Lab 4.3, step 2. Press 1: correlated predictors. Press 2: standardise. Press 3: all 120 kept, at the penalty chosen by cross-validation, the recap line.</p><p>RidgeCV uses efficient leave-one-out cross-validation by default. In R: glmnet with alpha = 0. Ridge predicts well with correlated predictors and does not select.</p></aside>
+  <aside class="notes"><p>Lab 4.3, step 2. The recap line shows from the start; read it after the first bullet. Press 1: correlated predictors. Press 2: standardise. Press 3: all 120 kept, at the penalty chosen by cross-validation.</p><p>RidgeCV uses efficient leave-one-out cross-validation by default. In R: glmnet with alpha = 0. Ridge predicts well with correlated predictors and does not select.</p></aside>
 </section>
 
 <section class="slide" id="lasso" data-lo="LO5" data-label="Lasso">
@@ -423,13 +423,13 @@
   <h2>The <dfn>lasso</dfn> sets coefficients to zero: one fit selects 27 of 120 predictors</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A penalty on the sum of absolute coefficients.</li>
+      <li class="frag">A penalty on the sum of absolute coefficients (L1).</li>
       <li class="frag">Cross-validation picks the penalty that predicts best.</li>
       <li class="frag">That penalty is chosen for prediction, not to find the true predictors.</li>
     </ul>
     <div class="card c-coral frag"><h4>Correlated groups</h4><p class="small mb0">The twelve lag months are correlated at about 0.9. The lasso picks some of a group and drops the rest, almost at random.</p></div>
   </div>
-  <aside class="notes"><p>Lab 4.3, step 3. Ask how ridge's penalty differs from this one. Press 1 and 2: how the penalty is chosen and what for. Press 3: correlated groups.</p><p>LassoCV with 5 folds. In R: cv.glmnet with alpha = 1. The generator uses 8 predictors; one lasso fit selects 27, so about 19 are noise that helped the prediction slightly in this sample.</p></aside>
+  <aside class="notes"><p>Lab 4.3, step 3. Ask how this penalty must differ from ridge's to set coefficients to zero. Press 1: absolute values. Press 2 and 3: how the penalty is chosen and what for. Press 4: correlated groups.</p><p>LassoCV with 5 folds. In R: cv.glmnet with alpha = 1. The generator uses 8 predictors; one lasso fit selects 27, so about 19 are noise that helped the prediction slightly in this sample.</p></aside>
 </section>
 
 <section class="slide" id="selection" data-lo="LO5" data-label="Stability">

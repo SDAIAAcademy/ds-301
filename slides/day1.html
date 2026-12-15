@@ -116,7 +116,7 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A fit always returns numbers, with intervals, whatever the code does.</li>
-      <li class="frag"><dfn>Fake data</dfn> reverse it: outcomes simulated from coefficients <b>you choose</b>, then fitted and compared.</li>
+      <li class="frag">Fake data reverse it: outcomes simulated from coefficients <b>you choose</b>, then fitted and compared.</li>
       <li class="frag">A miss means the code, the model or the design is wrong.</li>
     </ul>
     <div class="card c-teal frag"><h4>In the lab</h4><p class="small mb0">The 40,000 real households keep size, band and temperature; only consumption is simulated, from a model you write.</p></div>
@@ -284,7 +284,7 @@ def simulate(X, p, gen):
   <h2>Where does a straight temperature term go wrong?</h2>
   <div class="figure">
 <!--FIG:resid_pattern-->
-<svg viewBox="0 0 720 400" role="img" aria-label="Mean residual by two-degree temperature bin: the straight-line model is too low at both ends and too high in the middle, by up to 0.26 on the log scale; the spline&#x27;s residuals stay near zero">
+<svg viewBox="0 0 720 400" role="img" aria-label="Mean residual by two-degree temperature bin: the straight-line model is too low at both ends and too high in the middle, by up to 0.26 on the log scale; with a curved term the residuals stay near zero">
 <rect x="70" y="20" width="630" height="330" fill="none" stroke="var(--line)"/>
 <line x1="70" x2="700" y1="334.3" y2="334.3" stroke="var(--line)" stroke-dasharray="3 4"/>
 <text x="62" y="339.3" text-anchor="end" font-size="14" fill="var(--muted)">-0.1</text>
@@ -342,7 +342,7 @@ def simulate(X, p, gen):
 <circle cx="627.3" cy="249.4" r="5" fill="var(--teal)" fill-opacity="1.0"/>
 <circle cx="675.8" cy="259.5" r="5" fill="var(--teal)" fill-opacity="1.0"/>
 <text x="433.5" y="82.9" text-anchor="end" font-size="15" fill="var(--coral)">straight temperature term</text>
-<text x="506.2" y="302.9" text-anchor="start" font-size="15" fill="var(--teal)">spline, 5 df</text>
+<text x="506.2" y="302.9" text-anchor="start" font-size="15" fill="var(--teal)">curved term</text>
 </svg>
 <!--/FIG:resid_pattern-->
     <div class="caption">Mean residual in each two-degree bin, 40,000 bills.</div>
@@ -443,7 +443,7 @@ def simulate(X, p, gen):
 
 <section class="slide" id="skewed-predictor" data-lo="LO1" data-label="A skewed predictor">
   <div class="kicker">Transforming a predictor</div>
-  <h2>A floor area from 15 to 1,324 m² goes into the model as its log</h2>
+  <h2>A floor area from 15 to 1,324 m²: how should it enter the model?</h2>
   <div class="cols cols-2">
     <div class="cols cols-2">
       <div class="stat"><div class="big">126 m²</div><div class="lbl">median floor area, 500 shops and offices</div></div>
@@ -590,7 +590,7 @@ def simulate(X, p, gen):
 
 <section class="slide" id="describe-not-cause" data-lo="LO1 LO6" data-label="Writing it">
   <div class="kicker">The sentence</div>
-  <h2>Write the effect as a comparison of households, not as what a tariff does</h2>
+  <h2>The villa effect in one sentence for the planner</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Supported</h4><p class="small mb0">"Among billed villa households, one more person goes with about 5.0 m³ more a month (95% interval 4.8 to 5.2)."</p></div>
     <div class="card c-coral frag"><h4>Not supported</h4><p class="small mb0">"The social tariff halves the water each extra person uses."</p></div>

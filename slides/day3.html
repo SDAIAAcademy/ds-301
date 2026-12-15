@@ -42,21 +42,20 @@
 
 <section class="slide" id="check-before-trust" data-lo="LO3" data-label="Check before trust">
   <div class="kicker">The habit</div>
-  <h2>A fit that converged has passed no check at all</h2>
+  <h2>Every model the previous analyst left runs, converges and prints sensible-looking coefficients</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Every one of the previous analyst's models runs, converges and prints sensible-looking coefficients.</li>
-      <li class="frag">Checks compare what the model implies with what the data show.</li>
+      <li class="frag">Converging is not a check: checks compare what the model implies with what the data show.</li>
       <li class="frag">Each check targets one assumption: the form of a term, single units, the distribution, the structure.</li>
     </ul>
     <div class="card c-coral frag"><h4>The log</h4><p class="small mb0">Problem, evidence, fix. One line per problem, with numbers. It is the diagnostics section of the capstone, which carries 30% of its rubric.</p></div>
   </div>
-  <aside class="notes"><p>Ask: "the model converged; what does that tell you?" Press 1: what a check compares. Press 2: one check per assumption, the day's four tools. Press 3: the log each check writes.</p><p>Point to the capstone rubric: diagnostics is the largest criterion, 30 of 100. The log format of today is what the assessors expect there.</p></aside>
+  <aside class="notes"><p>Ask: "the models converged; what does that tell you?" Press 1: nothing about the model; what a check compares. Press 2: one check per assumption, the day's four tools. Press 3: the log each check writes.</p><p>Point to the capstone rubric: diagnostics is the largest criterion, 30 of 100. The log format of today is what the assessors expect there.</p></aside>
 </section>
 
 <section class="slide" id="raw-residuals" data-lo="LO3" data-label="Raw residuals">
-  <div class="kicker">Residuals of a yes-or-no model</div>
-  <h2>Raw residuals of a yes-or-no model make two bands, whatever the model</h2>
+  <div class="kicker">Checking a logistic model</div>
+  <h2>Raw residuals of a yes-or-no model, plotted against a predictor</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A late bill leaves 1 − p; an on-time bill leaves −p.</li>
@@ -65,7 +64,7 @@
     </ul>
     <div class="card c-teal frag"><h4>Average them</h4><p class="small mb0"><dfn data-term="binned residuals|binned residual">Binned residuals</dfn>: sort by a predictor, cut into 20 bins, plot each bin's mean residual with a ±2 SE band. About one bin in 20 falls outside when the form is right.</p></div>
   </div>
-  <aside class="notes"><p>Lab 3.1, step 2. Ask what residuals a 0/1 outcome can leave. Press 1: two bands, whatever the model. Press 2: only averages carry information. Press 3: the binned residual plot.</p><p>The binned residual plot is from Gelman and Hill, and appears in Regression and Other Stories. The band is 2·√(p̄(1 − p̄)/n) for each bin. U.binned_residuals computes it; a predictor with few values gets one bin per value.</p></aside>
+  <aside class="notes"><p>Lab 3.1, step 2. The first line shows first; ask what these residuals look like against any predictor. Press 1: two bands, whatever the model. Press 2: only averages carry information. Press 3: the binned residual plot.</p><p>The binned residual plot is from Gelman and Hill, and appears in Regression and Other Stories. The band is 2·√(p̄(1 − p̄)/n) for each bin. U.binned_residuals computes it; a predictor with few values gets one bin per value.</p></aside>
 </section>
 
 <section class="slide" id="binned-plot" data-lo="LO3" data-label="The bill term">
@@ -166,8 +165,8 @@
 </section>
 
 <section class="slide" id="per-predictor" data-lo="LO3" data-label="One plot per predictor">
-  <div class="kicker">Why per predictor</div>
-  <h2>Plot against each predictor; the fitted probability alone can hide the problem</h2>
+  <div class="kicker">Where to bin</div>
+  <h2>Binned residuals against each predictor and against the fitted probability</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">7</div><div class="lbl">bins outside, against the bill</div></div>
     <div class="stat frag" data-frag="b"><div class="big">0</div><div class="lbl">against household size</div></div>
@@ -311,7 +310,7 @@
 </section>
 
 <section class="slide" id="dont-just-drop" data-lo="LO3" data-label="Trace, then decide">
-  <div class="kicker">Trace, then decide</div>
+  <div class="kicker">Three unusual districts</div>
   <h2>Without the three, the age slope turns positive; but first ask what each district is</h2>
   <div class="flow">
     <div class="step c-coral"><b>D08, D21</b>Kilometres a tenth of the segment table's: keyed in tens of km</div>
@@ -327,8 +326,8 @@
 </section>
 
 <section class="slide" id="aggregation-loses" data-lo="LO3" data-label="Thirty points or 1,200">
-  <div class="kicker">A better model</div>
-  <h2>A model of 30 district averages throws away what 1,200 segments know</h2>
+  <div class="kicker">Choosing the data</div>
+  <h2>Two ways to answer the network engineer: 30 district averages or 1,200 segments</h2>
   <div class="cols cols-2">
     <div class="card c-coral frag"><h4>District averages</h4><p class="small mb0">30 points; one keying error reverses a slope; age and pressure barely vary between districts.</p></div>
     <div class="card c-teal frag"><h4>Segment level</h4><p class="small mb0">1,200 rows with their own age and pressure; the count model of Day 2, with exposure and the right family.</p></div>
@@ -365,12 +364,12 @@
   <h2>If the model is right, data simulated from it look like the data you have</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Fit</b>the model to the data</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Simulate</b>1,000 <dfn data-term="replicate">replicate</dfn> data sets: new outcomes drawn from the fit</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Simulate</b>1,000 replicate data sets: new outcomes drawn from the fit</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Compute</b>a statistic that matters, in each</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Compare</b>with the observed value</div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>Day 1 in reverse.</b> Fake data checked the method; these replicates check the model against the data.</div>
-  <aside class="notes"><p>This is a posterior predictive check in its simplest form, as in Regression and Other Stories, here without Bayesian machinery: the fitted coefficients are taken as known (the stretch item adds their uncertainty).</p></aside>
+  <aside class="notes"><p>Step 1 shows first. Press 1: simulate replicates from the fit. Press 2: compute a statistic in each. Before press 3 ask how this differs from Day 1's fake data. Press 3: compare with the observed value, and Day 1 in reverse.</p><p>This is a posterior predictive check in its simplest form, as in Regression and Other Stories, here without Bayesian machinery: the fitted coefficients are taken as known (the stretch item adds their uncertainty).</p></aside>
 </section>
 
 <section class="slide" id="choose-statistic" data-lo="LO3" data-label="Choose the statistic">
@@ -525,13 +524,13 @@
 
 <section class="slide" id="zero-inflation" data-lo="LO3" data-label="Before a fancier model">
   <div class="kicker">The next model</div>
-  <h2>Reach for a model of extra zeros only when the simpler one fails the check</h2>
+  <h2>36.4% of segments had no leak: more zeros than the Poisson model allows</h2>
   <ul class="bullets">
-    <li>Excess zeros against a Poisson model are often just overdispersion.</li>
+    <li class="frag">Excess zeros against a Poisson model are often just overdispersion.</li>
     <li class="frag">Here the negative binomial reproduces both the zeros and the largest count.</li>
-    <li class="frag">A <dfn data-term="zero-inflated model">zero-inflated model</dfn> adds units that can only be zero, and needs that story: mains that cannot leak at all.</li>
+    <li class="frag">A <dfn data-term="zero-inflated model">zero-inflated model</dfn> adds units that can only be zero; use one only when the simpler model fails the check, and with that story: mains that cannot leak at all.</li>
   </ul>
-  <aside class="notes"><p>Ask: "more zeros than the Poisson allows: do we need a new model?" Press 1: not here. Press 2: what the model would add, and the story it needs.</p><p>Zero-inflated and hurdle models are outside this course's entry; mention them by name only. The check of this session is how you would know you needed one.</p></aside>
+  <aside class="notes"><p>Ask: "do we need a new model for the zeros?" Press 1: often not. Press 2: not here. Press 3: what the model would add, when to use it, and the story it needs.</p><p>Zero-inflated and hurdle models are outside this course's entry; mention them by name only. The check of this session is how you would know you needed one.</p></aside>
 </section>
 
 <section class="slide" id="check-simulation" data-lo="LO3">
@@ -579,18 +578,18 @@
 
 <section class="slide" id="separation-table" data-lo="LO3" data-label="The cross-table">
   <div class="kicker">The cross-table</div>
-  <h2>Every one of the 2,622 bills with a notice was late: the notice follows the outcome</h2>
-  <p class="lead frag">A predictor that splits the outcome perfectly causes <dfn>separation</dfn>: its coefficient runs off towards infinity.</p>
+  <h2>The disconnection notice against late payment, bill by bill</h2>
+  <p class="lead frag">All 2,622 bills with a notice were late. A predictor that splits the outcome perfectly causes <dfn>separation</dfn>: its coefficient runs off towards infinity.</p>
   <div class="cols cols-2">
     <table class="t">
       <tr><th>notice_sent</th><th class="num">on time</th><th class="num">late</th></tr>
       <tr><td>0</td><td class="num">31,406</td><td class="num">5,972</td></tr>
       <tr class="hl"><td>1</td><td class="num">0</td><td class="num">2,622</td></tr>
     </table>
-    <div class="card c-coral frag"><h4>The repair</h4><p class="small mb0">Remove it. A disconnection notice is sent after a bill is 30 days late: a consequence of the outcome cannot predict it.</p></div>
+    <div class="card c-coral frag"><h4>The repair</h4><p class="small mb0">Remove it. A disconnection notice is sent after a bill is 30 days late: it comes after the outcome, so it cannot be used to predict it.</p></div>
   </div>
   <div class="callout note mt frag"><b>When the separating variable is legitimate</b> (a rare category with no late bills), use a fit that shrinks the coefficient, such as Firth's method, and say so.</div>
-  <aside class="notes"><p>Lab 3.4, step 2. The table shows first: ask the room to find the empty cell. Press 1: the name of the problem. Press 2: the repair here. Press 3: the repair when the variable belongs in the model. The empty cell is the diagnosis. Without the notice, the largest standard error is 0.18. The stretch item fits it with a penalty: the coefficient becomes finite (7.6), and the flag is still a consequence of the outcome. Penalties fix arithmetic, not logic.</p></aside>
+  <aside class="notes"><p>Lab 3.4, step 2. The table shows first: ask the room to find the empty cell. Press 1: the empty cell and the name of the problem. Press 2: the repair here. Press 3: the repair when the variable belongs in the model. The empty cell is the diagnosis. Without the notice, the largest standard error is 0.18. The stretch item fits it with a penalty: the coefficient becomes finite (7.6), and the flag is still a consequence of the outcome. Penalties fix arithmetic, not logic.</p></aside>
 </section>
 
 <section class="slide" id="funnel" data-lo="LO3" data-label="The funnel">
@@ -667,7 +666,7 @@
     <tr class="hl"><td>villa band</td><td class="num">16.06</td><td class="num">0.134</td><td class="num">0.187</td><td class="num">1.40</td></tr>
   </table>
   <p class="lead mt frag">Not always wider: the social band sits where the spread is small, so its robust error is smaller.</p>
-  <aside class="notes"><p>Lab 3.4, step 4. Ask which ratio will be below 1 before the press. Press 1: the social band, and why.</p><p>HC3 is the default to reach for with a funnel; in statsmodels fit(cov_type="HC3"), in R sandwich::vcovHC(type = "HC3"). Here it is one line of the log.</p></aside>
+  <aside class="notes"><p>Lab 3.4, step 4. Ask why one ratio is below 1 before the press. Press 1: the social band sits where the spread is small.</p><p>HC3 is the default to reach for with a funnel; in statsmodels fit(cov_type="HC3"), in R sandwich::vcovHC(type = "HC3"). Here it is one line of the log.</p></aside>
 </section>
 
 <section class="slide" id="the-log" data-lo="LO3" data-label="The diagnosis log">
@@ -695,7 +694,7 @@
       <div class="opt" data-why="Treats a structural problem as a sampling one that more data would solve">The sample is too small; collect more months</div>
       <div class="opt" data-why="Uses robust errors for a problem of the estimate itself">Use HC3 standard errors and keep the term</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A huge coefficient with a huge standard error points to separation; a flag created by the outcome cannot predict it, so no estimation method rescues it.</div>
+    <div class="callout tip why"><b>Why.</b> A huge coefficient with a huge standard error points to separation; a flag that comes after the outcome cannot be used to predict it, so no estimation method rescues it.</div>
   </div>
   <aside class="notes"><p>Answer: B. A flag recorded only after the outcome is also leakage in a predictive model; depth on leakage is in AE-201.</p></aside>
 </section>

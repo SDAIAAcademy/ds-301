@@ -47,7 +47,7 @@
 
 <section class="slide" id="lpm-breaks" data-lo="LO2" data-label="Where the line breaks">
   <div class="kicker">A straight line for a flag</div>
-  <h2>Fit a straight line to the late flag: what does it predict for autopay bills?</h2>
+  <h2>A straight line fitted to the late flag, and its predictions for autopay bills</h2>
   <p class="lead">A straight line fitted to a 0/1 outcome is a <dfn>linear probability model</dfn>.</p>
   <div class="cols cols-3">
     <div class="stat frag"><div class="big">−25 points</div><div class="lbl">autopay, the same for every bill</div></div>
@@ -55,12 +55,12 @@
     <div class="stat frag" data-frag="b"><div class="big">−0.098</div><div class="lbl">the lowest predicted probability</div></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> A line subtracts the same 25 points from a bill at 30% and from a bill at 4%. The second has nothing left to lose.</div>
-  <aside class="notes"><p>Lab 2.1, steps 2 and 3. Ask the heading's question first. Each coefficient of this model is a difference in points. Press 1: autopay takes 25 points off every bill. Press 2: 4,369 predictions below zero, the lowest −0.098. Press 3: why.</p><p>Lab 2.1 solution run: linear probability model of late on bill, autopay, band, past late payments and size. One prediction is also above 1 (1.096). The logistic predictions run from 0.016 to 0.975.</p></aside>
+  <aside class="notes"><p>Lab 2.1, steps 2 and 3. Ask what the line will predict for autopay bills before any press. Each coefficient of this model is a difference in points. Press 1: autopay takes 25 points off every bill. Press 2: 4,369 predictions below zero, the lowest −0.098. Press 3: why.</p><p>Lab 2.1 solution run: linear probability model of late on bill, autopay, band, past late payments and size. One prediction is also above 1 (1.096). The logistic predictions run from 0.016 to 0.975.</p></aside>
 </section>
 
 <section class="slide" id="logit-link" data-lo="LO2" data-label="The logit">
   <div class="kicker">A scale without bounds</div>
-  <h2>Which scale lets a straight line run on forever while p stays between 0 and 1?</h2>
+  <h2>A scale on which a straight line can run on forever while the probability p stays between 0 and 1</h2>
   <table class="t">
     <tr><th>p</th><td class="num">0.04</td><td class="num">0.20</td><td class="num">0.50</td><td class="num">0.80</td><td class="num">0.96</td></tr>
     <tr class="frag"><th>log(p / (1 − p))</th><td class="num">−3.2</td><td class="num">−1.4</td><td class="num">0</td><td class="num">1.4</td><td class="num">3.2</td></tr>
@@ -70,12 +70,12 @@
     <li class="frag">One step on it moves p most near 0.5 and least near 0 or 1.</li>
     <li class="frag">A straight line on the logit scale is the <dfn data-term="logistic model|logistic regression">logistic model</dfn>.</li>
   </ul>
-  <aside class="notes"><p>Ask the heading's question; let the room suggest transforming p. Press 1: log(p / (1 − p)) for five values; ask what it does as p nears 1. Press 2: the name, and its range. Press 3: equal steps move p by different amounts, which is why autopay's points differ by household in session 2. Press 4: the logistic model.</p><p>Write it on the board: log(p / (1 − p)) = β₀ + β·x, so p = 1 / (1 + e^(−η)) with η = β₀ + β·x. The values are rounded: logit(0.04) = −3.18, logit(0.2) = −1.39. In R: glm(family = binomial).</p></aside>
+  <aside class="notes"><p>Ask which scale would do it; let the room suggest transforming p. Press 1: log(p / (1 − p)) for five values; ask what it does as p nears 1. Press 2: the name, and its range. Press 3: equal steps move p by different amounts, which is why autopay's points differ by household in session 2. Press 4: the logistic model.</p><p>Write it on the board: log(p / (1 − p)) = β₀ + β·x, so p = 1 / (1 + e^(−η)) with η = β₀ + β·x. The values are rounded: logit(0.04) = −3.18, logit(0.2) = −1.39. In R: glm(family = binomial).</p></aside>
 </section>
 
 <section class="slide" id="family-from-outcome" data-lo="LO2" data-label="Family and link">
   <div class="kicker">One recipe for every outcome</div>
-  <h2>What do a flag, a count and log m³ each need from a model?</h2>
+  <h2>A flag, a count and log m³ each need their own kind of model</h2>
   <ul class="bullets">
     <li class="frag">A <dfn>family</dfn>: the outcome's distribution, chosen from what the outcome is.</li>
     <li class="frag">A <dfn>link</dfn>: the scale on which the outcome's mean is a straight line.</li>
@@ -86,13 +86,13 @@
     <tr class="hl"><td>late or not</td><td>binomial</td><td>logit</td><td>a difference on the logit scale</td></tr>
     <tr><td>leaks on a segment</td><td>Poisson</td><td>log</td><td>a difference in log rate</td></tr>
   </table>
-  <p class="lead mt frag">Family and link make a <dfn data-term="generalised linear model|GLM">generalised linear model</dfn> (GLM): straight on the link scale; curved, and bounded, on the outcome's scale.</p>
+  <p class="lead mt frag">Family and link make a <dfn data-term="generalised linear model|GLM">generalised linear model</dfn> (GLM): straight on the link scale; for a flag or a count, curved and bounded on the outcome's scale.</p>
   <aside class="notes"><p>Ask what changed between Day 1's model and the logistic model: the distribution of the outcome and the scale of the line. Press 1: the family. Press 2: the link. Press 3: the three outcomes of the course; Day 1's model is the normal family with the identity link. Press 4: the name for the pair.</p><p>The point to stress: the family is chosen from what the outcome is (a flag, a count), before looking at any fit. Session 4 adds a second family for counts.</p></aside>
 </section>
 
 <section class="slide" id="decile-plot" data-lo="LO2" data-label="By decile">
   <div class="kicker">Checking the predictions</div>
-  <h2>Grouped by decile of the prediction, which model matches the observed late rate?</h2>
+  <h2>Group the bills by decile of the prediction and compare with the observed late rate</h2>
   <div class="cols cols-32">
     <div class="figure">
 <!--FIG:deciles-->
@@ -163,12 +163,12 @@
       <li class="frag">Largest gap: 6.9 points for the line, 2.4 for the logistic model.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.1, step 5. Ask the heading's question with the plot on screen. Press 1: the middle. Press 2: the lowest decile, where the line goes below zero. Press 3: the answer, the largest gap of each model.</p><p>This is a calibration plot, also taught in AE-201 (calibration of predicted probabilities); here it is a model check, not a model-selection device. The stretch item shows that the logistic model's average autopay difference is also −25 points: the line gets the average right and the individual bills wrong.</p></aside>
+  <aside class="notes"><p>Lab 2.1, step 5. With the plot on screen, ask which model matches the observed rate. Press 1: the middle. Press 2: the lowest decile, where the line goes below zero. Press 3: the answer, the largest gap of each model.</p><p>This is a calibration plot, also taught in AE-201 (calibration of predicted probabilities); here it is a model check, not a model-selection device. The stretch item shows that the logistic model's average autopay difference is also −25 points: the line gets the average right and the individual bills wrong.</p></aside>
 </section>
 
 <section class="slide" id="when-lpm-ok" data-lo="LO2" data-label="When a line will do">
   <div class="kicker">A fair hearing</div>
-  <h2>A linear probability model can describe one average difference, not probabilities</h2>
+  <h2>The straight line on the late flag, judged by its use</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Acceptable</h4><p class="small mb0">Predictions stay inside 0.1 to 0.9, and the question is one average difference, read as points.</p></div>
     <div class="card c-coral frag"><h4>Not acceptable</h4><p class="small mb0">Predicting a bill's probability, ranking households near the bounds, or any rare outcome.</p></div>
@@ -366,7 +366,7 @@
     <div class="arrow frag" data-frag="d">→</div>
     <div class="step c-coral frag" data-frag="d"><b>Rate</b>leaks per kilometre-year</div>
   </div>
-  <aside class="notes"><p>Lab 2.3, step 2. Press once per step: length, then time, then their product, then the rate a count becomes. The exposure is what the count would grow with if nothing else changed. Other exposures: customers for complaints, meter-days for faults, kilometres driven for accidents. In the capstone brief C1, complaints are counted per district-month and the exposure is the number of customers.</p></aside>
+  <aside class="notes"><p>Lab 2.3, step 2. Length shows first. Press 1: time. Press 2: their product. Press 3: the rate a count becomes. The exposure is what the count would grow with if nothing else changed. Other exposures: customers for complaints, meter-days for faults, kilometres driven for accidents. In the capstone brief C1, complaints are counted per district-month and the exposure is the number of customers.</p></aside>
 </section>
 
 <section class="slide" id="offset" data-lo="LO2" data-label="The offset">
@@ -508,7 +508,7 @@
   <div class="cols cols-32">
     <div class="figure">
 <!--FIG:mean_variance-->
-<svg viewBox="0 0 720 400" role="img" aria-label="Variance against mean of leak counts in ten groups of segments: the points rise far above the Poisson line where variance equals mean, and follow the negative binomial curve mean plus 0.60 times mean squared">
+<svg viewBox="0 0 720 400" role="img" aria-label="Variance against mean of leak counts in ten groups of segments: the points rise far above the Poisson line where variance equals mean, and follow the curve mean plus 0.60 times mean squared">
 <rect x="70" y="20" width="630" height="330" fill="none" stroke="var(--line)"/>
 <line x1="70" x2="700" y1="350.0" y2="350.0" stroke="var(--line)" stroke-dasharray="3 4"/>
 <text x="62" y="355.0" text-anchor="end" font-size="14" fill="var(--muted)">0</text>
@@ -547,10 +547,10 @@
 <circle cx="298.6" cy="323.7" r="7" fill="var(--navy, var(--teal))" fill-opacity="1.0"/>
 <circle cx="681.9" cy="34.8" r="7" fill="var(--navy, var(--teal))" fill-opacity="1.0"/>
 <text x="413.6" y="312.9" text-anchor="start" font-size="15" fill="var(--coral)">Poisson: variance = mean</text>
-<text x="333.5" y="226.2" text-anchor="start" font-size="15" fill="var(--teal)">negative binomial: mean + 0.60 × mean²</text>
+<text x="333.5" y="226.2" text-anchor="start" font-size="15" fill="var(--teal)">variance = mean + 0.60 × mean²</text>
 </svg>
 <!--/FIG:mean_variance-->
-      <div class="caption">Ten groups of 120 segments by fitted mean. Lab 2.4.</div>
+      <div class="caption">Ten groups of 120 segments by fitted mean.</div>
     </div>
     <ul class="bullets">
       <li class="frag">The top group: mean 10.7, variance 153.</li>
