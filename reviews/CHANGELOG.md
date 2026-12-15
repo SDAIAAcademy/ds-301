@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.0 (2026-12-15)
+
+- Pacing: every taught term is introduced where it is first needed (the problem, then its name, then one line), with one marked definition per term. Day 1 opens with a recap of what the course assumes (coefficient, least squares and residuals, sampling distribution and standard error, the 95% confidence interval, confounding); four recap lines cover log transforms, robust standard errors, cross-validation and the bootstrap where they are first used. Slides reveal in speaking order with the result last; question headings replace result headings where the room should predict first; kickers name ideas, and lab step references moved to the speaker notes. New slide `logit-link` (Day 2, session 1); `lpm-breaks` now comes before `family-from-outcome`. No slide id, checkpoint key, lab step or measured number changed.
+- Checkpoints: the `check-interaction` heading, the `check-fake-data` lead and option A, the `check-spline` why-text, `check-dispersion` option D, `check-binned` option C and the `check-separation` why-text use plain words for terms taught later or in other courses; keys unchanged.
+- Labs: the pre-work notebook and the lab 1.2 stretch item no longer presume FN-103 or DS-201 were taken (text only; code and checks unchanged). The closing slide of the capstone gives the next courses in small text.
+
 ## 2027.3.0 (2026-12-14)
 
 - Replaced: Day 4, session 2 "Partial pooling" becomes "Time to an event: censoring and survival curves". Partial pooling and random intercepts are taught in DS-401. New slides `meter-question`, `finished-only-bias`, `km-curves`, `reading-km`, `hazard-idea`, `proportional-hazards`, `report-lifetimes` and the checkpoint `check-censoring`; `censored-meters`, `kaplan-meier` and `hazard-model` moved here from Day 2, session 3, with the hazard model now fitted to the lab's data.
