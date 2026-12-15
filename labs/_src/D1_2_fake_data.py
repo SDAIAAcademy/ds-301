@@ -188,7 +188,7 @@ U.keep("d1_2", "recovery", recovery)
 # %% [markdown]
 # ## ✱ Stretch · An error that grows with household size
 #
-# Change the simulator so that sigma is 0.15 + 0.04 × household size, run the coverage count again, and compare the classical interval with one from `fit(cov_type="HC3")`.
+# Change the simulator so that sigma is 0.15 + 0.04 × household size, run the coverage count again, and compare the classical interval with one from `fit(cov_type="HC3")`, whose standard errors allow the spread to change from bill to bill.
 
 # %%
 def stretch():

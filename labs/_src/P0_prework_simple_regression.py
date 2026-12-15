@@ -3,7 +3,7 @@
 #
 # About two hours, before Day 1 and the supervised entry quiz.
 #
-# This notebook is a refresher of what FN-103 and DS-201 taught and Day 1 assumes, not a new course in least squares: fitting a line, reading its slope and intercept, its standard error and interval, its residuals, and the difference between an interval for a mean and an interval for one new household. It uses the bills of a water utility, the fictional case organisation of the course. Work through it at your own pace; each exercise has a stored answer, so the notebook runs to the end even if you skip one.
+# This notebook is a refresher of the ideas Day 1 assumes (taught in depth in FN-103 and DS-201), not a new course in least squares: fitting a line, reading its slope and intercept, its standard error and interval, its residuals, and the difference between an interval for a mean and an interval for one new household. It uses the bills of a water utility, the fictional case organisation of the course. Work through it at your own pace; each exercise has a stored answer, so the notebook runs to the end even if you skip one.
 #
 # **AI policy.** Work without an assistant: the entry quiz is supervised and asks the same things.
 #
@@ -213,7 +213,7 @@ U.check(0.5 < np.std(slopes, ddof=1) / one.bse["household_size"] < 1.6, "the sta
 # %% [markdown]
 # ## ✱ Stretch · The slope from a formula
 #
-# FN-103 derived the least-squares slope as cov(x, y) / var(x). Compute it with NumPy and compare it with the fit.
+# The least-squares slope is cov(x, y) / var(x) (FN-103 derives it). Compute it with NumPy and compare it with the fit.
 
 # %%
 def stretch():

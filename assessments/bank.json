@@ -439,18 +439,18 @@
       "options": [
         "A linear model of the number of faults, with meter age as a predictor",
         "A logistic model of whether the district had at least one meter fault in the month",
-        "A Poisson or negative binomial model of faults with log meters as an offset",
+        "A Poisson model of the fault count that allows for the number of meters installed",
         "A linear model of faults divided by meters installed, with no weights"
       ],
       "correct": [
         2
       ],
-      "explanation": "The outcome is a count with an exposure (meters), so a count model with log exposure as an offset describes the rate per meter.",
+      "explanation": "The outcome is a count, and more meters mean more faults to expect, so a count model that allows for the meters describes the rate per meter. Session 3 shows how.",
       "misconceptions": [
-        "Treats a count as a continuous outcome, which allows negative predictions and ignores exposure",
+        "Treats a count as a continuous outcome, which allows negative predictions and ignores the number of meters",
         "Throws away the counts by reducing them to a flag",
         "",
-        "Divides by exposure but treats a rate from 10 meters as exactly as reliable as one from 10,000"
+        "Divides by the meters but treats a rate from 10 meters as exactly as reliable as one from 10,000"
       ],
       "lo": [
         "LO2"
@@ -498,7 +498,7 @@
         "Acceptable for this one average difference, since every rate stays well inside 0 and 1",
         "Wrong, because a straight line on a 0 or 1 outcome gives a biased average difference",
         "Acceptable for any use, including the predicted chance of a late bill for each single bill",
-        "Wrong, because a late flag must be modelled as a count with an exposure term"
+        "Wrong, because a late flag must be modelled as a count, with a Poisson family"
       ],
       "correct": [
         0
@@ -1028,14 +1028,14 @@
       "prompt": "A logistic model gives a flag a coefficient of 25 with a standard error of 5,000. A cross-table shows that every row with the flag has the outcome. The flag is recorded before the outcome and is legitimate. What do you do?",
       "options": [
         "Report the odds ratio of exp(25), since the flag predicts the outcome without error",
-        "Fit with a penalty, such as Firth's method or a small ridge penalty, and say so",
+        "Fit with a method that shrinks the estimate, such as Firth's method, and say so",
         "Keep the fit and use HC3 standard errors, which are robust to the problem",
         "Remove the rows with the flag and refit the model on the remaining rows"
       ],
       "correct": [
         1
       ],
-      "explanation": "The coefficient runs away because of separation; for a legitimate predictor a penalty gives a finite, honest estimate. A flag created by the outcome would instead be removed.",
+      "explanation": "The coefficient runs away because of separation; for a legitimate predictor a fit that shrinks it, such as Firth's method, gives a finite, honest estimate. A flag created by the outcome would instead be removed.",
       "misconceptions": [
         "Reports a runaway estimate as a finding",
         "",
