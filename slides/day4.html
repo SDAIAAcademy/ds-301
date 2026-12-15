@@ -31,23 +31,23 @@
   <h2>Do the 13 programme districts use less water? The naive answer is suspiciously sure</h2>
   <div class="cols cols-2">
     <div class="stat"><div class="big">−7.8%</div><div class="lbl">programme against other districts, at equal size, band and temperature</div></div>
-    <div class="stat"><div class="big">±0.6</div><div class="lbl">points: the naive 95% interval from 40,000 bills</div></div>
+    <div class="stat frag"><div class="big">±0.6</div><div class="lbl">points: the naive 95% interval from 40,000 bills</div></div>
   </div>
-  <p class="lead mt">Pressure management is decided per district. How many pieces of evidence are there: 40,000 or 30?</p>
-  <aside class="notes"><p>The model is Day 1's consumption model on the log scale with a programme flag. Ask the room to guess how wide the honest interval is before showing the next slides.</p></aside>
+  <p class="lead mt frag">Pressure management is decided per district. How many pieces of evidence are there: 40,000 or 30?</p>
+  <aside class="notes"><p>Press 1: the naive interval. Press 2: the question the session answers; take a show of hands. The model is Day 1's consumption model on the log scale with a programme flag. Ask the room to guess how wide the honest interval is before showing the next slides.</p></aside>
 </section>
 
 <section class="slide" id="unit-of-variation" data-lo="LO4" data-label="Where a predictor varies">
-  <div class="kicker">Lab 4.1, step 1</div>
+  <div class="kicker">Where each predictor varies</div>
   <h2>Ask first where each predictor varies: within districts or only between them</h2>
   <table class="t">
     <tr><th>Predictor</th><th>Varies</th><th>Evidence comes from</th></tr>
     <tr><td>household size</td><td>within every district</td><td>thousands of household comparisons</td></tr>
     <tr><td>tariff band</td><td>within every district</td><td>thousands of household comparisons</td></tr>
     <tr><td>temperature</td><td>by month</td><td>months in every district</td></tr>
-    <tr class="hl"><td>pressure programme</td><td>only between districts</td><td>13 districts against 17</td></tr>
+    <tr class="hl frag"><td>pressure programme</td><td>only between districts</td><td>13 districts against 17</td></tr>
   </table>
-  <aside class="notes"><p>The function in step 1 checks whether a column takes one value in every district. In R: tapply(x, district, function(v) length(unique(v))).</p></aside>
+  <aside class="notes"><p>Lab 4.1, step 1. Ask where the programme varies before the press. Press 1: only between districts. The function in step 1 checks whether a column takes one value in every district. In R: tapply(x, district, function(v) length(unique(v))).</p></aside>
 </section>
 
 <section class="slide" id="shared-district" data-lo="LO4" data-label="What households share">
@@ -56,30 +56,30 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Each district has its own level of consumption the model does not know.</li>
-      <li>Every household in it carries the same deviation.</li>
-      <li>9,423 bills from D17 repeat one district's deviation 9,423 times.</li>
+      <li class="frag">Every household in it carries the same deviation.</li>
+      <li class="frag">9,423 bills from D17 repeat one district's deviation 9,423 times.</li>
     </ul>
-    <div class="card c-coral"><h4>Design effect</h4><p class="small mb0">With m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.</p></div>
+    <div class="card c-coral frag"><h4>How much wider</h4><p class="small mb0">The <dfn>design effect</dfn>: with m bills per district and a share ρ of variance between districts, the variance grows by about 1 + (m − 1)ρ. With m ≈ 1,300 and ρ ≈ 0.07, about 90.</p></div>
   </div>
-  <aside class="notes"><p>The square root of 90 is about 9.5: an interval more than nine times as wide, before allowing for unequal district sizes, which make it worse. ρ, the intraclass correlation, is the share of the residual variance that lies between districts; a one-way analysis of variance of the naive model's residuals by district gives about 0.07 here. The formula is Kish's design effect for cluster samples.</p></aside>
+  <aside class="notes"><p>Press 1: one deviation per district. Press 2: repeated in every bill. Before press 3 ask how much the variance grows. Press 3: the design effect.</p><p>The square root of 90 is about 9.5: an interval more than nine times as wide, before allowing for unequal district sizes, which make it worse. ρ, the intraclass correlation, is the share of the residual variance that lies between districts; a one-way analysis of variance of the naive model's residuals by district gives about 0.07 here. The formula is Kish's design effect for cluster samples.</p></aside>
 </section>
 
 <section class="slide" id="clustered-se" data-lo="LO4" data-label="Clustered errors">
-  <div class="kicker">Lab 4.1, step 3</div>
-  <h2>Clustered errors let residuals within a district be correlated in any way</h2>
+  <div class="kicker">Errors by district</div>
+  <h2><dfn data-term="clustered standard errors|clustered errors">Clustered errors</dfn> let residuals within a district be correlated in any way</h2>
   <pre class="code"><code class="language-python">fit = smf.ols(FORMULA, data=b).fit(
     cov_type="cluster",
     cov_kwds={"groups": pd.factorize(b["district"])[0]})</code></pre>
   <ul class="bullets">
-    <li>The estimates do not change; only their standard errors.</li>
-    <li>They assume districts independent of each other, nothing within them.</li>
+    <li class="frag">The estimates do not change; only their standard errors.</li>
+    <li class="frag">They assume districts independent of each other, nothing within them.</li>
     <li>In R: <code>sandwich::vcovCL(fit, cluster = ~district)</code>.</li>
   </ul>
-  <aside class="notes"><p>The sandwich sums the score contributions of each district before squaring them, so whatever correlation a district has is captured. It needs enough clusters: with few clusters the sandwich errors run slightly small, and a small-sample correction helps. Here the stretch item's district bootstrap gives 0.0430 against 0.0435, so with 30 districts the two agree.</p></aside>
+  <aside class="notes"><p>Lab 4.1, step 3. Ask what changes when the errors are clustered. Press 1: the estimates stay. Press 2: what the method assumes. The sandwich sums the score contributions of each district before squaring them, so whatever correlation a district has is captured. It needs enough clusters: with few clusters the sandwich errors run slightly small, and a small-sample correction helps. Here the stretch item's district bootstrap gives 0.0430 against 0.0435, so with 30 districts the two agree.</p></aside>
 </section>
 
 <section class="slide" id="ratios" data-lo="LO4" data-label="Term by term">
-  <div class="kicker">Lab 4.1, step 4</div>
+  <div class="kicker">Term by term</div>
   <h2>The programme's standard error grows 13.7 times; household size's does not grow at all</h2>
   <div class="figure">
 <!--FIG:ratios-->
@@ -114,20 +114,20 @@
 <text x="269.5" y="221.0" font-size="14" fill="var(--muted)">1.0</text>
 </svg>
 <!--/FIG:ratios-->
-    <div class="caption">Clustered over naive standard errors. Lab 4.1.</div>
+    <div class="caption">Clustered over naive standard errors.</div>
   </div>
-  <aside class="notes"><p>Household size and band are compared within every district, so each district's own level cancels out of their comparisons. The programme can only be compared across districts, where the district levels do not cancel.</p></aside>
+  <aside class="notes"><p>Lab 4.1, step 4. A figure to read, no presses. Household size and band are compared within every district, so each district's own level cancels out of their comparisons. The programme can only be compared across districts, where the district levels do not cancel.</p></aside>
 </section>
 
 <section class="slide" id="interval-changes" data-lo="LO4" data-label="The interval">
-  <div class="kicker">Lab 4.1, step 3</div>
+  <div class="kicker">The honest interval</div>
   <h2>From "certainly about 8% less" to "somewhere between 15% less and no difference"</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Naive</h4><p class="small mb0">−8.3% to −7.2%. A planner would budget on it.</p></div>
-    <div class="card c-teal"><h4>Clustered by district</h4><p class="small mb0">−15.3% to +0.5%. A planner would ask for more districts or a trial.</p></div>
+    <div class="card c-teal frag"><h4>Clustered by district</h4><p class="small mb0">−15.3% to +0.5%. A planner would ask for more districts or a trial.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Reporting the naive interval for a district-level policy is the most common error in utility analyses: the precision of 40,000 rows for a question that 30 districts answer.</div>
-  <aside class="notes"><p>The generator's true programme value is −6% (−0.06 on the log scale): outside the naive interval, inside the clustered one.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Reporting the naive interval for a district-level policy is the most common error in utility analyses: the precision of 40,000 rows for a question that 30 districts answer.</div>
+  <aside class="notes"><p>Lab 4.1, step 3. Ask what a planner would do with the naive interval. Press 1: the clustered one. Press 2: the common error.</p><p>The generator's true programme value is −6% (−0.06 on the log scale): outside the naive interval, inside the clustered one.</p></aside>
 </section>
 
 <section class="slide" id="check-cluster" data-lo="LO4">
@@ -160,21 +160,21 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A pilot installed 1,200 meters of makes A and B, in indoor and kerbside boxes.</li>
-      <li>They went in over 78 weeks; every meter was read once, at the end of week 104.</li>
-      <li>The next order is 20,000 meters of one make.</li>
+      <li class="frag">They went in over 78 weeks; every meter was read once, at the end of week 104.</li>
+      <li class="frag">The next order is 20,000 meters of one make.</li>
     </ul>
-    <div class="cols cols-3">
+    <div class="cols cols-3 frag">
       <div class="stat"><div class="big">510</div><div class="lbl">had a first fault</div></div>
       <div class="stat"><div class="big">626</div><div class="lbl">still working at the reading</div></div>
       <div class="stat"><div class="big">64</div><div class="lbl">removed while working, for other reasons</div></div>
     </div>
   </div>
-  <aside class="notes"><p>The asset manager owns the meter fleet. Ask the room for the median lifetime before showing anything else, and write their methods on the board: most will drop the 690 meters without a fault, or treat the reading as the end of each meter's life. The 64 removals are accounts closed and buildings demolished, unrelated to how the meter works; that matters on the "What to report" slide.</p></aside>
+  <aside class="notes"><p>Press 1: one reading for all, at different ages. Press 2: what the answer decides. Press 3: what the reading found.</p><p>The asset manager owns the meter fleet. Ask the room for the median lifetime after press 3, and write their methods on the board: most will drop the 690 meters without a fault, or treat the reading as the end of each meter's life. The 64 removals are accounts closed and buildings demolished, unrelated to how the meter works; that matters on the "What to report" slide.</p></aside>
 </section>
 
 <section class="slide" id="censored-meters" data-lo="LO2" data-label="Censoring">
-  <div class="kicker">Lab 4.2, step 1</div>
-  <h2>A meter still working at the cutoff is censored: neither a fault nor missing</h2>
+  <div class="kicker">Meters still working</div>
+  <h2>A meter still working at the cutoff is <dfn data-term="censored|censoring">censored</dfn>: neither a fault nor missing</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Meter</th><th class="num">Weeks followed</th><th>Status at the end</th></tr>
@@ -189,16 +189,16 @@
     </table>
     <div>
       <p class="small">Median weeks to the first fault:</p>
-      <div class="stat"><div class="big">16</div><div class="lbl">drop the working meters</div></div>
-      <div class="stat"><div class="big">17.5</div><div class="lbl">count the cutoff as a fault</div></div>
-      <div class="stat"><div class="big">30</div><div class="lbl">Kaplan-Meier, censoring kept</div></div>
+      <div class="stat frag"><div class="big">16</div><div class="lbl">drop the working meters</div></div>
+      <div class="stat frag"><div class="big">17.5</div><div class="lbl">count the cutoff as a fault</div></div>
+      <div class="stat frag"><div class="big">30</div><div class="lbl">keep working meters at risk until they leave</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Eight meters small enough for the board, installed at different weeks and all read at the same cutoff; the numbers are reproduced by labs/_tools/parallel_examples.py. Both quick answers are too short. Dropping M2, M4, M6 and M8 throws away four meters that went 9 to 40 weeks without a fault; calling the cutoff a fault invents four faults. "Half faulted" is no answer either: the meters were followed for different lengths of time. A censored time is a lower bound: the fault, if it comes, comes later.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 1. Ask for the median from the table before any press. Press 1: drop the working meters. Press 2: count the cutoff as a fault. Press 3: the answer the next slides compute.</p><p>Eight meters small enough for the board, installed at different weeks and all read at the same cutoff; the numbers are reproduced by labs/_tools/parallel_examples.py. Both quick answers are too short. Dropping M2, M4, M6 and M8 throws away four meters that went 9 to 40 weeks without a fault; calling the cutoff a fault invents four faults. "Half faulted" is no answer either: the meters were followed for different lengths of time. A censored time is a lower bound: the fault, if it comes, comes later.</p></aside>
 </section>
 
 <section class="slide" id="finished-only-bias" data-lo="LO2" data-label="Finished lifetimes">
-  <div class="kicker">Lab 4.2, step 2</div>
+  <div class="kicker">Finished lifetimes only</div>
   <h2>Averaging only the finished lifetimes is biased: a late install can only finish early</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -208,36 +208,36 @@
       <tr class="hl"><td>weeks 53 to 78</td><td class="num">51</td><td class="num">23</td></tr>
     </table>
     <ul class="bullets">
-      <li>A fault is only recorded if it comes before the reading.</li>
-      <li>So every finished lifetime is shorter than its meter's follow-up.</li>
-      <li>Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.</li>
+      <li class="frag" data-frag="b">A fault is only recorded if it comes before the reading.</li>
+      <li class="frag" data-frag="b">So every finished lifetime is shorter than its meter's follow-up.</li>
+      <li class="frag">Make A: 37 weeks from faults only, 47 with the reading as a fault; the curve gives 81.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The three cohorts are the same meters, built the same way; only the length of follow-up differs, and the median of the faults seen falls with it. That is the bias, and it does not shrink with more meters: a larger pilot read at the same cutoff gives the same wrong answer more precisely. The same trap appears in any "average time to" question with an open end: time to churn, time to repay, time to a repeat fault.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 2. Ask why the latest installs show the shortest lifetimes. Press 1: the reason. Press 2: the size of the error for make A.</p><p>The three cohorts are the same meters, built the same way; only the length of follow-up differs, and the median of the faults seen falls with it. That is the bias, and it does not shrink with more meters: a larger pilot read at the same cutoff gives the same wrong answer more precisely. The same trap appears in any "average time to" question with an open end: time to churn, time to repay, time to a repeat fault.</p></aside>
 </section>
 
 <section class="slide" id="kaplan-meier" data-lo="LO2" data-label="Kaplan-Meier">
-  <div class="kicker">Lab 4.2, step 3</div>
+  <div class="kicker">Step by step</div>
   <h2>At each fault, keep the share of meters still at risk that did not fail</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th class="num">Week</th><th class="num">At risk</th><th class="num">Faults</th><th class="num">Still working</th></tr>
       <tr><td class="num">6</td><td class="num">8</td><td class="num">1</td><td class="num">7/8 = 0.875</td></tr>
-      <tr><td class="num">12</td><td class="num">6</td><td class="num">1</td><td class="num">× 5/6 = 0.729</td></tr>
-      <tr><td class="num">20</td><td class="num">4</td><td class="num">1</td><td class="num">× 3/4 = 0.547</td></tr>
-      <tr class="hl"><td class="num">30</td><td class="num">2</td><td class="num">1</td><td class="num">× 1/2 = 0.273</td></tr>
+      <tr class="frag" data-frag="b"><td class="num">12</td><td class="num">6</td><td class="num">1</td><td class="num">× 5/6 = 0.729</td></tr>
+      <tr class="frag" data-frag="c"><td class="num">20</td><td class="num">4</td><td class="num">1</td><td class="num">× 3/4 = 0.547</td></tr>
+      <tr class="hl frag" data-frag="c"><td class="num">30</td><td class="num">2</td><td class="num">1</td><td class="num">× 1/2 = 0.273</td></tr>
     </table>
     <ul class="bullets">
-      <li>A censored meter counts as at risk until it leaves, then drops out without a step.</li>
-      <li>The median is the first week the curve reaches 0.5: week 30.</li>
-      <li>A curve that never reaches 0.5 has no median yet: say so.</li>
+      <li class="frag" data-frag="b">A censored meter counts as at risk until it leaves, then drops out without a step.</li>
+      <li class="frag">These steps make the <dfn data-term="Kaplan-Meier curve|Kaplan-Meier">Kaplan-Meier curve</dfn>; its median is the first week it reaches 0.5: week 30.</li>
+      <li class="frag">A curve that never reaches 0.5 has no median yet: say so.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Work the second row aloud: M2 left at week 9 still working, so at week 12 six meters are at risk, not seven. The lab's km_table does exactly this for 1,200 meters and checks the result against statsmodels (SurvfuncRight); in R the same table comes from survival::survfit.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 3. Press 1: the second row with the rule for censored meters. Press 2: the last two rows. Press 3: the curve's name and its median. Press 4: when there is no median. Work the second row aloud: M2 left at week 9 still working, so at week 12 six meters are at risk, not seven. The lab's km_table does exactly this for 1,200 meters and checks the result against statsmodels (SurvfuncRight); in R the same table comes from survival::survfit.</p></aside>
 </section>
 
 <section class="slide" id="km-curves" data-lo="LO2" data-label="Two curves">
-  <div class="kicker">Lab 4.2, step 3</div>
+  <div class="kicker">Two makes</div>
   <h2>Half of the make B meters had a fault by week 56; half of make A by week 81</h2>
   <div class="figure">
 <!--FIG:km_meters-->
@@ -276,26 +276,26 @@
 <text x="469.8" y="214.7" text-anchor="middle" font-size="15" fill="var(--coral)">make B</text>
 </svg>
 <!--/FIG:km_meters-->
-    <div class="caption">Kaplan-Meier curves by make, 1,200 pilot meters. Lab 4.2.</div>
+    <div class="caption">Kaplan-Meier curves by make, 1,200 pilot meters.</div>
   </div>
-  <aside class="notes"><p>Read the gap at a fixed time as well as at the median: at one year, 69% of make A and 53% of make B were still without a fault. The quick medians of step 2 were 31 to 47 weeks, far short of these. The generator's true medians are 82 and 56 weeks.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 3. A figure to read, no presses. Read the gap at a fixed time as well as at the median: at one year, 69% of make A and 53% of make B were still without a fault. The quick medians of step 2 were 31 to 47 weeks, far short of these. The generator's true medians are 82 and 56 weeks.</p></aside>
 </section>
 
 <section class="slide" id="reading-km" data-lo="LO2" data-label="Reading the curve">
-  <div class="kicker">Lab 4.2, step 3</div>
+  <div class="kicker">Reading the curve</div>
   <h2>Read three things from a curve: the median, the share still working at a time, and how many are left</h2>
   <table class="t">
     <tr><th>Make</th><th class="num">Median, weeks</th><th class="num">Still working at 52</th><th class="num">at 78</th><th class="num">Still at risk at 78</th></tr>
     <tr><td>A</td><td class="num">81</td><td class="num">69%</td><td class="num">53%</td><td class="num">113</td></tr>
     <tr><td>B</td><td class="num">56</td><td class="num">53%</td><td class="num">34%</td><td class="num">52</td></tr>
   </table>
-  <div class="callout warn mt"><b>The right end is thin.</b> By week 100 only 15 meters of make A and 9 of make B are still at risk, so the last steps are large: report the curve up to where enough meters remain.</div>
-  <aside class="notes"><p>Ask which number the asset manager needs. For a warranty of one year, the share still working at week 52; for a replacement budget, the median or the share at the end of the planning period. The at-risk counts belong under any published curve.</p></aside>
+  <div class="callout warn mt frag"><b>The right end is thin.</b> By week 100 only 15 meters of make A and 9 of make B are still at risk, so the last steps are large: report the curve up to where enough meters remain.</div>
+  <aside class="notes"><p>Lab 4.2, step 3. Before the press ask how far the curves can be trusted. Press 1: the thin right end.</p><p>Ask which number the asset manager needs. For a warranty of one year, the share still working at week 52; for a replacement budget, the median or the share at the end of the planning period. The at-risk counts belong under any published curve.</p></aside>
 </section>
 
 <section class="slide" id="hazard-idea" data-lo="LO2" data-label="The hazard">
-  <div class="kicker">From Day 2</div>
-  <h2>The hazard is the fault rate among meters still at risk: Day 2's rate with time as the exposure</h2>
+  <div class="kicker">A rate over time</div>
+  <h2>The <dfn>hazard</dfn> is the fault rate among meters still at risk: Day 2's rate with time as the exposure</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Make</th><th class="num">Faults</th><th class="num">Meter-weeks at risk</th><th class="num">Per 1,000 meter-weeks</th></tr>
@@ -304,42 +304,43 @@
     </table>
     <ul class="bullets">
       <li>Each meter adds the weeks it was followed, fault or not.</li>
-      <li>11.9 ÷ 7.4 = 1.6: make B's crude rate ratio.</li>
-      <li>As a Poisson model: the fault flag with log weeks at risk as the offset.</li>
+      <li class="frag">11.9 ÷ 7.4 = 1.6: make B's crude rate ratio.</li>
+      <li class="frag">As a Poisson model: the fault flag with log weeks at risk as the offset.</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the offset of Day 2, session 3: leaks per kilometre-year there, faults per meter-week here. Dividing by meter-weeks keeps every censored meter in the denominator, which the quick medians threw away. The Poisson version assumes the rate is the same at every age; the next slide drops that assumption.</p></aside>
+  <aside class="notes"><p>Ask for the ratio of the two rates before press 1. Press 2: the same thing as a Poisson model.</p><p>This is the offset of Day 2, session 3: leaks per kilometre-year there, faults per meter-week here. Dividing by meter-weeks keeps every censored meter in the denominator, which the quick medians threw away. The Poisson version assumes the rate is the same at every age; the next slide drops that assumption.</p></aside>
 </section>
 
 <section class="slide" id="hazard-model" data-lo="LO2" data-label="A hazard model">
-  <div class="kicker">Lab 4.2, step 4</div>
-  <h2>At equal site, make B faults 1.7 times as often per week at risk as make A</h2>
+  <div class="kicker">A hazard model</div>
+  <h2>At equal site, how many times as often per week at risk does make B fault?</h2>
+  <p class="lead">A <dfn>Cox model</dfn> compares the weekly fault rates and leaves their shape over age free; exp(β) is a <dfn>hazard ratio</dfn>.</p>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">cox = PHReg.from_formula(
     "weeks ~ C(make) + C(site)", m,
     status=m["event"].to_numpy(),
     ties="efron").fit()
 # R: coxph(Surv(weeks, event) ~ make + site)</code></pre>
-    <table class="t small">
+    <table class="t small frag">
       <tr><th>Make B against A</th><th class="num">Ratio (95% interval)</th></tr>
       <tr class="hl"><td>Cox hazard ratio</td><td class="num">1.71 (1.44 to 2.04)</td></tr>
-      <tr><td>Poisson, offset log weeks at risk</td><td class="num">1.65 (1.38 to 1.96)</td></tr>
-      <tr><td>Logistic on "faulted by the reading"</td><td class="num">1.86, ignores time</td></tr>
+      <tr class="frag"><td>Poisson, offset log weeks at risk</td><td class="num">1.65 (1.38 to 1.96)</td></tr>
+      <tr class="frag"><td>Logistic on "faulted by the reading"</td><td class="num">1.86, ignores time</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The Cox model compares the weekly fault rates of the two makes and leaves the shape of the rate over age free; the constant-rate Poisson model agrees closely here. The logistic odds ratio answers another question and mixes in how long each meter happened to be followed. A kerbside box has a hazard ratio of 1.53 (1.28 to 1.83) against an indoor one. The generator used 1.7 and 1.5. A hazard ratio is not a ratio of lifetimes: make B's median is about 30% shorter, not 1.7 times shorter.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 4. Ask for a guess from the crude 1.6. Press 1: the Cox estimate. Press 2: the constant-rate Poisson model agrees closely. Press 3: the logistic model, which ignores time. The logistic odds ratio answers another question and mixes in how long each meter happened to be followed. A kerbside box has a hazard ratio of 1.53 (1.28 to 1.83) against an indoor one. The generator used 1.7 and 1.5. A hazard ratio is not a ratio of lifetimes: make B's median is about 30% shorter, not 1.7 times shorter.</p></aside>
 </section>
 
 <section class="slide" id="proportional-hazards" data-lo="LO2" data-label="Same ratio over time?">
-  <div class="kicker">Lab 4.2, stretch</div>
-  <h2>A hazard ratio assumes the same ratio at every age: fit it by period and compare</h2>
+  <div class="kicker">The same ratio at every age?</div>
+  <h2>A hazard ratio assumes <dfn>proportional hazards</dfn>, the same ratio at every age: fit it by period and compare</h2>
   <table class="t">
     <tr><th>Make B against A, at equal site</th><th class="num">Hazard ratio</th><th class="num">95% interval</th></tr>
     <tr><td>weeks 1 to 52, all 1,200 meters</td><td class="num">1.82</td><td class="num">1.49 to 2.23</td></tr>
-    <tr><td>after week 52, 469 meters still at risk</td><td class="num">1.38</td><td class="num">0.96 to 1.99</td></tr>
+    <tr class="frag"><td>after week 52, 469 meters still at risk</td><td class="num">1.38</td><td class="num">0.96 to 1.99</td></tr>
   </table>
-  <p class="lead mt">The intervals overlap: no clear sign that the ratio changes. If it did, report a ratio for each period.</p>
-  <aside class="notes"><p>The second fit uses delayed entry: a meter joins the risk set at week 52, so it never counts as at risk before it was in the second period. The later interval is wide because few meters remain. statsmodels and R also offer tests on scaled Schoenfeld residuals (cox.zph in R); the split by period is easier to explain to an asset manager.</p></aside>
+  <p class="lead mt frag">The intervals overlap: no clear sign that the ratio changes. If it did, report a ratio for each period.</p>
+  <aside class="notes"><p>Lab 4.2, stretch. Press 1: the later period. Ask whether the ratio changed before press 2. The second fit uses delayed entry: a meter joins the risk set at week 52, so it never counts as at risk before it was in the second period. The later interval is wide because few meters remain. statsmodels and R also offer tests on scaled Schoenfeld residuals (cox.zph in R); the split by period is easier to explain to an asset manager.</p></aside>
 </section>
 
 <section class="slide" id="report-lifetimes" data-lo="LO2 LO6" data-label="What to report">
@@ -347,10 +348,10 @@
   <h2>Report the curve with its follow-up, the hazard ratio, and what censoring assumes</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The curve</h4><p class="small mb0">Medians and the share still working at a stated week, with the number still at risk.</p></div>
-    <div class="card c-purple"><h4>The ratio</h4><p class="small mb0">Hazard ratio with its interval, at equal site; never as "lasts 1.7 times shorter".</p></div>
-    <div class="card c-coral"><h4>The assumption</h4><p class="small mb0">Censoring must be unrelated to faults. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.</p></div>
+    <div class="card c-purple frag"><h4>The ratio</h4><p class="small mb0">Hazard ratio with its interval, at equal site; never as "lasts 1.7 times shorter".</p></div>
+    <div class="card c-coral frag"><h4>The assumption</h4><p class="small mb0">Censoring must be unrelated to faults: <dfn>non-informative censoring</dfn>. If the 64 removals were suspected faults, the medians drop to 76 and 52 weeks.</p></div>
   </div>
-  <aside class="notes"><p>Kaplan-Meier and Cox both assume non-informative censoring: a meter that leaves is no more or less likely to fail than one that stays. A meter pulled because it looked faulty is not censored, it is a fault, and treating it as censored makes the curve too optimistic. The 76 and 52 come from recoding the 64 removals as faults: an upper bound on the damage. Ask the asset manager why each meter left before trusting the curve.</p></aside>
+  <aside class="notes"><p>Press 1: the ratio and how not to word it. Press 2: the assumption, with its price if it fails.</p><p>Kaplan-Meier and Cox both assume non-informative censoring: a meter that leaves is no more or less likely to fail than one that stays. A meter pulled because it looked faulty is not censored, it is a fault, and treating it as censored makes the curve too optimistic. The 76 and 52 come from recoding the 64 removals as faults: an upper bound on the damage. Ask the asset manager why each meter left before trusting the curve.</p></aside>
 </section>
 
 <section class="slide" id="check-censoring" data-lo="LO2" data-label="Checkpoint · censoring">
@@ -382,58 +383,60 @@
   <h2>Billing exported 126 candidate columns to predict August consumption</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Useful-looking</h4><p class="small mb0">12 months of past consumption, property details, appliance answers, area climate.</p></div>
-    <div class="card c-purple"><h4>Noise</h4><p class="small mb0">38 survey questions, app logins, bill queries.</p></div>
-    <div class="card c-coral"><h4>Nobody asked for</h4><p class="small mb0">A member's chronic condition, nationality, income band, employer, phone brand, marital status.</p></div>
+    <div class="card c-purple frag"><h4>Noise</h4><p class="small mb0">38 survey questions, app logins, bill queries.</p></div>
+    <div class="card c-coral frag"><h4>Nobody asked for</h4><p class="small mb0">A member's chronic condition, nationality, income band, employer, phone brand, marital status.</p></div>
   </div>
-  <aside class="notes"><p>The billing and collections manager exported everything the billing system holds for 2,000 households. The purpose of the forecast is next summer's supply plan.</p></aside>
+  <aside class="notes"><p>Ask what else billing would hold before pressing. Press 1: the noise. Press 2: the columns nobody asked for.</p><p>The billing and collections manager exported everything the billing system holds for 2,000 households. The purpose of the forecast is next summer's supply plan.</p></aside>
 </section>
 
 <section class="slide" id="minimisation" data-lo="LO5" data-label="Minimisation first">
-  <div class="kicker">Lab 4.3, step 1</div>
+  <div class="kicker">Minimisation first</div>
   <h2>Remove what the purpose cannot justify, before you check whether it predicts</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The PDPL limits personal data to the minimum needed for the purpose (Article 11).</li>
-      <li>Health data is sensitive data under the Law.</li>
-      <li>A supply forecast needs none of the six columns.</li>
+      <li class="frag">Health data is sensitive data under the Law.</li>
+      <li class="frag">A supply forecast needs none of the six columns.</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> "Let the lasso decide." A penalty chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.</div>
+    <div class="callout warn frag"><b>What goes wrong.</b> "Let the model decide." A model chooses by prediction; minimisation is decided by the purpose. A column that predicts can still be one you may not use.</div>
   </div>
-  <aside class="notes"><p>The data protection officer signs off the column list. The national AI ethics principles add fairness: nationality and income in a supply model would steer supply by group. In the lab the check passes only when exactly the six are removed, decided from names and purpose.</p></aside>
+  <aside class="notes"><p>Lab 4.3, step 1. Press 1: health data. Press 2: the decision. Press 3: the common shortcut.</p><p>The data protection officer signs off the column list. The national AI ethics principles add fairness: nationality and income in a supply model would steer supply by group. In the lab the check passes only when exactly the six are removed, decided from names and purpose.</p></aside>
 </section>
 
 <section class="slide" id="ridge" data-lo="LO5" data-label="Ridge">
-  <div class="kicker">Lab 4.3, step 2</div>
-  <h2>Ridge shrinks every coefficient a little and keeps them all</h2>
+  <div class="kicker">Shrinking every coefficient</div>
+  <h2><dfn>Ridge</dfn> shrinks every coefficient a little and keeps them all</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Least squares plus a penalty on the sum of squared coefficients.</li>
-      <li>Correlated predictors share the weight between them.</li>
-      <li>Standardise first, so one penalty treats all alike.</li>
+      <li>Least squares plus a <dfn>penalty</dfn>: a cost on the sum of squared coefficients.</li>
+      <li class="frag">Correlated predictors share the weight between them.</li>
+      <li class="frag">Standardise first, so one penalty treats all alike.</li>
     </ul>
-    <div class="stat"><div class="big">120</div><div class="lbl">nonzero coefficients at the cross-validated penalty, 34.6</div></div>
+    <div class="stat frag"><div class="big">120</div><div class="lbl">nonzero coefficients at the penalty that predicts best, 34.6</div></div>
   </div>
-  <aside class="notes"><p>RidgeCV uses efficient leave-one-out cross-validation by default. In R: glmnet with alpha = 0. Ridge predicts well with correlated predictors and does not select.</p></aside>
+  <div class="callout recap mt"><b>Recap.</b> <dfn>Cross-validation</dfn> fits on part of the data and scores on the held-out rest, to choose a setting such as the penalty.</div>
+  <aside class="notes"><p>Lab 4.3, step 2. Press 1: correlated predictors. Press 2: standardise. Press 3: all 120 kept, at the penalty chosen by cross-validation, the recap line.</p><p>RidgeCV uses efficient leave-one-out cross-validation by default. In R: glmnet with alpha = 0. Ridge predicts well with correlated predictors and does not select.</p></aside>
 </section>
 
 <section class="slide" id="lasso" data-lo="LO5" data-label="Lasso">
-  <div class="kicker">Lab 4.3, step 3</div>
-  <h2>The lasso sets coefficients to zero: one fit selects 27 of 120 predictors</h2>
+  <div class="kicker">Setting coefficients to zero</div>
+  <h2>The <dfn>lasso</dfn> sets coefficients to zero: one fit selects 27 of 120 predictors</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A penalty on the sum of absolute coefficients.</li>
-      <li>Cross-validation picks the penalty that predicts best.</li>
-      <li>That penalty is chosen for prediction, not to find the true predictors.</li>
+      <li class="frag">Cross-validation picks the penalty that predicts best.</li>
+      <li class="frag">That penalty is chosen for prediction, not to find the true predictors.</li>
     </ul>
-    <div class="card c-coral"><h4>Correlated groups</h4><p class="small mb0">The twelve lag months are correlated at about 0.9. The lasso picks some of a group and drops the rest, almost at random.</p></div>
+    <div class="card c-coral frag"><h4>Correlated groups</h4><p class="small mb0">The twelve lag months are correlated at about 0.9. The lasso picks some of a group and drops the rest, almost at random.</p></div>
   </div>
-  <aside class="notes"><p>LassoCV with 5 folds. In R: cv.glmnet with alpha = 1. The generator uses 8 predictors; one lasso fit selects 27, so about 19 are noise that helped the prediction slightly in this sample.</p></aside>
+  <aside class="notes"><p>Lab 4.3, step 3. Ask how ridge's penalty differs from this one. Press 1 and 2: how the penalty is chosen and what for. Press 3: correlated groups.</p><p>LassoCV with 5 folds. In R: cv.glmnet with alpha = 1. The generator uses 8 predictors; one lasso fit selects 27, so about 19 are noise that helped the prediction slightly in this sample.</p></aside>
 </section>
 
 <section class="slide" id="selection" data-lo="LO5" data-label="Stability">
-  <div class="kicker">Lab 4.3, step 4</div>
-  <h2>Over 100 bootstrap samples, eight predictors are selected every time; the rest come and go</h2>
-  <div class="figure">
+  <div class="kicker">Stability</div>
+  <h2>Refit the lasso on 100 resampled data sets: which predictors does it keep every time?</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn>bootstrap sample</dfn> draws n rows with replacement from the n rows of the data.</div>
+  <div class="figure frag">
 <!--FIG:selection-->
 <svg viewBox="0 0 720 400" role="img" aria-label="Share of 100 bootstrap samples in which the lasso selects each predictor, for the 40 most often selected: eight are selected every time; the rest fall away gradually, 73 of the 120 between 10% and 90%">
 <rect x="70" y="20" width="630" height="330" fill="none" stroke="var(--line)"/>
@@ -503,20 +506,21 @@
 <text x="285.1" y="95.0" text-anchor="start" font-size="15" fill="var(--coral)">selected sometimes</text>
 </svg>
 <!--/FIG:selection-->
-    <div class="caption">Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent. Lab 4.3.</div>
+    <div class="caption">Share of 100 bootstrap samples in which the lasso selects each predictor, 40 most frequent.</div>
   </div>
-  <aside class="notes"><p>The eight: June, July and August of last year, garden area, pool, AC units, irrigation timer, area summer maximum. All eight are the generator's true terms. lag_m10 is selected in 94% of samples and is noise: a high frequency alone is not proof.</p></aside>
+  <p class="lead frag">Eight are selected every time; the rest come and go.</p>
+  <aside class="notes"><p>Lab 4.3, step 4. Ask the heading's question. Press 1: the selection shares. Press 2: the answer. The eight: June, July and August of last year, garden area, pool, AC units, irrigation timer, area summer maximum. All eight are the generator's true terms. lag_m10 is selected in 94% of samples and is noise: a high frequency alone is not proof.</p></aside>
 </section>
 
 <section class="slide" id="report-stable" data-lo="LO5" data-label="What to report">
-  <div class="kicker">Lab 4.3, step 5</div>
+  <div class="kicker">What to report</div>
   <h2>Report the stable set for prediction; report no selected predictor as a "driver"</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Defensible</h4><p class="small mb0">"Eight predictors were selected in every bootstrap sample; the forecast uses the lasso's predictions."</p></div>
-    <div class="card c-coral"><h4>Not defensible</h4><p class="small mb0">"The lasso shows that October consumption and dishwashers drive August demand."</p></div>
+    <div class="card c-coral frag"><h4>Not defensible</h4><p class="small mb0">"The lasso shows that October consumption and dishwashers drive August demand."</p></div>
   </div>
-  <div class="callout note mt"><b>Estimating after selecting.</b> Least squares on the data that chose the predictors overstates them; select on one half and estimate on the other (the stretch item).</div>
-  <aside class="notes"><p>The stretch item finds the same eight with intervals excluding zero on the held-out half. That is a sample split, the simplest honest approach to inference after selection.</p></aside>
+  <div class="callout note mt frag"><b>Estimating after selecting.</b> Least squares on the data that chose the predictors overstates them; select on one half and estimate on the other (the stretch item).</div>
+  <aside class="notes"><p>Lab 4.3, step 5. Press 1: the sentence an assessor rejects. Press 2: estimating after selecting.</p><p>The stretch item finds the same eight with intervals excluding zero on the held-out half. That is a sample split, the simplest honest approach to inference after selection.</p></aside>
 </section>
 
 <section class="slide" id="check-lasso" data-lo="LO5">
@@ -548,62 +552,62 @@
   <h2>A model report has five parts, and the capstone README has the same five</h2>
   <div class="flow">
     <div class="step c-teal"><b>Question</b>in the reader's words</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Use and estimand</b>descriptive, predictive or causal</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Model and checks</b>what failed, what changed</div>
-    <div class="arrow">→</div>
-    <div class="step c-navy"><b>Effects</b>in the reader's units, with intervals</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Limits</b>what it does not mean</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Use and estimand</b>descriptive, predictive or causal</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>Model and checks</b>what failed, what changed</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-navy frag" data-frag="d"><b>Effects</b>in the reader's units, with intervals</div>
+    <div class="arrow frag" data-frag="e">→</div>
+    <div class="step c-coral frag" data-frag="e"><b>Limits</b>what it does not mean</div>
   </div>
-  <aside class="notes"><p>Map to the rubric: specification 20, diagnostics 30, uncertainty 20, interpretation 20, reproducibility 10. Lab 4.4 builds the page from the stored results of labs 1.3, 1.4, 3.4 and 4.1.</p></aside>
+  <aside class="notes"><p>Ask the room for the parts before pressing; each press adds one. Map to the rubric: specification 20, diagnostics 30, uncertainty 20, interpretation 20, reproducibility 10. Lab 4.4 builds the page from the stored results of labs 1.3, 1.4, 3.4 and 4.1.</p></aside>
 </section>
 
 <section class="slide" id="readers-units" data-lo="LO6" data-label="The reader's units">
-  <div class="kicker">Lab 4.4, step 3</div>
+  <div class="kicker">The reader's units</div>
   <h2>Write m³ and percentages, never coefficients on a log scale</h2>
   <table class="t small">
     <tr><th>Not for the planner</th><th>For the planner</th></tr>
     <tr><td>household_size:villa 0.020 (SE 0.004)</td><td>Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff</td></tr>
-    <tr><td>five spline coefficients for temperature</td><td>A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C</td></tr>
-    <tr><td>pressure_managed −0.081, clustered SE 0.044</td><td>Programme districts used 7.8% less (from 15.3% less to 0.5% more)</td></tr>
+    <tr class="frag"><td>five spline coefficients for temperature</td><td>A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C</td></tr>
+    <tr class="frag"><td>pressure_managed −0.081, clustered SE 0.044</td><td>Programme districts used 7.8% less (from 15.3% less to 0.5% more)</td></tr>
   </table>
-  <aside class="notes"><p>The numbers come from labs 1.3, 1.4 and 4.1. The left column is what a model summary prints (the interaction is about 0.02 on the log scale); the point is that no planner can act on them.</p></aside>
+  <aside class="notes"><p>Lab 4.4, step 3. For each row, read the left cell and ask the room for the planner's sentence before the press. The numbers come from labs 1.3, 1.4 and 4.1. The left column is what a model summary prints (the interaction is about 0.02 on the log scale); the point is that no planner can act on them.</p></aside>
 </section>
 
 <section class="slide" id="three-uses-again" data-lo="LO6" data-label="Words that claim">
-  <div class="kicker">Lab 4.4, steps 1 and 4</div>
+  <div class="kicker">Words that claim</div>
   <h2>The use decides which words you may write</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Descriptive</h4><p class="small mb0">"used", "differed", "at equal size and band": the consumption report.</p></div>
-    <div class="card c-purple"><h4>Predictive</h4><p class="small mb0">"forecast", "expected", "with this error": the August forecast.</p></div>
-    <div class="card c-coral"><h4>Causal</h4><p class="small mb0">"reduces", "the effect of": only with a randomised or well-argued comparison, as in brief C2.</p></div>
+    <div class="card c-purple frag"><h4>Predictive</h4><p class="small mb0">"forecast", "expected", "with this error": the August forecast.</p></div>
+    <div class="card c-coral frag"><h4>Causal</h4><p class="small mb0">"reduces", "the effect of": only with a randomised or well-argued comparison, as in brief C2.</p></div>
   </div>
-  <aside class="notes"><p>This closes the loop of Day 1's three uses. The stretch item of lab 4.4 searches the page for causal words; a neighbour finds the subtler ones.</p></aside>
+  <aside class="notes"><p>Lab 4.4, steps 1 and 4. Ask for the words of each use before its press. This closes the loop of Day 1's three uses. The stretch item of lab 4.4 searches the page for causal words; a neighbour finds the subtler ones.</p></aside>
 </section>
 
 <section class="slide" id="limits" data-lo="LO6" data-label="Limits">
-  <div class="kicker">Lab 4.4, step 4</div>
+  <div class="kicker">Where the model stops</div>
   <h2>Limits say what the numbers are not, what the intervals leave out, and where not to use the model</h2>
   <ul class="bullets">
     <li>The programme figure compares districts that chose to join; it is not the saving from joining.</li>
-    <li>Intervals cover sampling and district variation in 2026, not a change of tariff.</li>
-    <li>Temperatures above 43 °C and a new district without history are outside the data.</li>
+    <li class="frag">Intervals cover sampling and district variation in 2026, not a change of tariff.</li>
+    <li class="frag">Temperatures above 43 °C and a new district without history are outside the data.</li>
   </ul>
-  <aside class="notes"><p>Assessors in the capstone defence ask: "where would your model be wrong?" A limits section written in advance is the answer.</p></aside>
+  <aside class="notes"><p>Lab 4.4, step 4. Ask for one limit of each kind before its press. Assessors in the capstone defence ask: "where would your model be wrong?" A limits section written in advance is the answer.</p></aside>
 </section>
 
 <section class="slide" id="briefs" data-lo="LO6" data-label="The capstone briefs">
-  <div class="kicker">Lab 4.4, step 5</div>
+  <div class="kicker">The capstone briefs</div>
   <h2>Three briefs from the planner; each hides a problem your diagnostics should find</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>C1 · Pressure complaints</h4><p class="small mb0">Complaints per 1,000 customers, 30 districts × 12 months. Counts with an exposure.</p></div>
-    <div class="card c-purple"><h4>C2 · Kit offer</h4><p class="small mb0">6,000 households, letter or text chosen at random. A binary outcome.</p></div>
-    <div class="card c-coral"><h4>C3 · Villa peak</h4><p class="small mb0">Peak-month m³ against garden, pool, timer and heat. A positive outcome.</p></div>
+    <div class="card c-purple frag"><h4>C2 · Kit offer</h4><p class="small mb0">6,000 households, letter or text chosen at random. A binary outcome.</p></div>
+    <div class="card c-coral frag"><h4>C3 · Villa peak</h4><p class="small mb0">Peak-month m³ against garden, pool, timer and heat. A positive outcome.</p></div>
   </div>
   <p class="caption">Or a public dataset of your own, such as one from open.data.gov.sa, with the same five parts.</p>
-  <aside class="notes"><p>The planted problems are in the trainer's file, not on this slide. Participants choose today and write the use and estimand in the lab; the choice is saved to artifacts/capstone_choice.json.</p></aside>
+  <aside class="notes"><p>Lab 4.4, step 5. One press per brief; for each, ask which family the outcome needs. The planted problems are in the trainer's file, not on this slide. Participants choose today and write the use and estimand in the lab; the choice is saved to artifacts/capstone_choice.json.</p></aside>
 </section>
 
 <section class="slide" id="check-report" data-lo="LO6">
@@ -631,11 +635,11 @@
   <h2>Four things to keep</h2>
   <div class="cols cols-4">
     <div class="card c-teal"><h4>Count the evidence</h4><p class="small mb0">A district-level predictor has 30 districts behind it, not 40,000 bills.</p></div>
-    <div class="card c-cyan"><h4>Censored is not missing</h4><p class="small mb0">A meter still working went at least that long: keep it at risk.</p></div>
-    <div class="card c-purple"><h4>Purpose before penalty</h4><p class="small mb0">Minimise first; then trust only the selections that survive resampling.</p></div>
-    <div class="card c-coral"><h4>Five parts</h4><p class="small mb0">Question, use and estimand, model and checks, effects, limits.</p></div>
+    <div class="card c-cyan frag"><h4>Censored is not missing</h4><p class="small mb0">A meter still working went at least that long: keep it at risk.</p></div>
+    <div class="card c-purple frag"><h4>Purpose before penalty</h4><p class="small mb0">Minimise first; then trust only the selections that survive resampling.</p></div>
+    <div class="card c-coral frag"><h4>Five parts</h4><p class="small mb0">Question, use and estimand, model and checks, effects, limits.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant to say which brief they chose and its use in one sentence.</p></aside>
+  <aside class="notes"><p>Ask the room for one lesson per session; each press shows the next.</p><p>Ask each participant to say which brief they chose and its use in one sentence.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
