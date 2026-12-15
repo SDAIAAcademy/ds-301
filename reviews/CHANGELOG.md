@@ -7,6 +7,7 @@
 - Labs: the pre-work notebook works without FN-103 or DS-201: it says in one line each what least squares and a standard error are, and points to Day 1's recap instead of other courses. The lab 1.2 stretch item explains HC3 where it is used. Text only; code and checks unchanged. The closing slide of the capstone gives the next courses in small text.
 - Figures: two legends that named a term before it is taught now use plain words (`straight-line-misses`, `mean-variance`).
 - Practice questions: `q-family-01` moves to Day 2, session 3 (slide `offset`), where offsets are taught, and drops "or negative binomial" from its key; `q-family-03` option D and `q-separation-01` option B use only terms taught by their session; keys unchanged.
+- Engine 1.1.0: new slide `course-map` after the Day 1 agenda shows the whole course; `course.json` lists the 54 terms the slides define, so `academy check` warns if one is used before its definition.
 
 ## 2027.3.0 (2026-12-14)
 
