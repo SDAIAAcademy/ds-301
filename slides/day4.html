@@ -75,7 +75,7 @@
     <li>They assume districts independent of each other, nothing within them.</li>
     <li>In R: <code>sandwich::vcovCL(fit, cluster = ~district)</code>.</li>
   </ul>
-  <aside class="notes"><p>The sandwich sums the score contributions of each district before squaring them, so whatever correlation a district has is captured. It needs enough clusters: with 30 the errors are slightly too small; the stretch item's district bootstrap gives 0.0430 against 0.0435.</p></aside>
+  <aside class="notes"><p>The sandwich sums the score contributions of each district before squaring them, so whatever correlation a district has is captured. It needs enough clusters: with few clusters the sandwich errors run slightly small, and a small-sample correction helps. Here the stretch item's district bootstrap gives 0.0430 against 0.0435, so with 30 districts the two agree.</p></aside>
 </section>
 
 <section class="slide" id="ratios" data-lo="LO4" data-label="Term by term">

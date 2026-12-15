@@ -7,10 +7,10 @@
       "type": "single",
       "prompt": "A city report fits monthly consumption on tariff band, household size and temperature for all billed households and writes: \"The social tariff makes families use 9% less water.\" Which sentence does the analysis support?",
       "options": [
-        "Households on the social tariff used about 9% less water than comparable households on other tariffs in the data",
+        "Households on the social tariff used about 9% less than comparable households on other tariffs",
         "Moving a family to the social tariff would cut its use by about 9%",
-        "The social tariff caused a 9% saving once size and temperature were controlled",
-        "Nothing, because regression on observational data supports no statement"
+        "The social tariff caused a 9% saving, since household size and temperature were held constant in the model",
+        "Nothing, because a regression on observational data supports no statement of any kind"
       ],
       "correct": [
         0
@@ -38,10 +38,10 @@
       "type": "single",
       "prompt": "The planner asks: \"How much more water does a household with one more person use, in our villa districts?\" Which is the estimand?",
       "options": [
-        "The coefficient of household size in a model of log consumption",
-        "The R squared of a model that includes household size",
-        "The average difference in monthly cubic metres between villa households and the same households with one more person",
-        "The p-value of household size in a model fitted to all bands"
+        "The coefficient of household size in a model of log consumption fitted to all billed households",
+        "The R squared of a model of monthly consumption that includes household size as a predictor",
+        "The mean extra cubic metres a month that one more person adds to a villa household",
+        "The p-value of household size in a model of monthly consumption fitted to all bands"
       ],
       "correct": [
         2
@@ -69,7 +69,7 @@
       "type": "single",
       "prompt": "A water utility's planning team has a regression of monthly consumption on 40,000 bills. Villa households used 46% more water than standard households of the same size in the same month. The finance director wants the board paper to promise a saving. Moving 2,000 villas to the standard tariff would cut their demand by 46%. Households did not choose their band at random; it follows the type of property. The planning use of the bills was approved as a secondary use under the Personal Data Protection Law (PDPL). Which sentence should the board paper use?",
       "options": [
-        "Villas used about 46% more than comparable standard homes; that is no tariff forecast",
+        "Villas used about 46% more than comparable standard homes; it is not a tariff forecast",
         "Moving 2,000 villas to the standard tariff would cut their monthly demand by about 46%",
         "Villa households used about 46% more, so the tariff explains 46% of the variation in demand",
         "No figure can be given, because the bills were collected for billing and not for planning"
@@ -100,10 +100,10 @@
       "type": "single",
       "prompt": "You simulate 200 data sets from a known model, fit each, and find that 81% of the 95% intervals for one coefficient contain its planted value. What does that tell you?",
       "options": [
-        "The planted value is probably wrong",
-        "The intervals are too narrow for this design, so the standard errors or the model are wrong for it",
-        "The estimates are biased, so the model should be refitted on real data",
-        "Nothing: 81% is within the normal noise of 200 repeats"
+        "The planted value is probably wrong, since the fitted estimates disagree with it",
+        "The intervals are too narrow for this design: the standard errors or the model are wrong",
+        "The estimates are biased, so the model should be refitted on real data before it is used again",
+        "Nothing: 81% is within the normal noise of a coverage count over 200 repeats"
       ],
       "correct": [
         1
@@ -220,10 +220,10 @@
       "type": "single",
       "prompt": "A spline fit on 40,000 bills gives a 95% band of 37.3 to 38.4 cubic metres at 40 °C for four-person standard households. A customer of that type disputes a bill of 46 cubic metres. What does the band say about the bill?",
       "options": [
-        "Nothing direct: the band is for the mean of such households, and single bills spread far wider",
-        "The bill is almost certainly a meter error, since it lies outside the band",
-        "The bill should be cut to 38.4 cubic metres",
-        "The model is wrong, since a real bill falls outside its band"
+        "Nothing direct: it bounds the mean of such households, not one household's bill",
+        "The bill is almost certainly a meter error, since it lies well outside the 95% band",
+        "The bill should be cut to 38.4 cubic metres, the upper end of the band",
+        "The model is wrong for this household type, since a real bill falls outside its band"
       ],
       "correct": [
         0
@@ -375,10 +375,10 @@
       "type": "single",
       "prompt": "On the log scale, one more person goes with 7.6% more consumption on the social band and 12.1% more on the villa band. In cubic metres a month, the villa effect turns out more than three times the social one. Why?",
       "options": [
-        "The percentages were computed wrongly",
-        "The interval for villas is wider",
-        "Villas have fewer households in the data",
-        "The same percentage applies to a higher base: villas use far more water to begin with"
+        "The percentages were computed wrongly, since the two scales must agree in ratio",
+        "The interval for the villa band is wider, so its effect in cubic metres is larger",
+        "Villas have fewer households in the data, so each one carries more weight in the fit",
+        "The same percentage applies to a much higher base: villas use far more water"
       ],
       "correct": [
         3
@@ -437,10 +437,10 @@
       "type": "single",
       "prompt": "For each district and month, a utility records the number of meter faults and the number of meters installed. Which model fits the question \"how does the fault rate differ by meter age?\"",
       "options": [
-        "A linear model of the number of faults",
-        "A logistic model of whether the district had any fault",
+        "A linear model of the number of faults, with meter age as a predictor",
+        "A logistic model of whether the district had at least one meter fault in the month",
         "A Poisson or negative binomial model of faults with log meters as an offset",
-        "A linear model of faults divided by meters, without weights"
+        "A linear model of faults divided by meters installed, with no weights"
       ],
       "correct": [
         2
@@ -496,7 +496,7 @@
       "prompt": "The billing manager wants one number: the average difference in the late-payment rate between bills on autopay and bills without it, at equal bill size. In every bill-size group the late rate lies between 18% and 32%. A colleague fits a straight line to the 0 or 1 late flag. What is the best judgement of this choice?",
       "options": [
         "Acceptable for this one average difference, since every rate stays well inside 0 and 1",
-        "Wrong, because a straight line on a 0 or 1 outcome always gives a biased difference",
+        "Wrong, because a straight line on a 0 or 1 outcome gives a biased average difference",
         "Acceptable for any use, including the predicted chance of a late bill for each single bill",
         "Wrong, because a late flag must be modelled as a count with an exposure term"
       ],
@@ -557,10 +557,10 @@
       "type": "single",
       "prompt": "Bills on autopay were late 40 points less often than comparable bills without it, in a logistic model of observational data. Which sentence may go in the collections report?",
       "options": [
-        "Comparable households on autopay paid late about 40 points less often than those without it",
-        "Enrolling households in autopay will cut their late payment by 40 points",
-        "Autopay reduces late payment by 90%, as its odds ratio is 0.1",
-        "Autopay causes on-time payment for most households"
+        "Comparable households on autopay paid late 40 points less often than those without",
+        "Enrolling more households in autopay will cut their late payments by about 40 points",
+        "Autopay reduces late payment by 90%, because its odds ratio in the model is 0.1",
+        "Autopay causes on-time payment for most households, after adjusting for the bill"
       ],
       "correct": [
         0
@@ -713,10 +713,10 @@
       "type": "single",
       "prompt": "A Poisson model of complaints per district-month has a Pearson dispersion of 4.0. A colleague reports a rate ratio for pressure management of 1.40 with a 95% interval of 1.20 to 1.63. What do you tell them?",
       "options": [
-        "The interval is about right, since dispersion affects only the fit",
-        "The estimate is biased upward by a factor of 4",
-        "Use a linear model instead, because counts with dispersion are not Poisson",
-        "The interval is too narrow; refit with a negative binomial or scale the errors, which roughly doubles its width on the log scale"
+        "The interval is about right, since dispersion affects only the fit and not the errors",
+        "The rate ratio is biased upward by the dispersion factor and should be shrunk",
+        "Use a linear model instead, because counts with this much dispersion are not Poisson",
+        "Too narrow: with dispersion 4 the standard error should be about twice as large"
       ],
       "correct": [
         3
@@ -777,10 +777,10 @@
       "type": "single",
       "prompt": "You plot the raw residuals of a logistic model of late payment against the bill and see two curved bands. What does this tell you about the model?",
       "options": [
-        "The model needs a quadratic term in the bill",
-        "Nothing yet: raw residuals of a yes-or-no outcome always form two bands, so bin and average them first",
-        "The model is overdispersed",
-        "The bill should be removed from the model"
+        "The model needs a quadratic term in the bill, because both of the bands are clearly curved",
+        "Nothing yet: a yes-or-no outcome always gives two bands, so bin and average first",
+        "The model is overdispersed, so a quasi-binomial family should be used instead",
+        "The bill should be removed from the model, since its residuals are not random"
       ],
       "correct": [
         1
@@ -808,10 +808,10 @@
       "type": "single",
       "prompt": "Binned residuals of a logistic model by fitted probability show 1 of 20 bins outside the band. Against tenure in months, 6 of 20 bins sit outside, all negative for the shortest tenures. What do you conclude?",
       "options": [
-        "The model fits, since the plot by fitted probability is the standard check",
-        "The model is fine, since 6 of 20 is within what chance gives",
-        "Tenure's effect is not straight on the log odds scale; try a curved term for it and check again",
-        "Remove tenure because its residuals are biased"
+        "The model fits, since the plot by fitted probability is the standard check of a logistic model",
+        "The model is fine, since 6 of 20 bins outside the band is within what chance gives",
+        "Tenure's effect is not straight on the log odds scale; try a curved term and check again",
+        "Remove tenure from the model, because its binned residuals show that it is biased"
       ],
       "correct": [
         2
@@ -870,10 +870,10 @@
       "type": "single",
       "prompt": "In a regression on 30 districts, district A has leverage 0.70 and a small residual; district B has leverage 0.08 and a residual five times larger than any other. Which statement is right?",
       "options": [
-        "A is unusual in its predictors, B in its outcome; either can move the fit, which Cook's distance measures",
-        "Only B can be influential, because influence comes from residuals",
-        "Only A can be influential, because influence comes from leverage",
-        "Both should be deleted before refitting"
+        "A is unusual in its predictors, B in its outcome; either can move the fit",
+        "Only B can be influential, because influence comes from large residuals alone",
+        "Only A can be influential, because influence comes from high leverage alone",
+        "Both should be deleted before refitting, since both are flagged as unusual"
       ],
       "correct": [
         0
@@ -901,10 +901,10 @@
       "type": "single",
       "prompt": "Two districts with very high Cook's distance turn out to have their main lengths keyed in tens of kilometres. A third influential district is a real new development. What is the right repair?",
       "options": [
-        "Delete all three and report the fit on 27 districts",
-        "Keep all three as they are, since deleting data is never allowed",
-        "Correct the two lengths from the source table, keep the new district, and report the fit with and without it",
-        "Replace the outcome with its logarithm so that none is influential"
+        "Delete all three districts and report the fit on the remaining 27 districts",
+        "Keep all three districts as they are, since deleting or editing recorded data is never allowed",
+        "Fix the two lengths at source; keep the new district and show the fit with and without it",
+        "Replace the outcome with its logarithm, so that none of the three remains influential"
       ],
       "correct": [
         2
@@ -1027,10 +1027,10 @@
       "type": "single",
       "prompt": "A logistic model gives a flag a coefficient of 25 with a standard error of 5,000. A cross-table shows that every row with the flag has the outcome. The flag is recorded before the outcome and is legitimate. What do you do?",
       "options": [
-        "Report an odds ratio of exp(25)",
-        "Use a penalised fit, such as Firth's method or a small ridge penalty, and say so",
-        "Use HC3 standard errors",
-        "Remove the rows with the flag"
+        "Report the odds ratio of exp(25), since the flag predicts the outcome without error",
+        "Fit with a penalty, such as Firth's method or a small ridge penalty, and say so",
+        "Keep the fit and use HC3 standard errors, which are robust to the problem",
+        "Remove the rows with the flag and refit the model on the remaining rows"
       ],
       "correct": [
         1
@@ -1396,10 +1396,10 @@
       "type": "single",
       "prompt": "A lasso selects October consumption in 60% of 100 bootstrap samples. October is correlated at 0.9 with September and November, which are selected 45% and 50% of the time. What should the report say?",
       "options": [
-        "October consumption is a key driver of demand",
-        "September and November should be removed so October is always selected",
-        "The autumn months carry similar information and the lasso picks among them unstably; none is reported as a finding",
-        "October is significant at the 60% level"
+        "October consumption is a key driver of demand, since the lasso selected it most often of the three",
+        "September and November should be removed, so that October is always selected",
+        "The autumn months are interchangeable here; the lasso's pick among them is not a finding",
+        "October is significant at the 60% level, and September and November are not"
       ],
       "correct": [
         2
@@ -1459,10 +1459,10 @@
       "type": "single",
       "prompt": "A log-consumption model gives programme districts a coefficient of −0.109 with a 95% interval of −0.167 to −0.051. How should the planning report state it?",
       "options": [
-        "Programme districts: −0.109 (−0.167 to −0.051)",
-        "Programme districts used 10.9% less water, which the programme saved",
-        "Households in programme districts used about 10% less (5% to 15% less) than comparable households elsewhere",
-        "The programme reduces consumption by 0.109 m³"
+        "Programme districts: coefficient −0.109, with a 95% interval of −0.167 to −0.051",
+        "Programme districts used 10.9% less water, a saving that the programme itself produced",
+        "Programme households used about 10% less (5% to 15%) than comparable households elsewhere",
+        "The programme reduces consumption by 0.109 m³ per household a month, from 0.051 to 0.167 m³"
       ],
       "correct": [
         2
