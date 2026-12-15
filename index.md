@@ -35,23 +35,23 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day1.md
   - Distinguish descriptive, predictive and causal uses of a regression
   - State the estimand of a question before choosing a model
   - Judge whether the evidence behind a published claim supports the use it states
-  - [Lab 1.1: Three uses of a regression (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_1_three_uses.ipynb)
+  - [Lab 1.1: Three uses of a regression](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_1_three_uses.ipynb)
 - **Session 2: Fake data first**
   - Simulate an outcome from a stated model with a seed
   - Recover known coefficients and check their intervals by coverage
   - Show what leaving out a correlated term does to a coefficient
-  - [Lab 1.2: Fake data first (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_2_fake_data.ipynb)
+  - [Lab 1.2: Fake data first](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_2_fake_data.ipynb)
 - **Session 3: Transformations and splines**
   - Fit a model of log consumption and read its coefficients as percentages
   - Replace a straight temperature term with a spline and compare the fits
   - Plot a fitted curve with its band and back-transform it correctly
   - Put a skewed positive predictor on the log scale and read its coefficient per 10% or per doubling
-  - [Lab 1.3: A temperature spline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_3_temperature_spline.ipynb)
+  - [Lab 1.3: A temperature spline](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_3_temperature_spline.ipynb)
 - **Session 4: Interactions and marginal effects**
   - Add an interaction and say what each of its coefficients means
   - Compute an average marginal effect on the outcome scale
   - Report marginal effects by group with intervals from simulation
-  - [Lab 1.4: Interaction and marginal effects (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_4_interaction_effects.ipynb)
+  - [Lab 1.4: Interaction and marginal effects](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_4_interaction_effects.ipynb)
 
 ### Day 2: Generalised linear models
 
@@ -61,22 +61,22 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day2.md
   - Name the family and link that fit an outcome
   - Fit a linear probability model and a logistic model to the same outcome
   - Show where the linear model breaks
-  - [Lab 2.1: Linear against logistic (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_1_linear_vs_logistic.ipynb)
+  - [Lab 2.1: Linear against logistic](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_1_linear_vs_logistic.ipynb)
 - **Session 2: Reading a logistic model**
   - Convert logistic coefficients to odds ratios
   - Turn a coefficient into probability differences for stated profiles
   - Report a probability difference with an interval
-  - [Lab 2.2: Three household profiles (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_2_three_profiles.ipynb)
+  - [Lab 2.2: Three household profiles](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_2_three_profiles.ipynb)
 - **Session 3: Counts and exposure**
   - Fit a Poisson model to counts
   - Use the log of the exposure as an offset
   - Read coefficients as rate ratios
-  - [Lab 2.3: Leaks with an exposure (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_3_poisson_offset.ipynb)
+  - [Lab 2.3: Leaks with an exposure](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_3_poisson_offset.ipynb)
 - **Session 4: Overdispersion**
   - Measure dispersion from a fitted Poisson model
   - Fit a negative binomial model with the same exposure
   - Compare effects and intervals on the count scale
-  - [Lab 2.4: Dispersion and the negative binomial (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_4_negative_binomial.ipynb)
+  - [Lab 2.4: Dispersion and the negative binomial](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D2_4_negative_binomial.ipynb)
 
 ### Day 3: Check and repair
 
@@ -86,22 +86,22 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day3.md
   - Explain why raw logistic residuals are uninformative
   - Draw binned residuals against a predictor with their band
   - Find a missing term and show the repaired fit
-  - [Lab 3.1: Binned residuals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_1_binned_residuals.ipynb)
+  - [Lab 3.1: Binned residuals](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_1_binned_residuals.ipynb)
 - **Session 2: Influential observations**
   - Compute leverage and Cook's distance for a fitted model
   - Find the most influential units and refit without them
   - Trace an influential unit to its cause before deciding
-  - [Lab 3.2: Influential districts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_2_influential_districts.ipynb)
+  - [Lab 3.2: Influential districts](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_2_influential_districts.ipynb)
 - **Session 3: Simulation-based checks**
   - Simulate replicate data sets from a fitted count model
   - Choose a test statistic that matters to the question
   - Judge a model by where the observed statistic falls
-  - [Lab 3.3: The share of zeros (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb)
+  - [Lab 3.3: The share of zeros](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_3_share_of_zeros.ipynb)
 - **Session 4: Separation and error structure**
   - Recognise separation from its symptoms
   - Repair a separated fit and say why the variable does not belong
   - Use heteroskedasticity-consistent standard errors on a funnel
-  - [Lab 3.4: Separation and robust errors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb)
+  - [Lab 3.4: Separation and robust errors](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D3_4_separation_hc.ipynb)
 
 ### Day 4: Clusters, lifetimes and many predictors
 
@@ -111,22 +111,22 @@ Slides: https://sdaiaacademy.github.io/ds-301/slides/day4.md
   - Identify the unit at which a predictor varies
   - Compute standard errors clustered by district
   - Explain why clustering widens some intervals and not others
-  - [Lab 4.1: Clustered standard errors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb)
+  - [Lab 4.1: Clustered standard errors](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb)
 - **Session 2: Time to an event: censoring and survival curves**
   - Recognise censored units and explain why averaging only the finished lifetimes is biased
   - Compute a Kaplan-Meier curve by hand and read its median and the share still working at a stated time
   - Fit a first hazard model and read a hazard ratio against a constant-rate Poisson model with an exposure
-  - [Lab 4.2: Meters to their first fault (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb)
+  - [Lab 4.2: Meters to their first fault](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb)
 - **Session 3: Penalised regression**
   - Screen candidate predictors for necessity before modelling
   - Tune ridge and lasso penalties by cross-validation
   - Measure how stable the lasso's selection is
-  - [Lab 4.3: Ridge and lasso (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb)
+  - [Lab 4.3: Ridge and lasso](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb)
 - **Session 4: Reporting a model**
   - Write predictions and effects in the units of the reader
   - Separate descriptive, predictive and causal statements
   - State the limits of a model in a report
-  - [Lab 4.4: A one-page model report (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb)
+  - [Lab 4.4: A one-page model report](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -209,4 +209,4 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 
 SDAIA Academy · Data Science Track · Regression and Generalised Linear Modelling
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 9d5f1f7
+Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 9d5f1f7

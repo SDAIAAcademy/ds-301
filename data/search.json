@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T09:35:28Z",
     "version": "2027.3.0",
@@ -105,7 +105,7 @@
       "n": 11,
       "session": 1,
       "title": "Three uses of a regression",
-      "text": "Lab 1.1 · 25 min Three uses of a regression Label five published regression claims descriptive, predictive or causal, decide whether the evidence named supports each, and write the estimand of two of them. D1_1_three_uses.ipynb Read the five claims and the evidence each names 4 min Label the use each claim states 6 min Decide whether the evidence supports it, with a reason 7 min Write the estimand of claims 1 and 3 5 min Mark the sheet against the key 3 min ✱ Stretch: Rewrite claim 1 so that the evidence supports it",
+      "text": "Lab 1.1 · 25 min Three uses of a regression Label five published regression claims descriptive, predictive or causal, decide whether the evidence named supports each, and write the estimand of two of them. Open in Colab Read the five claims and the evidence each names 4 min Label the use each claim states 6 min Decide whether the evidence supports it, with a reason 7 min Write the estimand of claims 1 and 3 5 min Mark the sheet against the key 3 min ✱ Stretch: Rewrite claim 1 so that the evidence supports it",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -186,7 +186,7 @@
       "n": 20,
       "session": 2,
       "title": "Fake data first",
-      "text": "Lab 1.2 · 25 min Fake data first Simulate monthly consumption for 40,000 households from a known model, recover its coefficients, count the coverage of the intervals over repeated simulations and see the bias of a model that leaves out the tariff band. D1_2_fake_data.ipynb Write the simulator with known coefficients 7 min Fit and compare estimates with the truth 4 min Coverage of the size interval over repeated simulations 7 min Leave out the band and watch the size coefficient 5 min Write the recovery table 2 min ✱ Stretch: Make the error spread grow with household size and repeat the coverage count",
+      "text": "Lab 1.2 · 25 min Fake data first Simulate monthly consumption for 40,000 households from a known model, recover its coefficients, count the coverage of the intervals over repeated simulations and see the bias of a model that leaves out the tariff band. Open in Colab Write the simulator with known coefficients 7 min Fit and compare estimates with the truth 4 min Coverage of the size interval over repeated simulations 7 min Leave out the band and watch the size coefficient 5 min Write the recovery table 2 min ✱ Stretch: Make the error spread grow with household size and repeat the coverage count",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 3,
       "title": "A temperature spline",
-      "text": "Lab 1.3 · 25 min A temperature spline Fit log consumption with a straight temperature term and with a spline, compare them, and plot the spline's curve in cubic metres with its 95% band, using the mean and not the median on the original scale. D1_3_temperature_spline.ipynb Log consumption against temperature 4 min The straight-line model and its residual pattern 5 min The spline model and the comparison 6 min The curve with its band 6 min Back to cubic metres: median and mean 4 min ✱ Stretch: Try three, five and eight degrees of freedom and pick one by cross-validated error",
+      "text": "Lab 1.3 · 25 min A temperature spline Fit log consumption with a straight temperature term and with a spline, compare them, and plot the spline's curve in cubic metres with its 95% band, using the mean and not the median on the original scale. Open in Colab Log consumption against temperature 4 min The straight-line model and its residual pattern 5 min The spline model and the comparison 6 min The curve with its band 6 min Back to cubic metres: median and mean 4 min ✱ Stretch: Try three, five and eight degrees of freedom and pick one by cross-validated error",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -366,7 +366,7 @@
       "n": 40,
       "session": 4,
       "title": "Interaction and marginal effects",
-      "text": "Lab 1.4 · 25 min Interaction and marginal effects Add a tariff-by-household-size interaction to the spline model, compute the average effect of one more person in cubic metres a month in each band with an interval, and plot the effects. D1_4_interaction_effects.ipynb Fit the interaction model 4 min Read the slope of each band on the log scale 5 min One more person, in cubic metres, for each household 6 min Average marginal effects by band with intervals 6 min The effect plot and the interval table 4 min ✱ Stretch: Check the course function against the marginaleffects package",
+      "text": "Lab 1.4 · 25 min Interaction and marginal effects Add a tariff-by-household-size interaction to the spline model, compute the average effect of one more person in cubic metres a month in each band with an interval, and plot the effects. Open in Colab Fit the interaction model 4 min Read the slope of each band on the log scale 5 min One more person, in cubic metres, for each household 6 min Average marginal effects by band with intervals 6 min The effect plot and the interval table 4 min ✱ Stretch: Check the course function against the marginaleffects package",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -483,7 +483,7 @@
       "n": 11,
       "session": 1,
       "title": "Linear against logistic",
-      "text": "Lab 2.1 · 25 min Linear against logistic Fit late payment with a linear model and a logistic model, count the predictions below zero and above one, and compare predicted with observed rates by decile. D2_1_linear_vs_logistic.ipynb Late-payment rates by band and autopay 4 min The linear probability model 5 min Predictions outside zero and one 4 min The logistic model 5 min Predicted against observed, by decile 7 min ✱ Stretch: Compare the two models' average difference for autopay",
+      "text": "Lab 2.1 · 25 min Linear against logistic Fit late payment with a linear model and a logistic model, count the predictions below zero and above one, and compare predicted with observed rates by decile. Open in Colab Late-payment rates by band and autopay 4 min The linear probability model 5 min Predictions outside zero and one 4 min The logistic model 5 min Predicted against observed, by decile 7 min ✱ Stretch: Compare the two models' average difference for autopay",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -555,7 +555,7 @@
       "n": 19,
       "session": 2,
       "title": "Three household profiles",
-      "text": "Lab 2.2 · 25 min Three household profiles Fit the late-payment model, turn the autopay coefficient into probability differences for three household profiles with intervals, and compare them with the single odds ratio. D2_2_three_profiles.ipynb Fit the model and read the odds ratios 5 min Describe the three profiles 3 min Predicted probabilities with and without autopay 6 min Differences with intervals 6 min One sentence per profile, without causal words 5 min ✱ Stretch: Compute the average marginal effect of autopay over all bills",
+      "text": "Lab 2.2 · 25 min Three household profiles Fit the late-payment model, turn the autopay coefficient into probability differences for three household profiles with intervals, and compare them with the single odds ratio. Open in Colab Fit the model and read the odds ratios 5 min Describe the three profiles 3 min Predicted probabilities with and without autopay 6 min Differences with intervals 6 min One sentence per profile, without causal words 5 min ✱ Stretch: Compute the average marginal effect of autopay over all bills",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -654,7 +654,7 @@
       "n": 30,
       "session": 3,
       "title": "Leaks with an exposure",
-      "text": "Lab 2.3 · 25 min Leaks with an exposure Turn weekly leak reports into a year's count per pipe segment, fit a Poisson model with log kilometre-years as an offset, and read material, age and pressure as rate ratios. D2_3_poisson_offset.ipynb Weekly reports into one count per segment 5 min Exposure: kilometres times years in service 4 min The Poisson model with an offset 6 min Rate ratios with intervals 6 min Expected leaks for two segments 4 min ✱ Stretch: Fit log length as a predictor in place of the offset and read its coefficient",
+      "text": "Lab 2.3 · 25 min Leaks with an exposure Turn weekly leak reports into a year's count per pipe segment, fit a Poisson model with log kilometre-years as an offset, and read material, age and pressure as rate ratios. Open in Colab Weekly reports into one count per segment 5 min Exposure: kilometres times years in service 4 min The Poisson model with an offset 6 min Rate ratios with intervals 6 min Expected leaks for two segments 4 min ✱ Stretch: Fit log length as a predictor in place of the offset and read its coefficient",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -726,7 +726,7 @@
       "n": 38,
       "session": 4,
       "title": "Dispersion and the negative binomial",
-      "text": "Lab 2.4 · 25 min Dispersion and the negative binomial Test the leak model's dispersion, refit it as a negative binomial model, and set rate ratios and expected counts with their intervals side by side for the two models. D2_4_negative_binomial.ipynb Variance against mean in groups 5 min The Pearson dispersion statistic 4 min The negative binomial fit 5 min Standard errors and intervals side by side 6 min Effects on the count scale 5 min ✱ Stretch: Run the auxiliary-regression test of dispersion",
+      "text": "Lab 2.4 · 25 min Dispersion and the negative binomial Test the leak model's dispersion, refit it as a negative binomial model, and set rate ratios and expected counts with their intervals side by side for the two models. Open in Colab Variance against mean in groups 5 min The Pearson dispersion statistic 4 min The negative binomial fit 5 min Standard errors and intervals side by side 6 min Effects on the count scale 5 min ✱ Stretch: Run the auxiliary-regression test of dispersion",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -852,7 +852,7 @@
       "n": 12,
       "session": 1,
       "title": "Binned residuals",
-      "text": "Lab 3.1 · 25 min Binned residuals Draw binned residual plots for the previous analyst's late-payment model, find the bill term that should be on the log scale, refit, and write the first line of the diagnosis log. D3_1_binned_residuals.ipynb Fit the previous analyst's model as he wrote it 3 min Raw residuals, and why they do not help 3 min Binned residuals against each predictor 8 min Add the log term and refit 6 min The first line of the diagnosis log 5 min ✱ Stretch: Draw binned residuals against the fitted probability; then read the log-bill coefficient for a 10% higher and a doubled bill",
+      "text": "Lab 3.1 · 25 min Binned residuals Draw binned residual plots for the previous analyst's late-payment model, find the bill term that should be on the log scale, refit, and write the first line of the diagnosis log. Open in Colab Fit the previous analyst's model as he wrote it 3 min Raw residuals, and why they do not help 3 min Binned residuals against each predictor 8 min Add the log term and refit 6 min The first line of the diagnosis log 5 min ✱ Stretch: Draw binned residuals against the fitted probability; then read the log-bill coefficient for a 10% higher and a doubled bill",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -924,7 +924,7 @@
       "n": 20,
       "session": 2,
       "title": "Influential districts",
-      "text": "Lab 3.2 · 25 min Influential districts Fit the previous analyst's district model of leaks per 100 km, find the three most influential districts, refit without them, then trace two to a unit error in the pipe lengths and keep the third. D3_2_influential_districts.ipynb Fit the district model 3 min Leverage and Cook's distance 6 min The three districts and the refit without them 6 min Recompute the kilometres from the segment table 6 min The second line of the diagnosis log 4 min ✱ Stretch: Compute DFBETA for the age coefficient",
+      "text": "Lab 3.2 · 25 min Influential districts Fit the previous analyst's district model of leaks per 100 km, find the three most influential districts, refit without them, then trace two to a unit error in the pipe lengths and keep the third. Open in Colab Fit the district model 3 min Leverage and Cook's distance 6 min The three districts and the refit without them 6 min Recompute the kilometres from the segment table 6 min The second line of the diagnosis log 4 min ✱ Stretch: Compute DFBETA for the age coefficient",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -996,7 +996,7 @@
       "n": 28,
       "session": 3,
       "title": "The share of zeros",
-      "text": "Lab 3.3 · 25 min The share of zeros Simulate replicate leak counts from the Poisson and negative binomial fits, compare the share of segments with no leak and the largest count with the observed values, and log the result. D3_3_share_of_zeros.ipynb Observed share of zeros and largest count 3 min Simulate from the Poisson fit 7 min Simulate from the negative binomial fit 6 min Where the observed values fall 5 min The third line of the diagnosis log 4 min ✱ Stretch: Add the uncertainty of the coefficients to the simulation",
+      "text": "Lab 3.3 · 25 min The share of zeros Simulate replicate leak counts from the Poisson and negative binomial fits, compare the share of segments with no leak and the largest count with the observed values, and log the result. Open in Colab Observed share of zeros and largest count 3 min Simulate from the Poisson fit 7 min Simulate from the negative binomial fit 6 min Where the observed values fall 5 min The third line of the diagnosis log 4 min ✱ Stretch: Add the uncertainty of the coefficients to the simulation",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1068,7 +1068,7 @@
       "n": 36,
       "session": 4,
       "title": "Separation and robust errors",
-      "text": "Lab 3.4 · 25 min Separation and robust errors Repair the previous analyst's logistic fit, which a notice flag separates, then find the funnel in his consumption model, set classical and heteroskedasticity-consistent errors side by side, and close the diagnosis log with the corrected models. D3_4_separation_hc.ipynb The separated fit and its symptoms 5 min The cross-table that explains it, and the repair 5 min The funnel in the consumption model 5 min Classical against robust standard errors 5 min The full diagnosis log and the corrected models 5 min ✱ Stretch: Fit the separated model with a small penalty and compare",
+      "text": "Lab 3.4 · 25 min Separation and robust errors Repair the previous analyst's logistic fit, which a notice flag separates, then find the funnel in his consumption model, set classical and heteroskedasticity-consistent errors side by side, and close the diagnosis log with the corrected models. Open in Colab The separated fit and its symptoms 5 min The cross-table that explains it, and the repair 5 min The funnel in the consumption model 5 min Classical against robust standard errors 5 min The full diagnosis log and the corrected models 5 min ✱ Stretch: Fit the separated model with a small penalty and compare",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1194,7 +1194,7 @@
       "n": 12,
       "session": 1,
       "title": "Clustered standard errors",
-      "text": "Lab 4.1 · 25 min Clustered standard errors Estimate the consumption difference of pressure-managed districts with naive and district-clustered standard errors side by side, and explain why the interval widens many times for the district-level term and little for household size. D4_1_clustered_errors.ipynb Which predictors vary by household and which by district 4 min The naive fit 4 min Errors clustered by district 6 min The ratio of standard errors, term by term 6 min Two sentences that explain the change 5 min ✱ Stretch: Resample whole districts and compare the bootstrap interval",
+      "text": "Lab 4.1 · 25 min Clustered standard errors Estimate the consumption difference of pressure-managed districts with naive and district-clustered standard errors side by side, and explain why the interval widens many times for the district-level term and little for household size. Open in Colab Which predictors vary by household and which by district 4 min The naive fit 4 min Errors clustered by district 6 min The ratio of standard errors, term by term 6 min Two sentences that explain the change 5 min ✱ Stretch: Resample whole districts and compare the bootstrap interval",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 25,
       "session": 2,
       "title": "Meters to their first fault",
-      "text": "Lab 4.2 · 25 min Meters to their first fault Follow 1,200 pilot smart meters of two makes to their first fault, show why the two quick medians are too short, build the Kaplan-Meier curve by hand, fit a Cox model and write two sentences for the asset manager. D4_2_time_to_event.ipynb Who was followed, and for how long 4 min Two quick medians, both too short 5 min The Kaplan-Meier curve by hand 6 min A first hazard model 6 min Two sentences for the asset manager 4 min ✱ Stretch: Fit the hazard ratio on the first year and on the meters still at risk after it, and compare",
+      "text": "Lab 4.2 · 25 min Meters to their first fault Follow 1,200 pilot smart meters of two makes to their first fault, show why the two quick medians are too short, build the Kaplan-Meier curve by hand, fit a Cox model and write two sentences for the asset manager. Open in Colab Who was followed, and for how long 4 min Two quick medians, both too short 5 min The Kaplan-Meier curve by hand 6 min A first hazard model 6 min Two sentences for the asset manager 4 min ✱ Stretch: Fit the hazard ratio on the first year and on the meters still at risk after it, and compare",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 34,
       "session": 3,
       "title": "Ridge and lasso",
-      "text": "Lab 4.3 · 25 min Ridge and lasso Remove the candidate columns a utility could not justify for supply planning, tune ridge and lasso on the remaining 120 predictors, plot the coefficient paths and count how often each predictor is selected over bootstrap samples. D4_3_ridge_lasso.ipynb Remove the columns that fail data minimisation 4 min Ridge path and cross-validated penalty 5 min Lasso path and cross-validated penalty 5 min Selection frequency over bootstrap samples 7 min Which selections to trust 4 min ✱ Stretch: Fit ordinary least squares on half the data after selecting on the other half",
+      "text": "Lab 4.3 · 25 min Ridge and lasso Remove the candidate columns a utility could not justify for supply planning, tune ridge and lasso on the remaining 120 predictors, plot the coefficient paths and count how often each predictor is selected over bootstrap samples. Open in Colab Remove the columns that fail data minimisation 4 min Ridge path and cross-validated penalty 5 min Lasso path and cross-validated penalty 5 min Selection frequency over bootstrap samples 7 min Which selections to trust 4 min ✱ Stretch: Fit ordinary least squares on half the data after selecting on the other half",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1464,7 +1464,7 @@
       "n": 42,
       "session": 4,
       "title": "A one-page model report",
-      "text": "Lab 4.4 · 25 min A one-page model report Draft a one-page report of the consumption model from the supplied results, check it for numbers, intervals and limits, then choose a capstone brief and write its estimand and use. D4_4_model_report.ipynb The question, the use and the estimand 5 min Model, family and diagnostics 5 min Effects with intervals in the reader's units 6 min Limits, and what the coefficients are not 4 min Choose a capstone brief and write its estimand 5 min ✱ Stretch: Ask a neighbour to find one causal word in your report",
+      "text": "Lab 4.4 · 25 min A one-page model report Draft a one-page report of the consumption model from the supplied results, check it for numbers, intervals and limits, then choose a capstone brief and write its estimand and use. Open in Colab The question, the use and the estimand 5 min Model, family and diagnostics 5 min Effects with intervals in the reader's units 6 min Limits, and what the coefficients are not 4 min Choose a capstone brief and write its estimand 5 min ✱ Stretch: Ask a neighbour to find one causal word in your report",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

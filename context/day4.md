@@ -129,7 +129,7 @@ Lab 4.1 · 25 min
 
 Estimate the consumption difference of pressure-managed districts with naive and district-clustered standard errors side by side, and explain why the interval widens many times for the district-level term and little for household size.
 
-[D4_1_clustered_errors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_1_clustered_errors.ipynb)
 
 - [ ] Which predictors vary by household and which by district (4 min)
 - [ ] The naive fit (4 min)
@@ -294,7 +294,7 @@ Lab 4.2 · 25 min
 
 Follow 1,200 pilot smart meters of two makes to their first fault, show why the two quick medians are too short, build the Kaplan-Meier curve by hand, fit a Cox model and write two sentences for the asset manager.
 
-[D4_2_time_to_event.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_2_time_to_event.ipynb)
 
 - [ ] Who was followed, and for how long (4 min)
 - [ ] Two quick medians, both too short (5 min)
@@ -383,7 +383,7 @@ Lab 4.3 · 25 min
 
 Remove the candidate columns a utility could not justify for supply planning, tune ridge and lasso on the remaining 120 predictors, plot the coefficient paths and count how often each predictor is selected over bootstrap samples.
 
-[D4_3_ridge_lasso.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_3_ridge_lasso.ipynb)
 
 - [ ] Remove the columns that fail data minimisation (4 min)
 - [ ] Ridge path and cross-validated penalty (5 min)
@@ -465,7 +465,7 @@ Lab 4.4 · 25 min
 
 Draft a one-page report of the consumption model from the supplied results, check it for numbers, intervals and limits, then choose a capstone brief and write its estimand and use.
 
-[D4_4_model_report.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D4_4_model_report.ipynb)
 
 - [ ] The question, the use and the estimand (5 min)
 - [ ] Model, family and diagnostics (5 min)

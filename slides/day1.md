@@ -121,7 +121,7 @@ Lab 1.1 · 25 min
 
 Label five published regression claims descriptive, predictive or causal, decide whether the evidence named supports each, and write the estimand of two of them.
 
-[D1_1_three_uses.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_1_three_uses.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_1_three_uses.ipynb)
 
 - [ ] Read the five claims and the evidence each names (4 min)
 - [ ] Label the use each claim states (6 min)
@@ -227,7 +227,7 @@ Lab 1.2 · 25 min
 
 Simulate monthly consumption for 40,000 households from a known model, recover its coefficients, count the coverage of the intervals over repeated simulations and see the bias of a model that leaves out the tariff band.
 
-[D1_2_fake_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_2_fake_data.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_2_fake_data.ipynb)
 
 - [ ] Write the simulator with known coefficients (7 min)
 - [ ] Fit and compare estimates with the truth (4 min)
@@ -347,7 +347,7 @@ Lab 1.3 · 25 min
 
 Fit log consumption with a straight temperature term and with a spline, compare them, and plot the spline's curve in cubic metres with its 95% band, using the mean and not the median on the original scale.
 
-[D1_3_temperature_spline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_3_temperature_spline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_3_temperature_spline.ipynb)
 
 - [ ] Log consumption against temperature (4 min)
 - [ ] The straight-line model and its residual pattern (5 min)
@@ -448,7 +448,7 @@ Lab 1.4 · 25 min
 
 Add a tariff-by-household-size interaction to the spline model, compute the average effect of one more person in cubic metres a month in each band with an interval, and plot the effects.
 
-[D1_4_interaction_effects.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_4_interaction_effects.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-301/blob/main/labs/D1_4_interaction_effects.ipynb)
 
 - [ ] Fit the interaction model (4 min)
 - [ ] Read the slope of each band on the log scale (5 min)
