@@ -209,4 +209,4 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 
 SDAIA Academy · Data Science Track · Regression and Generalised Linear Modelling
 
-Course version 2027.4.0 · engine 1.1.0 · built 2026-12-15 · commit 61b2a5e
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-15 · commit 61b2a5e
