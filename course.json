@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-301",
   "code": "DS-301",
-  "version": "2027.5.1",
+  "version": "2027.6.0",
   "lang": "en",
   "title": {
     "en": "Regression and Generalised Linear Modelling",
@@ -21,7 +21,7 @@
   "prerequisites": [
     "DS-201 Statistical Inference by Simulation",
     "Fits a simple linear regression and reads its coefficient table",
-    "Pre-work: about two hours on simple regression, labs/P0_prework_simple_regression.ipynb, before the supervised entry quiz",
+    "Pre-work: about two hours on simple regression, labs/P0_prework_simple_regression.ipynb, before Day 1. It ends with three questions to check yourself",
     "Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
   ],
   "site": {

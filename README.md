@@ -78,10 +78,10 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 
 ## How the course is assessed
 
-- AI-off entry and exit checks on reading and specifying models (20%). They are supervised and are not in this repository; the practice questions on the course page are of the same kind.
-- The capstone, scored with the rubric above (60%), and its live defence (20%).
-- Passing: 70% overall and at least 60% on both the capstone rubric and the supervised check. Authenticity rests on the commit history, the run logs and the change the assessor makes in the defence.
-- AI policy: no assistant in the supervised checks and in each lab's first fit and interpretation; a hint-only tutor in the lab extensions (`labs/tutor_instruction.md`); any assistant in the capstone, which is defended live.
+- The capstone, scored with the rubric above (75%), and its live defence (25%).
+- The practice questions on the course page are a self-check on reading and specifying models. They carry no marks.
+- Passing: 70% overall and at least 60% on the capstone rubric. Authenticity rests on the commit history, the run logs and the change the assessor makes in the defence.
+- AI policy: no assistant in each lab's first fit and interpretation; a hint-only tutor in the lab extensions (`labs/tutor_instruction.md`); any assistant in the capstone, which is defended live.
 
 ## How the course is organised
 
@@ -91,7 +91,7 @@ Four teaching days of four sessions, each about 25 minutes of ideas and a 25-min
 
 - DS-201 Statistical Inference by Simulation
 - Fits a simple linear regression and reads its coefficient table
-- Pre-work: about two hours on simple regression, `labs/P0_prework_simple_regression.ipynb`, before the supervised entry quiz
+- Pre-work: about two hours on simple regression, `labs/P0_prework_simple_regression.ipynb`, before Day 1. It ends with three questions to check yourself
 - Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run `labs/00_setup_check.ipynb` before Day 1; see `labs/README.md`
 
 <!-- academy:tools -->

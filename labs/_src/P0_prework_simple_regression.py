@@ -1,11 +1,11 @@
 # %% [markdown]
 # # Pre-work · Simple regression
 #
-# About two hours, before Day 1 and the supervised entry quiz.
+# About two hours, before Day 1.
 #
 # This notebook is a self-contained refresher of the ideas Day 1 assumes, and Day 1 opens with a one-slide recap of the same ideas. It is not a new course in least squares: fitting a line, reading its slope and intercept, its standard error and interval, its residuals, and the difference between an interval for a mean and an interval for one new household. It uses the bills of a water utility, the fictional case organisation of the course. Work through it at your own pace; each exercise has a stored answer, so the notebook runs to the end even if you skip one.
 #
-# **AI policy.** Work without an assistant: the entry quiz is supervised and asks the same things.
+# **AI policy.** Work without an assistant: Day 1 assumes you can do these steps yourself.
 #
 # **Reference state.** `data/bills.csv`, loaded fresh.
 #
@@ -238,7 +238,7 @@ U.note("Checked: the interval you computed matches statsmodels', and the spread 
        "Not checked: whether the line is the right shape. Day 1 asks that question, on the log scale and with a spline for temperature.")
 
 # %% [markdown]
-# ## Before the entry quiz
+# ## Check yourself before Day 1
 #
 # 1. What does the slope say, and what does it not say?
 #    <details><summary>Answer</summary>It compares the average consumption of households that differ by one member; it does not say what adding a member to a household would do.</details>

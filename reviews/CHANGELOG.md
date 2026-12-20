@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.6.0 (2026-12-20)
+
+The course now promises only what it holds, and one solution is corrected.
+
+- Assessment: the supervised entry and exit checks are no longer promised, because the course holds no items for them. Their 20% is shared between the other two parts: the capstone counts for 75% and the live defence for 25%. Passing is 70% overall and at least 60% on the capstone rubric. Changed in the README, the capstone brief, the labs' README, the tutor instruction and the pre-work notebook.
+- Pre-work: the notebook stays. Its three closing questions are now a check of your own before Day 1, without marks.
+- Lab 1.2, solution of the stretch item: it added a second, weaker error to the first, so the effect hardly showed (95% of the classical intervals and 97% of the HC3 intervals held the planted value). It now draws one error with the spread the task states, and prints 91% and 96%. The notes of `coverage` on Day 1 no longer explain a difference.
+- No outcome, checkpoint key, practice question or data file changed.
+
 ## 2027.5.1 (2026-12-20)
 
 Corrections after a check of every figure against full-mode runs of the labs. Text only: no lab code, data, outcome or answer key changed.

@@ -39,7 +39,7 @@ Each brief contains at least one problem that your diagnostics should find. Find
 | Interpretation | 20 | Effects in the planner's units; no claim the design cannot carry; limits stated |
 | Reproducibility | 10 | A fresh clone reruns from the raw data to the same numbers |
 
-The capstone rubric counts for 60% of the course result. Passing needs 70% overall and at least 60% on both the capstone rubric and the supervised check.
+The capstone rubric counts for 75% of the course result and the live defence for 25%. Passing needs 70% overall and at least 60% on the capstone rubric.
 
 ## Assistants
 
