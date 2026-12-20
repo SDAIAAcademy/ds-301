@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -104,7 +104,7 @@ Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 - **0** against household size
 - **1** against past late payments
 
-> **What goes wrong.** A misfit in one predictor is averaged away when residuals are binned by the fitted probability, which mixes all predictors. The stretch item tests it.
+> **What goes wrong.** A misfit in one predictor can be partly averaged away when residuals are binned by the fitted probability, which mixes all predictors. The stretch item tests it.
 
 #### [day3#log-line-one] A log line names the problem, the evidence with its number, and the fix
 

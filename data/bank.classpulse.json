@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 11
     },
     {
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 20
     },
     {
@@ -135,8 +135,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 31
     },
     {
@@ -171,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 40
     },
     {
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 11
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 19
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 30
     },
     {
@@ -326,7 +326,7 @@
       "options": [
         "A much smaller rate ratio, since the Poisson estimate is inflated",
         "The same interval, with a better AIC",
-        "A similar rate ratio with an interval about one and a half times as wide",
+        "A similar rate ratio with an interval more than one and a half times as wide",
         "No answer: overdispersed counts need a separate model for the zeros"
       ],
       "key": {
@@ -342,7 +342,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Both models describe the same mean; the negative binomial admits the extra variance, which widens the intervals by about the square root of the dispersion.",
+      "explanation": "Both models describe the same mean; the negative binomial admits the extra variance, which widens the intervals by more than √2.3, about 1.5.",
       "misconceptions": [
         "Thinks overdispersion biases the estimate itself; it mainly understates its uncertainty",
         "Thinks the extra parameter only changes the fit statistics",
@@ -352,8 +352,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 38
     },
     {
@@ -378,7 +378,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A rate ratio compares rates per kilometre-year; with dispersion 2.3 the honest interval is about one and a half times as wide, as the negative binomial showed.",
+      "explanation": "A rate ratio compares rates per kilometre-year; with dispersion 2.3 the honest interval is about 1.8 times as wide, as the negative binomial showed.",
       "misconceptions": [
         "Reads a rate ratio as a difference in counts",
         "",
@@ -388,8 +388,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 3
     },
     {
@@ -424,8 +424,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 11
     },
     {
@@ -460,8 +460,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 19
     },
     {
@@ -496,8 +496,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 27
     },
     {
@@ -532,8 +532,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 35
     },
     {
@@ -568,8 +568,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 3
     },
     {
@@ -604,8 +604,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 11
     },
     {
@@ -640,8 +640,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 24
     },
     {
@@ -676,8 +676,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 33
     },
     {
@@ -712,8 +712,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 41
     },
     {
@@ -748,8 +748,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 7
     },
     {
@@ -784,8 +784,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 8
     },
     {
@@ -820,14 +820,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 7
     },
     {
       "id": "q-fake-01",
       "type": "single",
-      "prompt": "You simulate 200 data sets from a known model, fit each, and find that 81% of the 95% intervals for one coefficient contain its planted value. What does that tell you?",
+      "prompt": "You simulate 200 data sets from a known model, fit each, and find that 81% of the 95% intervals for one coefficient contain its planted value. The 200 estimates average the planted value. What does that tell you?",
       "options": [
         "The planted value is probably wrong, since the fitted estimates disagree with it",
         "The intervals are too narrow for this design: the standard errors or the model are wrong",
@@ -856,8 +856,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 17
     },
     {
@@ -888,8 +888,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 19
     },
     {
@@ -924,8 +924,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 18
     },
     {
@@ -960,8 +960,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 28
     },
     {
@@ -996,8 +996,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 27
     },
     {
@@ -1032,8 +1032,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 30
     },
     {
@@ -1068,8 +1068,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 24
     },
     {
@@ -1104,8 +1104,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 26
     },
     {
@@ -1140,8 +1140,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 34
     },
     {
@@ -1176,8 +1176,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 35
     },
     {
@@ -1212,8 +1212,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 36
     },
     {
@@ -1248,8 +1248,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 24
     },
     {
@@ -1280,8 +1280,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 6
     },
     {
@@ -1316,8 +1316,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 10
     },
     {
@@ -1352,8 +1352,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 14
     },
     {
@@ -1389,8 +1389,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 18
     },
     {
@@ -1425,8 +1425,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 16
     },
     {
@@ -1461,8 +1461,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 24
     },
     {
@@ -1497,8 +1497,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 28
     },
     {
@@ -1533,8 +1533,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 26
     },
     {
@@ -1570,8 +1570,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 34
     },
     {
@@ -1607,8 +1607,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 36
     },
     {
@@ -1643,8 +1643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 7
     },
     {
@@ -1679,8 +1679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 9
     },
     {
@@ -1715,8 +1715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 8
     },
     {
@@ -1751,8 +1751,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 16
     },
     {
@@ -1788,8 +1788,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 17
     },
     {
@@ -1825,8 +1825,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 17
     },
     {
@@ -1861,8 +1861,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 23
     },
     {
@@ -1887,18 +1887,18 @@
       "scored": true,
       "timer": 120,
       "displayMode": "full",
-      "explanation": "The model was fitted to match the mean, so that check says little. The 512 zeros are far above every replicate (at most 361), so the counts vary more than a Poisson allows; the simpler fix to test next is a negative binomial.",
+      "explanation": "The model was fitted to match the mean, so that check says little. The 512 zeros are far above the replicates (95th percentile 361), so the counts vary more than a Poisson allows; the simpler fix to test next is a negative binomial.",
       "misconceptions": [
         "Checks a statistic the model was fitted to match",
-        "Treats a value far outside all replicates as a small difference",
+        "Treats a value far above the replicates' 95th percentile as a small difference",
         "Jumps to a more complex model before the simpler repair has failed the check",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 26
     },
     {
@@ -1933,8 +1933,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 31
     },
     {
@@ -1965,8 +1965,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 33
     },
     {
@@ -2001,8 +2001,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 33
     },
     {
@@ -2037,8 +2037,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 6
     },
     {
@@ -2073,8 +2073,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 8
     },
     {
@@ -2109,8 +2109,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 7
     },
     {
@@ -2145,8 +2145,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 16
     },
     {
@@ -2181,8 +2181,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 17
     },
     {
@@ -2217,8 +2217,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 23
     },
     {
@@ -2253,8 +2253,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 20
     },
     {
@@ -2290,8 +2290,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 28
     },
     {
@@ -2326,8 +2326,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 30
     },
     {
@@ -2362,8 +2362,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 31
     },
     {
@@ -2399,8 +2399,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 32
     },
     {
@@ -2435,8 +2435,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 37
     },
     {
@@ -2471,8 +2471,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000,
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000,
       "slide": 37
     },
     {
@@ -2507,8 +2507,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000
     },
     {
       "id": "q-capstone-02",
@@ -2543,8 +2543,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000
     },
     {
       "id": "q-capstone-03",
@@ -2578,8 +2578,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000
     },
     {
       "id": "q-capstone-04",
@@ -2609,8 +2609,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730642000,
-      "updatedAt": 1797730642000
+      "createdAt": 1797757871000,
+      "updatedAt": 1797757871000
     }
   ]
 }

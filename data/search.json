@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:37:22Z",
-    "version": "2027.5.0",
-    "commit": "2a4313b"
+    "at": "2026-12-20T09:11:11Z",
+    "version": "2027.5.1",
+    "commit": "1cf26c4"
   },
   "lang": "en",
   "dir": "ltr",
@@ -735,7 +735,7 @@
       "n": 38,
       "session": 4,
       "title": "What does a dispersion of 2.3 change?",
-      "text": "Checkpoint What does a dispersion of 2.3 change? A Poisson model of leak counts has a Pearson dispersion of 2.3. Its rate ratio for asbestos cement is 1.62 with a 95% interval of 1.38 to 1.91. What should the network engineer expect from a negative binomial refit? A much smaller rate ratio, since the Poisson estimate is inflated The same interval, with a better AIC A similar rate ratio with an interval about one and a half times as wide No answer: overdispersed counts need a separate model for the zeros",
+      "text": "Checkpoint What does a dispersion of 2.3 change? A Poisson model of leak counts has a Pearson dispersion of 2.3. Its rate ratio for asbestos cement is 1.62 with a 95% interval of 1.38 to 1.91. What should the network engineer expect from a negative binomial refit? A much smaller rate ratio, since the Poisson estimate is inflated The same interval, with a better AIC A similar rate ratio with an interval more than one and a half times as wide No answer: overdispersed counts need a separate model for the zeros",
       "href": "../slides/day2.html#check-dispersion"
     },
     {
@@ -843,7 +843,7 @@
       "n": 9,
       "session": 1,
       "title": "Binned residuals against each predictor and against the fitted probability",
-      "text": "Where to bin Binned residuals against each predictor and against the fitted probability 7 bins outside, against the bill 0 against household size 1 against past late payments What goes wrong. A misfit in one predictor is averaged away when residuals are binned by the fitted probability, which mixes all predictors. The stretch item tests it.",
+      "text": "Where to bin Binned residuals against each predictor and against the fitted probability 7 bins outside, against the bill 0 against household size 1 against past late payments What goes wrong. A misfit in one predictor can be partly averaged away when residuals are binned by the fitted probability, which mixes all predictors. The stretch item tests it.",
       "href": "../slides/day3.html#per-predictor"
     },
     {
@@ -1437,7 +1437,7 @@
       "n": 37,
       "session": 4,
       "title": "Write m³ and percentages, never coefficients on a log scale",
-      "text": "The reader's units Write m³ and percentages, never coefficients on a log scale Not for the planner For the planner household_size:villa 0.020 (SE 0.004) Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff five spline coefficients for temperature A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C pressure_managed −0.081, clustered SE 0.044 Programme districts used 7.8% less (from 15.3% less to 0.5% more)",
+      "text": "The reader's units Write m³ and percentages, never coefficients on a log scale Not for the planner For the planner household_size:villa 0.019 (SE 0.002) Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff five spline coefficients for temperature A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C pressure_managed −0.081, clustered SE 0.044 Programme districts used 7.8% less (from 15.3% less to 0.5% more)",
       "href": "../slides/day4.html#readers-units"
     },
     {

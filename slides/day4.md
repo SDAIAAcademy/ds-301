@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -434,7 +434,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 | Not for the planner | For the planner |
 | --- | --- |
-| household_size:villa 0.020 (SE 0.004) | Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff |
+| household_size:villa 0.019 (SE 0.002) | Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff |
 | five spline coefficients for temperature | A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C |
 | pressure_managed −0.081, clustered SE 0.044 | Programme districts used 7.8% less (from 15.3% less to 0.5% more) |
 

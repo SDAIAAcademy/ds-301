@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-301/index.html"
@@ -209,4 +209,4 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 
 SDAIA Academy · Data Science Track · Regression and Generalised Linear Modelling
 
-Course version 2027.5.0 · engine 1.1.1 · built 2026-12-20 · commit 2a4313b
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-20 · commit 1cf26c4

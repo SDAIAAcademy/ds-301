@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -458,7 +458,7 @@ Figure: Rate ratios with 95% intervals: Poisson in coral, negative binomial in t
 
 - A. A much smaller rate ratio, since the Poisson estimate is inflated
 - B. The same interval, with a better AIC
-- C. A similar rate ratio with an interval about one and a half times as wide
+- C. A similar rate ratio with an interval more than one and a half times as wide
 - D. No answer: overdispersed counts need a separate model for the zeros
 
 #### [day2#lab-2-4] Dispersion and the negative binomial

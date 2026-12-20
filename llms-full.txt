@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -954,7 +954,7 @@ Figure: Rate ratios with 95% intervals: Poisson in coral, negative binomial in t
 
 - A. A much smaller rate ratio, since the Poisson estimate is inflated
 - B. The same interval, with a better AIC
-- C. A similar rate ratio with an interval about one and a half times as wide
+- C. A similar rate ratio with an interval more than one and a half times as wide
 - D. No answer: overdispersed counts need a separate model for the zeros
 
 #### [day2#lab-2-4] Dispersion and the negative binomial
@@ -1079,7 +1079,7 @@ Figure: Mean residual in 20 bins of 2,000 bills. Lab 3.1.
 - **0** against household size
 - **1** against past late payments
 
-> **What goes wrong.** A misfit in one predictor is averaged away when residuals are binned by the fitted probability, which mixes all predictors. The stretch item tests it.
+> **What goes wrong.** A misfit in one predictor can be partly averaged away when residuals are binned by the fitted probability, which mixes all predictors. The stretch item tests it.
 
 #### [day3#log-line-one] A log line names the problem, the evidence with its number, and the fix
 
@@ -1827,7 +1827,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 | Not for the planner | For the planner |
 | --- | --- |
-| household_size:villa 0.020 (SE 0.004) | Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff |
+| household_size:villa 0.019 (SE 0.002) | Each extra member: 5.0 m³ a month for villas (4.8 to 5.2), 2.3 on the standard tariff |
 | five spline coefficients for temperature | A typical household: 20.7 m³ in a 30 °C month, 37.9 m³ (37.3 to 38.4) at 40 °C |
 | pressure_managed −0.081, clustered SE 0.044 | Programme districts used 7.8% less (from 15.3% less to 0.5% more) |
 
