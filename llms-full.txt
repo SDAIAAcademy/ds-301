@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -310,7 +310,7 @@ smf.ols("log_m3 ~ household_size + tariff_band"
         " + bs(temperature_c, df=5)", data=b).fit()
 ```
 
-> **Outside the data.** A spline says nothing beyond 16 to 42 °C. Predictions there need a stated reason.
+> **Outside the data.** A spline says nothing beyond its data, here 14 to 43 °C. Predictions there need a stated reason.
 
 #### [day1#temp-curve] Consumption is flat until about 28 °C, then doubles by 40 °C
 

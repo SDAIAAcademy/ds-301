@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T21:37:59Z",
-    "version": "2027.4.0",
-    "commit": "61b2a5e"
+    "at": "2026-12-20T01:37:22Z",
+    "version": "2027.5.0",
+    "commit": "2a4313b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -231,7 +231,7 @@
       "n": 25,
       "session": 3,
       "title": "A spline lets the data choose the curve; you choose only how flexible",
-      "text": "A flexible term A spline lets the data choose the curve; you choose only how flexible The pieces meet smoothly at points called knots. bs(temperature_c, df=5): five degrees of freedom, five columns; the model weights them. Its coefficients mean nothing alone: read the curve. smf.ols(\"log_m3 ~ household_size + tariff_band\" \" + bs(temperature_c, df=5)\", data=b).fit() Outside the data. A spline says nothing beyond 16 to 42 °C. Predictions there need a stated reason.",
+      "text": "A flexible term A spline lets the data choose the curve; you choose only how flexible The pieces meet smoothly at points called knots. bs(temperature_c, df=5): five degrees of freedom, five columns; the model weights them. Its coefficients mean nothing alone: read the curve. smf.ols(\"log_m3 ~ household_size + tariff_band\" \" + bs(temperature_c, df=5)\", data=b).fit() Outside the data. A spline says nothing beyond its data, here 14 to 43 °C. Predictions there need a stated reason.",
       "href": "../slides/day1.html#what-a-spline-is"
     },
     {

@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T21:37:59Z",
-    "version": "2027.4.0",
-    "commit": "61b2a5e"
+    "at": "2026-12-20T01:37:22Z",
+    "version": "2027.5.0",
+    "commit": "2a4313b"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 177,
-    "words": 12255,
+    "words": 12258,
     "notes": 161,
     "notes_ratio": 0.91,
     "activities": 19,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Linear models that answer a question",
       "slides": 43,
-      "words": 3134,
+      "words": 3137,
       "notes": 39,
       "notes_ratio": 0.91,
       "activities": 4,
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Transformations and splines",
           "slides": 11,
-          "words": 870,
+          "words": 873,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
