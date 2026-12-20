@@ -70,7 +70,7 @@
     <li class="frag">One step on it moves p most near 0.5 and least near 0 or 1.</li>
     <li class="frag">A straight line on the logit scale is the <dfn data-term="logistic model|logistic regression">logistic model</dfn>.</li>
   </ul>
-  <aside class="notes"><p>Ask which scale would do it; let the room suggest transforming p. Press 1: log(p / (1 − p)) for five values; ask what it does as p nears 1. Press 2: the name, and its range. Press 3: equal steps move p by different amounts, which is why autopay's points differ by household in session 2. Press 4: the logistic model.</p><p>Write it on the board: log(p / (1 − p)) = β₀ + β·x, so p = 1 / (1 + e^(−η)) with η = β₀ + β·x. The values are rounded: logit(0.04) = −3.18, logit(0.2) = −1.39. In R: glm(family = binomial).</p></aside>
+  <aside class="notes"><p>The breadcrumb names the scale, so ask how to build it: what could be done to p, using p and 1 − p, so that the result has no lower or upper bound? Press 1: log(p / (1 − p)) for five values; ask what it does as p nears 1. Press 2: what the name stands for, and its range. Press 3: equal steps move p by different amounts, which is why autopay's points differ by household in session 2. Press 4: the logistic model.</p><p>Write it on the board: log(p / (1 − p)) = β₀ + β·x, so p = 1 / (1 + e^(−η)) with η = β₀ + β·x. The values are rounded: logit(0.04) = −3.18, logit(0.2) = −1.39. In R: glm(family = binomial).</p></aside>
 </section>
 
 <section class="slide" id="family-from-outcome" data-lo="LO2" data-label="Family and link">
@@ -464,7 +464,7 @@
     <tr class="hl frag"><td>first faults of meters</td><td>weeks each meter was followed</td><td>faults per 1,000 meter-weeks</td></tr>
   </table>
   <p class="lead mt frag">Day 4 returns to the last row: time to a fault, when most meters have not failed yet.</p>
-  <aside class="notes"><p>Ask the room for another count with an exposure before the presses. Press 1: meters followed for different lengths of time. Press 2: Day 4's question. The exposure is whatever the count would grow in proportion to if nothing else changed. Capstone brief C1 uses the second row. The third row is the bridge to Day 4, session 2: counting faults per meter-week keeps every meter still working in the denominator.</p></aside>
+  <aside class="notes"><p>Ask the room for another count with an exposure before the presses. Press 1: complaints, with customers times months. Press 2: meters followed for different lengths of time. Press 3: Day 4's question. The exposure is whatever the count would grow in proportion to if nothing else changed. Capstone brief C1 uses the second row. The third row is the bridge to Day 4, session 2: counting faults per meter-week keeps every meter still working in the denominator.</p></aside>
 </section>
 
 <section class="slide" id="check-offset" data-lo="LO2">
@@ -634,7 +634,7 @@
     <div class="stat frag"><div class="big">10.8</div><div class="lbl">negative binomial: 4.7 to 16.9</div></div>
   </div>
   <div class="callout tip mt frag"><b>The evidence of LO2.</b> Effects on the count scale with honest intervals.</div>
-  <aside class="notes"><p>Lab 2.4, step 5. The Poisson difference shows first; ask how the negative binomial's interval will compare. Press 1: nearly twice as wide. Press 2: the evidence of LO2, next to lab 2.2's differences on the probability scale. Average over all segments' ages and pressures of the difference in expected leaks on 10 km for a year, asbestos cement minus PVC, from U.contrast with scale="count". The negative binomial interval is nearly twice as wide.</p></aside>
+  <aside class="notes"><p>Lab 2.4, step 5. The Poisson difference shows first, with an interval 6.7 leaks wide. The slide before gave the widening for the rate ratios, so ask the room to apply it here: about how wide will the negative binomial's interval be, and will it still exclude 0? Press 1: 12.2 leaks wide, and still above 0. Press 2: the evidence of LO2, next to lab 2.2's differences on the probability scale. Average over all segments' ages and pressures of the difference in expected leaks on 10 km for a year, asbestos cement minus PVC, from U.contrast with scale="count". The negative binomial interval is nearly twice as wide.</p></aside>
 </section>
 
 <section class="slide" id="check-dispersion" data-lo="LO2 LO3">

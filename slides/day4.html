@@ -47,7 +47,7 @@
     <tr><td>temperature</td><td>by month</td><td>months in every district</td></tr>
     <tr class="hl frag"><td>pressure programme</td><td>only between districts</td><td>13 districts against 17</td></tr>
   </table>
-  <aside class="notes"><p>Lab 4.1, step 1. Ask where the programme varies before the press. Press 1: only between districts. The function in step 1 checks whether a column takes one value in every district. In R: tapply(x, district, function(v) length(unique(v))).</p></aside>
+  <aside class="notes"><p>Lab 4.1, step 1. The slide before said that the programme is decided per district, so before the press ask why thousands of household comparisons, which serve the first two rows, cannot serve this one. Press 1: all households in a district share the same programme status, so only districts can be compared, 13 against 17. The function in step 1 checks whether a column takes one value in every district. In R: tapply(x, district, function(v) length(unique(v))).</p></aside>
 </section>
 
 <section class="slide" id="shared-district" data-lo="LO4" data-label="What households share">

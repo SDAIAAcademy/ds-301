@@ -241,7 +241,7 @@ def simulate(X, p, gen):
     <div class="card c-coral frag"><h4>They cannot show</h4><p class="small mb0">That the real bills follow your model. That comes from checking the fit against the data: Day 3.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Habit.</b> Before any new model in the capstone, simulate from it once and fit it.</div>
-  <aside class="notes"><p>Ask what fake data can and cannot tell you, then press. Press 1: what they show. Press 2: what they cannot. Press 3: the habit for the capstone.</p><p>Tie forward: Day 3 session 3 simulates from the fitted model to check it against the data. Same tool, the other direction.</p></aside>
+  <aside class="notes"><p>The heading gives the verdict, so ask for particulars: when a fit recovers every planted coefficient, what is one thing that shows about the code or the estimator, and one thing about the real bills it leaves open? Press 1: what they show. Press 2: what they cannot. Press 3: the habit for the capstone.</p><p>Tie forward: Day 3 session 3 simulates from the fitted model to check it against the data. Same tool, the other direction.</p></aside>
 </section>
 
 <section class="slide" id="check-fake-data" data-lo="LO1">
@@ -353,7 +353,7 @@ def simulate(X, p, gen):
   </div>
   <p class="lead frag">Too low in the coolest and hottest months, too high in mild ones: a U.</p>
   <div class="callout tip frag"><b>The fix.</b> Let the term bend: a <dfn>spline</dfn>, a smooth curve made of polynomial pieces (teal).</div>
-  <aside class="notes"><p>Lab 1.3, step 2. Point at the coral line only and ask where the straight term predicts too little. Press 1: the U. Press 2: the fix and its name; now point at the teal line.</p><p>The line's residuals run from +0.13 in the coolest bin through -0.10 in the middle to +0.26 in the hottest: a U. On the log scale 0.26 is about 30% too little water predicted for the hottest months, which is when supply runs short. The spline's residuals sit within 0.03 of zero everywhere.</p></aside>
+  <aside class="notes"><p>Lab 1.3, step 2. Point at the coral line only and ask where the straight term predicts too little. Press 1: the U. Press 2: the fix and its name; now point at the teal line.</p><p>The line's residuals run from +0.13 in the coolest bin through -0.10 in the middle to +0.26 in the hottest: a U. On the log scale +0.26 means that use in the hottest months is about 30% above the prediction, so the prediction is about 23% too low, just when supply runs short. The spline's residuals sit within 0.03 of zero everywhere.</p></aside>
 </section>
 
 <section class="slide" id="what-a-spline-is" data-lo="LO1" data-label="Splines">
@@ -368,7 +368,7 @@ def simulate(X, p, gen):
     <pre class="code frag" data-frag="b"><code class="language-python">smf.ols("log_m3 ~ household_size + tariff_band"
         " + bs(temperature_c, df=5)", data=b).fit()</code></pre>
   </div>
-  <div class="callout note mt frag"><b>Outside the data.</b> A spline says nothing beyond 16 to 42 °C. Predictions there need a stated reason.</div>
+  <div class="callout note mt frag"><b>Outside the data.</b> A spline says nothing beyond its data, here 14 to 43 °C. Predictions there need a stated reason.</div>
   <aside class="notes"><p>The knots show first. Press 1: the term in the formula, with its degrees of freedom: more bend more. Press 2: how to read it. Press 3: ask "what does the spline say at 45 °C?" before showing the limit.</p><p>AIC fell from about 23,570 to about 21,070, but the residual plot is the better argument for planners. More degrees of freedom bend more; cross-validation can pick. In the stretch, 3, 5 and 8 degrees of freedom give nearly the same held-out error; any of them beats the line. In R the same term is splines::bs or mgcv::s.</p></aside>
 </section>
 
@@ -459,7 +459,7 @@ def simulate(X, p, gen):
       <li class="frag">The <dfn data-term="Akaike information criterion|AIC">Akaike information criterion</dfn> (AIC), a fit score charging for each parameter, lower better: 336 on log area, 626 on area as it is.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The two numbers show the skew first: ask how such a predictor should enter the model. Press 1: a share, not an amount. Press 2: what a straight term does with a long tail. Press 3: the comparison, and the name of the score used for it all course: AIC is −2 × the log-likelihood plus twice the number of parameters, comparable only between models of the same outcome on the same rows.</p><p>A parallel example, not a lab: the utility's commercial accounts, synthetic, from labs/_tools/parallel_examples.py. The log needs a positive predictor; a column with zeros needs a stated reason for any shift added before the log. Ask the room for other columns that would go the same way: incomes, lengths, counts of customers.</p></aside>
+  <aside class="notes"><p>The two numbers show the skew first. The session's outcomes already say the log, so ask what goes wrong without it: what does a straight term assume about 100 m² more in a small shop and in the largest premises, and which premises would set its slope? Press 1: a share, not the same amount everywhere. Press 2: the few largest premises set the slope. Press 3: the comparison, and the name of the score used for it all course: AIC is −2 × the log-likelihood plus twice the number of parameters, comparable only between models of the same outcome on the same rows.</p><p>A parallel example, not a lab: the utility's commercial accounts, synthetic, from labs/_tools/parallel_examples.py. The log needs a positive predictor; a column with zeros needs a stated reason for any shift added before the log. Ask the room for other columns that would go the same way: incomes, lengths, counts of customers.</p></aside>
 </section>
 
 <section class="slide" id="log-predictor-reading" data-lo="LO1" data-label="Reading a log predictor">
@@ -472,7 +472,7 @@ def simulate(X, p, gen):
     <tr class="frag"><td>m³ on log area</td><td class="num">20.3</td><td>20.3 × ln 1.1: 1.9 m³</td><td>20.3 × ln 2: 14.1 m³</td></tr>
   </table>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Reading 0.599 as "60% more per doubling". With logs on both sides it is an <dfn>elasticity</dfn>: the percentage change in the outcome per 1% more predictor, here about 0.6%.</div>
-  <aside class="notes"><p>The level model shows first. Press 1: logs on both sides; ask the room what twice the area means before reading the last column. Press 2: a level outcome on a log predictor. Press 3: the common misreading, and the name for the log-log coefficient.</p><p>The log-log coefficient is 0.599 (0.565 to 0.632). For small changes b × 10% is close (6.0% against 5.9%); for a doubling it is not. With a level outcome the coefficient is in m³ per unit of log area: divide by 100 for 1% more area (0.20 m³). The same reading works on the log odds scale: a doubled predictor multiplies the odds by 2 to the power b.</p></aside>
+  <aside class="notes"><p>The level model shows first. Before press 1, say that with logs on both sides the coefficient is 0.599, and ask what twice the area goes with; expect some to say 60% more. Press 1: logs on both sides, 51% more. Press 2: a level outcome on a log predictor. Press 3: the common misreading, and the name for the log-log coefficient.</p><p>The log-log coefficient is 0.599 (0.565 to 0.632). For small changes b × 10% is close (6.0% against 5.9%); for a doubling it is not. With a level outcome the coefficient is in m³ per unit of log area: divide by 100 for 1% more area (0.20 m³). The same reading works on the log odds scale: a doubled predictor multiplies the odds by 2 to the power b.</p></aside>
 </section>
 
 <section class="slide" id="check-spline" data-lo="LO1">

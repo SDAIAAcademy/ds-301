@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Speaker notes, and one line of slide text: six questions now ask for something the screen has not already given. No lab, data, outcome or answer key changed.
+
+- Day 1: `fake-data-limits` asks for particulars, since its heading gives the verdict; `skewed-predictor` asks what goes wrong without the log, which the session's outcomes already name; `log-predictor-reading` asks about twice the area before press 1 shows the answer.
+- Day 2: `logit-link` asks how to build the scale its breadcrumb names; `count-scale` asks for the width of the interval and whether it excludes 0. The notes of `other-exposures` follow its three presses.
+- Day 4: `unit-of-variation` asks why household comparisons cannot serve the programme, since the slide before says it is decided per district.
+- Corrected, day 1: `what-a-spline-is` gives the range of the bills' temperatures, 14 to 43 °C, as `limits` on day 4 does (it gave 16 to 42 °C, the range the lab plots); the notes of `straight-line-misses` read a residual of +0.26 as use about 30% above the prediction, which is then about 23% too low (they said 30% too low).
+
 ## 2027.4.0 (2026-12-15)
 
 - Pacing: every taught term is introduced where it is first needed (the problem, then its name, then one line), with one marked definition per term. Day 1 opens with a recap of what the course assumes (coefficient, least squares and residuals, sampling distribution and standard error, the 95% confidence interval, confounding); four recap lines cover log transforms, robust standard errors, cross-validation and the bootstrap where they are first used. Slides reveal in speaking order with the result last; where the room should predict first, the heading names the topic or asks the question and the result comes in the last reveal; kickers name ideas, and lab step references moved to the speaker notes. New slide `logit-link` (Day 2, session 1); `lpm-breaks` now comes before `family-from-outcome`. No slide id, checkpoint key, lab step or measured number changed.
