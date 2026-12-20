@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.1"
+version: "2027.6.0"
 deck: "day1"
 day: 1
 language: "en"

@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.5.1"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -15,7 +15,7 @@ Fit linear, logistic and count models that answer a stated question, check them 
 Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.
 
 - **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
-- **Prerequisites:** DS-201 Statistical Inference by Simulation; Fits a simple linear regression and reads its coefficient table; Pre-work: about two hours on simple regression, labs/P0_prework_simple_regression.ipynb, before the supervised entry quiz; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
+- **Prerequisites:** DS-201 Statistical Inference by Simulation; Fits a simple linear regression and reads its coefficient table; Pre-work: about two hours on simple regression, labs/P0_prework_simple_regression.ipynb, before Day 1. It ends with three questions to check yourself; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
 - **Case study:** A water utility with 30 districts: The case organisation is a fictional water utility serving 40,000 households in 30 districts of very different sizes, and all of its data are synthetic, generated with a fixed seed: one month's bill for every household with tariff band, household size, temperature and a late-payment flag, weekly leak reports on 1,200 pipe segments with their lengths, a district leak summary from a previous analyst, and 126 candidate columns for next summer's demand. Planted problems (a missing log term, two districts with pipe lengths keyed a tenth too small, overdispersed leaks, a notice flag that separates late payers, a variance funnel) are found by named labs; participants work as a junior data scientist answering the planner, household keys are pseudonyms and results are reported by band or district only.
 
 ## Outcomes
