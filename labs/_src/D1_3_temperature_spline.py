@@ -223,8 +223,8 @@ U.note("Checked against the truth: the generator bends at 28 °C (a squared term
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. The temperature coefficient of the straight model is 0.025. What does it say, and why is it misleading here?
-#    <details><summary>Answer</summary>About 2.5% more per degree at every temperature. The data are flat when mild and much steeper when hot, so it is too steep in winter and too flat in summer.</details>
+# 1. The temperature coefficient of the straight model is 0.029. What does it say, and why is it misleading here?
+#    <details><summary>Answer</summary>About 3.0% more per degree at every temperature. The data are flat when mild and much steeper when hot, so it is too steep in winter and too flat in summer.</details>
 # 2. Why is the band so narrow when single bills scatter widely?
 #    <details><summary>Answer</summary>It is an interval for the mean at each temperature, estimated from 40,000 bills. An interval for one household would be many times wider.</details>
 # 3. A planner sums exp(prediction) over all households. What happens?

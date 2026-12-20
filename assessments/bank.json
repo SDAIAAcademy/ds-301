@@ -98,7 +98,7 @@
     {
       "id": "q-fake-01",
       "type": "single",
-      "prompt": "You simulate 200 data sets from a known model, fit each, and find that 81% of the 95% intervals for one coefficient contain its planted value. What does that tell you?",
+      "prompt": "You simulate 200 data sets from a known model, fit each, and find that 81% of the 95% intervals for one coefficient contain its planted value. The 200 estimates average the planted value. What does that tell you?",
       "options": [
         "The planted value is probably wrong, since the fitted estimates disagree with it",
         "The intervals are too narrow for this design: the standard errors or the model are wrong",
@@ -1004,10 +1004,10 @@
       "correct": [
         3
       ],
-      "explanation": "The model was fitted to match the mean, so that check says little. The 512 zeros are far above every replicate (at most 361), so the counts vary more than a Poisson allows; the simpler fix to test next is a negative binomial.",
+      "explanation": "The model was fitted to match the mean, so that check says little. The 512 zeros are far above the replicates (95th percentile 361), so the counts vary more than a Poisson allows; the simpler fix to test next is a negative binomial.",
       "misconceptions": [
         "Checks a statistic the model was fitted to match",
-        "Treats a value far outside all replicates as a small difference",
+        "Treats a value far above the replicates' 95th percentile as a small difference",
         "Jumps to a more complex model before the simpler repair has failed the check",
         ""
       ],

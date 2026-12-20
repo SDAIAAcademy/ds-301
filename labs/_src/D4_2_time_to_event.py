@@ -78,7 +78,7 @@ U.check(int(m["event"].sum()) == int((m["status"] == "fault").sum()) and set(m["
         "one event per fault; working and removed meters are censored")
 
 # %% [markdown]
-# **Look at.** More than half of the meters of each make are censored. They are not missing: each one tells you that the meter lasted at least its `weeks`. The meters installed late in the pilot can be followed for at most 26 weeks.
+# **Look at.** 63% of the make A meters and 48% of the make B meters are censored. They are not missing: each one tells you that the meter lasted at least its `weeks`. The meters installed late in the pilot can be followed for at most 26 weeks.
 
 # %% [markdown]
 # ## 2 · Two quick medians, both too short (5')
@@ -160,7 +160,7 @@ ax.set_xlabel("weeks since installation"); ax.set_ylabel("share still without a 
 ax.legend(); plt.show()
 
 # %% [markdown]
-# **Look at.** Compare the Kaplan-Meier medians with step 2: the quick medians were about half as long. The right end of each curve rests on few meters (print `tabs["A"].tail()`), so its steps are larger and less certain.
+# **Look at.** Compare the Kaplan-Meier medians with step 2: the quick medians were about half to 70% as long. The right end of each curve rests on few meters (print `tabs["A"].tail()`), so its steps are larger and less certain.
 
 # %% [markdown]
 # ## 4 · A first hazard model (6')

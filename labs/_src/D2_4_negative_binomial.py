@@ -153,7 +153,7 @@ print(sbs.round(3).to_string())
 U.check(sbs["se_ratio"].min() > 1.3, "every negative binomial standard error is at least a third larger")
 
 # %% [markdown]
-# **Look at.** The rate ratios barely move; their intervals widen by about the square root of the dispersion. A renewal list built on the Poisson intervals would treat small differences between materials as settled.
+# **Look at.** The rate ratios barely move; their intervals widen by 1.6 to 1.8 times, somewhat more than the square root of the dispersion (1.5). A renewal list built on the Poisson intervals would treat small differences between materials as settled.
 
 # %% [markdown]
 # ## 5 · Effects on the count scale (5')

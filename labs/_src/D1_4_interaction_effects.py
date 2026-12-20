@@ -190,12 +190,12 @@ U.note(f"Checked against the truth: the generator's size slopes on the log scale
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. The interaction term for villas is 0.04. What is the villa size slope on the log scale?
-#    <details><summary>Answer</summary>The standard slope plus 0.04. The interaction term alone is a difference between slopes.</details>
+# 1. The interaction term for villas is 0.019. What is the villa size slope on the log scale?
+#    <details><summary>Answer</summary>The standard slope plus 0.019. The interaction term alone is a difference between slopes.</details>
 # 2. Why is the average marginal effect for villas so much larger in cubic metres than the percentages suggest?
 #    <details><summary>Answer</summary>The same percentage applies to a larger base: villas use more, so each percent is more cubic metres.</details>
 # 3. The planner writes: "adding a person to a social-tariff home adds 2.5 m³." What do you change?
-#    <details><summary>Answer</summary>"Social-tariff households with one more person use about 2.5 m³ more a month, with an interval", a comparison of households, not the effect of adding a person.</details>
+#    <details><summary>Answer</summary>"Social-tariff households with one more person use about 1.6 m³ more a month, with an interval", a comparison of households, not the effect of adding a person.</details>
 #
 # ## Carry forward
 #

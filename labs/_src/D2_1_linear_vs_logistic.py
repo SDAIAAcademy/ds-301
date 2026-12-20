@@ -55,7 +55,7 @@ print(rates.round(3).to_string())
 U.keep("d2_1", "rates", rates)
 
 # %% [markdown]
-# **Look at.** Rates run from about 2% to about 34%. A probability is bounded by 0 and 1, and differences near the bounds are squeezed: autopay cannot cut 3% by 20 points.
+# **Look at.** Rates run from about 4% to about 41%. A probability is bounded by 0 and 1, and differences near the bounds are squeezed: autopay cannot cut 4% by 20 points.
 
 # %% [markdown]
 # ## 2 · The linear probability model (5')

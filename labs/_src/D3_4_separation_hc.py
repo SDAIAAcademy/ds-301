@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 4 (Separation and error structure) · 25 min.
 #
-# Two of the previous analyst's models remain. His "improved" late-payment model was reported as fitting almost perfectly; one of its coefficients is 26 with a standard error in the thousands. His consumption model for the supply plan uses classical standard errors on a scale where the spread grows with the bill. You repair both, then assemble the diagnosis log of the day with its corrected models.
+# Two of the previous analyst's models remain. His "improved" late-payment model was reported as fitting almost perfectly; one of its coefficients is 27 with a standard error in the thousands. His consumption model for the supply plan uses classical standard errors on a scale where the spread grows with the bill. You repair both, then assemble the diagnosis log of the day with its corrected models.
 #
 # **Use and estimand.** Predictive (late payment) and descriptive (consumption in cubic metres). The question here is whether each model's form and standard errors can be trusted.
 #
@@ -254,7 +254,7 @@ U.note("Checked against the truth: the generator sends a notice only for late bi
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. A coefficient of 26 with a standard error of 4,000. What do you look at first?
+# 1. A coefficient of 27 with a standard error of 6,675. What do you look at first?
 #    <details><summary>Answer</summary>The cross-table of that predictor with the outcome: an empty cell means separation.</details>
 # 2. A penalty would make the notice's coefficient finite. Why is removing it still the repair?
 #    <details><summary>Answer</summary>The notice is sent after the outcome; no estimation method turns a consequence into a predictor.</details>

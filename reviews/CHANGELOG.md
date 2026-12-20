@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.5.1 (2026-12-20)
+
+Corrections after a check of every figure against full-mode runs of the labs. Text only: no lab code, data, outcome or answer key changed.
+
+- Day 1: the notes of `coverage` give the coverage of the lab 1.2 stretch item as its text states it (91% for the classical interval, 96% with HC3) and say that the solution's weaker error shows 95% and 97%.
+- Day 2: `check-dispersion`, option C and its explanation, and lab 2.4 say that the intervals widen by more than the square root of the dispersion (1.5), as the refit's 1.6 to 1.8 shows. The notes of `ratios-multiply` place the wrong 76% in the table, not the heading; the notes of `poisson-promise` no longer call overdispersion the first line of the Day 3 log.
+- Day 3: the explanation of `review-day2` gives 1.8 times as wide for asbestos cement (it said one and a half). `per-predictor` says that a misfit can be partly averaged away: against the fitted probability 4 of 20 bins still fall outside the band, against 7 by the bill.
+- Day 4: `readers-units` gives the villa interaction as 0.019 with standard error 0.002 (it gave 0.020 and 0.004).
+- Labs, text left from earlier runs: 1.3 checkpoint 1, 0.029 and 3.0% per degree; 1.4 checkpoint 1, 0.019, and checkpoint 3, 1.6 m³ in the answer; 2.1, late rates from about 4% to about 41%; 3.4, a coefficient of 27 with standard error 6,675; 4.2, 63% and 48% of the meters censored, and quick medians about half to 70% as long.
+- Practice questions: the stem of `q-fake-01` says that the estimates average the planted value, so only the key fits; `q-ppc-02` calls 361 the 95th percentile of the replicates, not their maximum. Keys unchanged.
+
 ## 2027.5.0 (2026-12-20)
 
 Speaker notes, and one line of slide text: six questions now ask for something the screen has not already given. No lab, data, outcome or answer key changed.
