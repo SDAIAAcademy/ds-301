@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:27:20Z",
-    "version": "2027.6.0",
-    "commit": "edcfb06"
+    "at": "2026-12-24T03:03:12Z",
+    "version": "2027.6.1",
+    "commit": "fef8cb3"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-301",
     "code": "DS-301",
-    "version": "2027.6.0",
+    "version": "2027.6.1",
     "title": "Regression and Generalised Linear Modelling",
     "tagline": "Fit linear, logistic and count models that answer a stated question, check them by simulating from the fit, and report effects with intervals people can read",
     "description": "Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.",
@@ -26,7 +26,7 @@
       "name": "Data Science",
       "level": "Associate"
     },
-    "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
+    "audience": "Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "DS-201 Statistical Inference by Simulation",
       "Fits a simple linear regression and reads its coefficient table",

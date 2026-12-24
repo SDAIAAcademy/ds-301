@@ -1,7 +1,7 @@
 ---
 course: "Regression and Generalised Linear Modelling"
 code: "DS-301"
-version: "2027.6.0"
+version: "2027.6.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-301/index.html"
@@ -17,7 +17,7 @@ Fit linear, logistic and count models that answer a stated question, check them 
 
 Participants build regression models that answer a stated question and defend what each term means. On synthetic data from a fictional water utility with 30 districts (the case organisation), they fit linear models with splines and interactions, logistic models for late payment and count models for leak reports, diagnose misfit by simulating from the fit, handle grouped data with clustered errors, follow meters to their first fault with censoring, survival curves and a first hazard model, and penalise many predictors. Results are reported as marginal effects with intervals.
 
-**Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+**Who it is for:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -209,4 +209,4 @@ A regression analysis of a planner's brief on a supplied or public dataset, in a
 
 SDAIA Academy · Data Science Track · Regression and Generalised Linear Modelling
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit edcfb06
+Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit fef8cb3
