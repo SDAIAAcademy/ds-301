@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-301",
   "code": "DS-301",
-  "version": "2027.6.0",
+  "version": "2027.6.1",
   "lang": "en",
   "title": {
     "en": "Regression and Generalised Linear Modelling",
@@ -17,7 +17,7 @@
     "name": "Data Science",
     "level": "Associate"
   },
-  "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
+  "audience": "Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
   "prerequisites": [
     "DS-201 Statistical Inference by Simulation",
     "Fits a simple linear regression and reads its coefficient table",
